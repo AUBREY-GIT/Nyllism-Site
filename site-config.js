@@ -15,7 +15,7 @@
 */
 window.NYLLISM_SITE = {
   downloads: {
-    installer: "",
+    installer: "https://github.com/AUBREY-GIT/nyllism-releases/releases/download/v1.0.1/Install.Nyllism.Editing.Software.exe",
     portable: ""
   },
   discord: "https://discord.gg/H9eHmGhxRa",
