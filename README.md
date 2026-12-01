@@ -1,25 +1,25 @@
-# Nyllim — creative universe website
+# Nyllism — creative universe website
 
-A static marketing site for the **Nyllim** universe and its desktop app,
-**Nyllim Editing Software**, the Windows photo and video editor.
+A static marketing site for the **Nyllism** universe and its desktop app,
+**Nyllism Editing Software**, the Windows photo and video editor.
 
 - No framework, no build step, no package manager.
 - Plain HTML, CSS, and JavaScript.
-- Designed for Netlify, but any static host works.
+- Deployed on Vercel; any static host works.
 
 ```
-index.html          Nyllim hub (universe home) — links out to the apps
-apps/index.html     Nyllim Editing Software — the app sales page
+index.html          Nyllism hub (universe home) — links out to the apps
+apps/index.html     Nyllism Editing Software — the app sales page
 home.css             Hub-specific styles (app cards, hub hero, hub CTA)
 styles.css          Full design system and responsive layout
 site.js             Menu, tabs, FAQ, dialog, scroll reveal, scroll spy
-site-config.js      Download URLs and Discord invite
+site-config.js      Download URLs, Lemon Squeezy checkout links, Discord invite
 assets/             Logo, banner art, fonts, app screen, photo stills
   og-image.jpg      Social preview for the app page
   og-hub.jpg         Social preview for the hub
 ```
 
-The root page is the **Nyllim hub**: the creative home of the Nyllim universe.
+The root page is the **Nyllism hub**: the creative home of the Nyllism universe.
 The current app lives at [`apps/`](apps/) as its own page. Future apps will get
 their own subpages here later.
 
@@ -32,14 +32,31 @@ python -m http.server 8123 --bind 127.0.0.1
 ```
 
 Open <http://127.0.0.1:8123/> for the hub, or <http://127.0.0.1:8123/apps/> for
-the Nyllim Editing Software page. A local server is needed so the font files and
+the Nyllism Editing Software page. A local server is needed so the font files and
 images load with the right headers; opening `index.html` directly also works for
 layout checks.
 
-## Publish with Netlify
+## Publish
 
-The site is ready to publish as-is. Release binaries are **not** included —
+The live site runs on Vercel at <https://nyllism.vercel.app/>. The same folder
+works on Netlify or any static host. Release binaries are **not** included —
 see [Download links](#download-links) below.
+
+### Vercel (current)
+
+From this folder, with the Vercel CLI installed and logged in:
+
+```powershell
+vercel --prod
+```
+
+To deploy from Git instead, import the repository at
+<https://vercel.com/new>, leave the build command blank, and set the output
+directory to the folder that contains `index.html` (the repository root).
+
+### Netlify (alternative)
+
+The instructions below still work if you prefer Netlify.
 
 ### Drag and drop
 
@@ -84,15 +101,15 @@ another direct-download host, then point to them from `site-config.js`.
 1. Open the repository’s **Releases** page and create a new release, for example
    tag `v1.0.0`.
 2. Upload both builds as release assets:
-   - `Install Nyllim Editing Software.exe`
-   - `Nyllim Editing Software.exe`
+   - `Install Nyllism Editing Software.exe`
+   - `Nyllism Editing Software.exe`
 
 3. Copy each asset’s download URL. A stable “latest release” URL looks like
    this (spaces are URL-encoded as `%20`):
 
    ```
-   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllim%20Editing%20Software.exe
-   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllim%20Editing%20Software.exe
+   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllism%20Editing%20Software.exe
+   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism%20Editing%20Software.exe
    ```
 
 4. Paste them into `site-config.js`:
@@ -100,8 +117,8 @@ another direct-download host, then point to them from `site-config.js`.
    ```js
    window.NYLLISM_SITE = {
      downloads: {
-       installer: "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllim%20Editing%20Software.exe",
-       portable:  "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllim%20Editing%20Software.exe"
+       installer: "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllism%20Editing%20Software.exe",
+       portable:  "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism%20Editing%20Software.exe"
      },
      discord: "https://discord.gg/H9eHmGhxRa",
      github: ""
@@ -112,7 +129,7 @@ another direct-download host, then point to them from `site-config.js`.
 
 If a URL is left empty, its button stays visible but shows a friendly
 “Direct downloads are coming online” notice instead of pointing at a missing
-file. That is the current placeholder state.
+file.
 
 ### Other hosts
 
@@ -120,9 +137,45 @@ Any URL that returns the file directly works: Cloudflare R2, Backblaze B2,
 Bunny Storage, S3, or a release page on another service. Avoid sharing a page
 that requires a click before the download starts.
 
+## Tier checkout (Lemon Squeezy)
+
+The app page has a **Tiers** section (`#tiers`) with one card per tier. Each
+paid card carries a `data-checkout` key (`tier1` … `tier5`). Create a product
+for each tier in [Lemon Squeezy](https://www.lemonsqueezy.com/), then paste its
+checkout URL into `site-config.js`:
+
+```js
+window.NYLLISM_SITE = {
+  // …
+  checkout: {
+    tier1: "https://your-store.lemonsqueezy.com/buy/…",
+    tier2: "https://your-store.lemonsqueezy.com/buy/…",
+    tier3: "https://your-store.lemonsqueezy.com/buy/…",
+    tier4: "https://your-store.lemonsqueezy.com/buy/…",
+    tier5: "https://your-store.lemonsqueezy.com/buy/…"
+  }
+};
+```
+
+Tier prices and frame allowances shown on the page:
+
+| Tier | Price | Frames |
+| --- | ---: | ---: |
+| Free | $0 | 2,000 |
+| Tier 1 | $1 | 10,000 |
+| Tier 2 | $3 | 25,000 |
+| Tier 3 | $5 | 100,000 |
+| Tier 4 | $10 | 1,000,000 |
+| Tier 5 | $25 | 150,000,000 |
+
+Until a URL is filled in, that tier's button shows a friendly “Checkout is
+coming online soon” notice — no dead links and no console errors. Once the
+Lemon Squeezy products exist, the buttons become direct checkout links.
+
 ## Before launch checklist
 
 - [ ] Installer and portable URLs added to `site-config.js`.
+- [ ] Lemon Squeezy checkout URLs added to `site-config.js` (Tiers 1–5).
 - [ ] Discord invite is current.
 - [ ] Canonical URL, `og:image`, and `twitter:image` use the live domain.
 - [ ] `assets/og-hub.jpg` and `assets/og-image.jpg` reflect the final branding
@@ -133,20 +186,20 @@ that requires a click before the download starts.
 
 ## Design and content notes
 
-- **Nyllim** is the universe, community, and creative identity.
-- **Nyllim Editing Software** is the Windows desktop app.
+- **Nyllism** is the universe, community, and creative identity.
+- **Nyllism Editing Software** is the Windows desktop app.
 - The root page is the hub; the app page lives at `apps/`.
 - Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
   Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.
 - Highest matching Discord role wins; without Discord, the Free allowance
   applies.
-- Primary CTA: **Download for Windows**. Secondary: **Explore Nyllim**.
+- Primary CTA: **Download for Windows**. Secondary: **Explore Nyllism**.
 - Footer credit: **Created by Nyllo**.
 
 ## Credits
 
-- Nyllim logo, wordmark, banner art, animated banner, and app screenshot:
-  Nyllim / Nyllo.
+- Nyllism logo, wordmark, banner art, animated banner, and app screenshot:
+  Nyllism / Nyllo.
 - Typefaces: **Space Grotesk** (Florian Karsten), **Inter** (Rasmus Andersson),
   and **Instrument Serif** (Instrument) — all under the SIL Open Font License.
   Subset `.woff2` files are included for the page.

@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nyllism Editing Software — Photo &amp; Video Studio for Windows</title>
-  <meta name="description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.">
+  <meta name="description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances from $1.">
   <meta name="theme-color" content="#06070b">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nyllism Editing Software — Photo &amp; Video Studio for Windows">
-  <meta property="og:description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.">
+  <meta property="og:description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances from $1.">
   <meta property="og:image" content="../assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Nyllism Editing Software — Photo &amp; Video Studio for Windows">
-  <meta name="twitter:description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.">
+  <meta name="twitter:description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances from $1.">
   <meta name="twitter:image" content="../assets/og-image.jpg">
 
   <link rel="icon" href="../assets/icon.png" type="image/png">
@@ -32,7 +32,7 @@
     "name": "Nyllism Editing Software",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11",
-    "description": "A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.",
+    "description": "A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances from $1.",
     "author": { "@type": "Organization", "name": "Nyllism" },
     "publisher": { "@type": "Organization", "name": "Nyllism" }
   }
@@ -98,6 +98,7 @@
         <a href="#studio">Studio</a>
         <a href="#features">What&rsquo;s inside</a>
         <a href="#universe">Nyllism</a>
+        <a href="#tiers">Tiers</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -121,6 +122,7 @@
       <a href="#studio">Studio</a>
       <a href="#features">What&rsquo;s inside</a>
       <a href="#universe">Nyllism</a>
+      <a href="#tiers">Tiers</a>
       <a href="#faq">FAQ</a>
     </nav>
     <button class="btn btn-primary" type="button" data-open-download>
@@ -822,32 +824,115 @@
               <p>Connect your Discord account to unlock your Nyllism frame allowance. Your highest matching role is applied automatically. If you are not connected, you still get the Free allowance.</p>
             </div>
 
-            <table class="tier-table">
-              <caption class="sr-only">Nyllism tier frame allowances</caption>
-              <thead><tr><th scope="col">Nyllism tier</th><th scope="col">Frame allowance</th></tr></thead>
-              <tbody>
-                <tr><th scope="row"><span class="tier-dot"></span>Free</th><td>2,000</td></tr>
-                <tr><th scope="row"><span class="tier-dot"></span>Tier 1</th><td>10,000</td></tr>
-                <tr><th scope="row"><span class="tier-dot"></span>Tier 2</th><td>25,000</td></tr>
-                <tr><th scope="row"><span class="tier-dot"></span>Tier 3</th><td>100,000</td></tr>
-                <tr><th scope="row"><span class="tier-dot"></span>Tier 4</th><td>1,000,000</td></tr>
-                <tr><th scope="row"><span class="tier-dot"></span>Tier 5</th><td>150,000,000</td></tr>
-              </tbody>
-            </table>
-
-            <div class="access-foot">
-              <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Highest matching role wins.</span>
-              <small>No Discord? The Free allowance still applies.</small>
+            <div class="access-list">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>One tier across the whole Nyllism universe</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Your highest matching role is applied automatically</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>No Discord? The Free allowance still applies</span>
             </div>
+
+            <a class="btn btn-ghost access-link" href="#tiers">
+              See tiers &amp; pricing
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
           </aside>
         </div>
       </div>
     </section>
+
+    <section class="section pricing" id="tiers" aria-labelledby="tiers-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span></span>05 / Tiers</p>
+            <h2 id="tiers-title">More room.<br><em>Priced simply.</em></h2>
+          </div>
+          <p class="head-copy">Start free, then step up when your edits outgrow the allowance. Every tier raises your frame ceiling across the app &mdash; and your highest tier always wins.</p>
+        </div>
+
+        <div class="tier-grid">
+          <article class="tier-card reveal">
+            <div class="tier-card-head">
+              <span class="tier-name">Free</span>
+              <span class="tier-price">$0</span>
+            </div>
+            <p class="tier-frames"><b>2,000</b><span>frames</span></p>
+            <p class="tier-note">The default allowance, yours from the first launch.</p>
+            <span class="tier-meter" aria-hidden="true"><i style="width:6%"></i></span>
+            <button class="btn btn-ghost tier-cta" type="button" data-open-download>Start free</button>
+          </article>
+
+          <article class="tier-card reveal" style="--delay:.05s">
+            <div class="tier-card-head">
+              <span class="tier-name">Tier 1</span>
+              <span class="tier-price">$1</span>
+            </div>
+            <p class="tier-frames"><b>10,000</b><span>frames</span></p>
+            <p class="tier-note">A little more room for daily cuts and quick studies.</p>
+            <span class="tier-meter" aria-hidden="true"><i style="width:16%"></i></span>
+            <a class="btn btn-ghost tier-cta" href="#" data-checkout="tier1" aria-label="Buy Tier 1 for $1">Get Tier 1</a>
+          </article>
+
+          <article class="tier-card reveal" style="--delay:.1s">
+            <div class="tier-card-head">
+              <span class="tier-name">Tier 2</span>
+              <span class="tier-price">$3</span>
+            </div>
+            <p class="tier-frames"><b>25,000</b><span>frames</span></p>
+            <p class="tier-note">For short films, layered edits, and longer sessions.</p>
+            <span class="tier-meter" aria-hidden="true"><i style="width:28%"></i></span>
+            <a class="btn btn-ghost tier-cta" href="#" data-checkout="tier2" aria-label="Buy Tier 2 for $3">Get Tier 2</a>
+          </article>
+
+          <article class="tier-card is-featured reveal" style="--delay:.15s">
+            <span class="tier-badge">Most popular</span>
+            <div class="tier-card-head">
+              <span class="tier-name">Tier 3</span>
+              <span class="tier-price">$5</span>
+            </div>
+            <p class="tier-frames"><b>100,000</b><span>frames</span></p>
+            <p class="tier-note">The sweet spot for creators who edit every week.</p>
+            <span class="tier-meter" aria-hidden="true"><i style="width:46%"></i></span>
+            <a class="btn btn-primary tier-cta" href="#" data-checkout="tier3" aria-label="Buy Tier 3 for $5">Get Tier 3</a>
+          </article>
+
+          <article class="tier-card reveal" style="--delay:.2s">
+            <div class="tier-card-head">
+              <span class="tier-name">Tier 4</span>
+              <span class="tier-price">$10</span>
+            </div>
+            <p class="tier-frames"><b>1,000,000</b><span>frames</span></p>
+            <p class="tier-note">Long-form projects with room to experiment.</p>
+            <span class="tier-meter" aria-hidden="true"><i style="width:70%"></i></span>
+            <a class="btn btn-ghost tier-cta" href="#" data-checkout="tier4" aria-label="Buy Tier 4 for $10">Get Tier 4</a>
+          </article>
+
+          <article class="tier-card reveal" style="--delay:.25s">
+            <div class="tier-card-head">
+              <span class="tier-name">Tier 5</span>
+              <span class="tier-price">$25</span>
+            </div>
+            <p class="tier-frames"><b>150,000,000</b><span>frames</span></p>
+            <p class="tier-note">The full canvas. Maximum headroom for the biggest projects.</p>
+            <span class="tier-meter" aria-hidden="true"><i style="width:100%"></i></span>
+            <a class="btn btn-ghost tier-cta" href="#" data-checkout="tier5" aria-label="Buy Tier 5 for $25">Get Tier 5</a>
+          </article>
+        </div>
+
+        <div class="pricing-foot reveal">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Secure checkout by Lemon Squeezy</span>
+          <span class="pricing-foot-dot" aria-hidden="true"></span>
+          <span>Prices in USD</span>
+          <span class="pricing-foot-dot" aria-hidden="true"></span>
+          <span>Highest matching role wins.</span>
+        </div>
+      </div>
+    </section>
+
     <section class="section how" id="how" aria-labelledby="how-title">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow"><span></span>05 / How it works</p>
+            <p class="eyebrow"><span></span>06 / How it works</p>
             <h2 id="how-title">Four steps.<br><em>No detours.</em></h2>
           </div>
           <p class="head-copy">From a fresh download to a finished export, the path stays short. The work stays yours.</p>
@@ -881,7 +966,7 @@
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="container faq-grid">
         <div class="faq-intro reveal">
-          <p class="eyebrow"><span></span>06 / The short answers</p>
+          <p class="eyebrow"><span></span>07 / The short answers</p>
           <h2 id="faq-title">Questions,<br><em>answered.</em></h2>
           <p>Everything you need to know before the first import. No asterisks, no cloud fine print.</p>
           <div class="faq-help">
@@ -969,6 +1054,7 @@
             <h3>Nyllism</h3>
             <a href="#universe">The universe</a>
             <a href="#access">Access &amp; tiers</a>
+            <a href="#tiers">Pricing</a>
             <a href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">Discord community</a>
             <a href="#faq">FAQ</a>
           </div>
@@ -1044,6 +1130,8 @@
       </div>
     </div>
   </dialog>
+
+  <div class="checkout-toast" data-checkout-toast role="status" aria-live="polite"></div>
 
   <noscript>
     <div class="noscript">This page works without JavaScript, but the interactive studio preview and download panel need it. You can still read every section below.</div>

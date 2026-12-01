@@ -16,7 +16,17 @@
 window.NYLLISM_SITE = {
   downloads: {
     installer: "https://github.com/AUBREY-GIT/nyllism-releases/releases/download/v1.0.1/Install.Nyllism.Editing.Software.exe",
-    portable: ""
+    portable: "https://github.com/AUBREY-GIT/nyllism-releases/releases/download/v1.0.1/Nyllism.Editing.Software.exe"
+  },
+  // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
+  // paste each product's checkout URL here. Leave a value empty and its button
+  // shows a friendly "coming online" notice instead of a dead link.
+  checkout: {
+    tier1: "",
+    tier2: "",
+    tier3: "",
+    tier4: "",
+    tier5: ""
   },
   discord: "https://discord.gg/H9eHmGhxRa",
   github: ""

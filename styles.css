@@ -964,21 +964,63 @@ h2 em, h1 em {
 .access-kicker .icon { width: 13px; height: 13px; }
 .access-head h3 { margin-top: 16px; font-size: 30px; line-height: 1.06; letter-spacing: -0.045em; }
 .access-head p { margin-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-.tier-table { position: relative; width: 100%; margin-top: 24px; border-collapse: collapse; }
-.tier-table thead th { padding: 0 0 9px; border-bottom: 1px solid var(--line-strong); color: var(--muted-2); font-size: 8px; font-weight: 600; letter-spacing: 0.14em; text-align: left; text-transform: uppercase; }
-.tier-table thead th:last-child { text-align: right; }
-.tier-table tbody th, .tier-table tbody td { padding: 11px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.055); }
-.tier-table tbody th { color: #c6cad6; font-size: 12px; font-weight: 500; text-align: left; }
-.tier-table tbody td { color: #ece9f5; font-family: var(--display); font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.tier-table tbody tr { transition: background .2s; }
-.tier-table tbody tr:hover { background: rgba(109, 108, 255, 0.06); }
-.tier-table tbody tr:hover th, .tier-table tbody tr:hover td { color: #fff; }
-.tier-dot { display: inline-block; width: 5px; height: 5px; margin-right: 9px; border-radius: 50%; background: #3b3f50; vertical-align: 1px; }
-.tier-dot.is-lit { background: var(--violet); box-shadow: 0 0 8px rgba(169, 156, 255, 0.8); }
-.access-foot { position: relative; display: flex; flex-direction: column; gap: 5px; margin-top: 18px; }
-.access-foot > span { display: flex; align-items: center; gap: 6px; color: #c9c4e7; font-size: 10.5px; font-weight: 500; }
-.access-foot .icon { width: 11px; height: 11px; color: var(--violet); }
-.access-foot small { color: var(--muted-2); font-size: 9.5px; }
+.access-list { position: relative; display: grid; gap: 12px; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line-strong); }
+.access-list span { display: flex; align-items: flex-start; gap: 9px; color: #c6cad6; font-size: 12px; line-height: 1.5; }
+.access-list .icon { width: 13px; height: 13px; margin-top: 2px; color: var(--violet); }
+.access-link { width: 100%; margin-top: 26px; }
+.access-link .icon { width: 15px; height: 15px; }
+
+/* ---------- Tiers / pricing ---------- */
+.pricing { padding-top: 130px; }
+.tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tier-card {
+  position: relative; display: flex; flex-direction: column;
+  padding: 26px 26px 24px; border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  transition: border-color .3s, background .3s, box-shadow .3s;
+}
+.tier-card:hover { border-color: rgba(169, 156, 255, 0.32); background: linear-gradient(180deg, rgba(169, 156, 255, 0.065), rgba(255, 255, 255, 0.015)); }
+.tier-card.is-featured {
+  border-color: rgba(169, 156, 255, 0.42);
+  background: linear-gradient(180deg, rgba(109, 108, 255, 0.16), rgba(10, 12, 20, 0.55));
+  box-shadow: 0 30px 90px -50px rgba(109, 108, 255, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+.tier-card.is-featured:hover { border-color: rgba(169, 156, 255, 0.58); }
+.tier-badge {
+  position: absolute; top: -11px; left: 24px; padding: 4px 10px;
+  border: 1px solid rgba(169, 156, 255, 0.4); border-radius: 99px;
+  background: #171a2c; color: #d7d2ff;
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.tier-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.tier-name { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--text-soft); }
+.tier-price { font-family: var(--display); font-size: 32px; font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+.tier-frames { display: flex; align-items: baseline; gap: 7px; margin-top: 18px; }
+.tier-frames b { font-family: var(--display); font-size: 25px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.tier-frames span { color: var(--muted-2); font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.tier-note { margin-top: 11px; min-height: 38px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.tier-meter { display: block; height: 3px; margin-top: 18px; border-radius: 99px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.tier-meter i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--indigo), var(--violet)); opacity: 0.85; }
+.tier-card.is-featured .tier-meter i { background: linear-gradient(90deg, #8f82ff, #d18aff); box-shadow: 0 0 12px rgba(169, 156, 255, 0.6); }
+.tier-cta { width: 100%; margin-top: 20px; }
+.pricing-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 18px; margin-top: 26px; color: var(--muted-2); font-size: 11px; }
+.pricing-foot span { display: inline-flex; align-items: center; gap: 7px; }
+.pricing-foot .icon { width: 13px; height: 13px; color: var(--violet); }
+.pricing-foot-dot { width: 3px; height: 3px; border-radius: 50%; background: #3b3f50; }
+
+/* ---------- Checkout notice ---------- */
+.checkout-toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 600;
+  max-width: min(92vw, 460px); padding: 13px 18px;
+  border: 1px solid rgba(169, 156, 255, 0.35); border-radius: 10px;
+  background: rgba(16, 18, 30, 0.97); color: #e6e3f2;
+  font-size: 12.5px; line-height: 1.5; text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  opacity: 0; transform: translate(-50%, 12px); pointer-events: none;
+  transition: opacity .25s var(--ease), transform .25s var(--ease);
+}
+.checkout-toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
 /* ---------- How it works ---------- */
 .how { padding-top: 130px; }
@@ -1205,6 +1247,7 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
   .bento-motion, .bento-text, .bento-export, .bento-local, .bento-discord { grid-column: span 1; }
   .bento-photo .layer-visual, .bento-timeline .tl-visual { min-height: 280px; }
   .access-panel { max-width: 620px; }
+  .tier-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .step:nth-child(3) { border-left: 0; }
   .step:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -1308,7 +1351,11 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
   .sp-template:nth-of-type(n+4) { display: none; }
   .access-panel { padding: 24px; }
   .access-head h3 { font-size: 25px; }
-  .tier-table tbody th, .tier-table tbody td { padding: 10px 0; }
+  .tier-grid { grid-template-columns: 1fr; }
+  .tier-card { padding: 24px 22px 22px; }
+  .tier-badge { left: 22px; }
+  .pricing-foot { gap: 8px 14px; }
+  .pricing-foot-dot { display: none; }
   .download-shell { padding: 26px 20px 22px; }
   .download-preview { display: none; }
   .download-option { grid-template-columns: 38px minmax(0, 1fr); padding: 13px; }

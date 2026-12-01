@@ -16,6 +16,7 @@
     });
   });
 
+  const header = $(".site-header");
   const updateHeader = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
   };
@@ -166,6 +167,38 @@
         event.preventDefault();
         activateTab(next, true);
       }
+    });
+  });
+
+  /* ---------- Tier checkout ---------- */
+  const checkout = config.checkout || {};
+  const checkoutToast = $("[data-checkout-toast]");
+  let checkoutTimer = 0;
+
+  const showCheckoutNotice = (message) => {
+    if (!checkoutToast) return;
+    checkoutToast.textContent = message;
+    checkoutToast.classList.add("is-visible");
+    window.clearTimeout(checkoutTimer);
+    checkoutTimer = window.setTimeout(() => {
+      checkoutToast.classList.remove("is-visible");
+    }, 4800);
+  };
+
+  $$("[data-checkout]").forEach((link) => {
+    const key = link.getAttribute("data-checkout");
+    const url = String(checkout[key] || "").trim();
+    if (url) {
+      link.setAttribute("href", url);
+      link.setAttribute("rel", "noopener");
+    } else {
+      link.setAttribute("href", "#");
+      link.setAttribute("aria-disabled", "true");
+    }
+    link.addEventListener("click", (event) => {
+      if (url) return;
+      event.preventDefault();
+      showCheckoutNotice("Checkout is coming online soon. Join the Discord to be first in line.");
     });
   });
 
