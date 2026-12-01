@@ -8,9 +8,9 @@ A static marketing site for the **Nyllism** universe and its desktop app,
 - Deployed on Vercel; any static host works.
 
 ```
-index.html          Nyllism hub (universe home) — links out to the apps
+index.html          Nyllism hub (universe home, universal tiers) — links to the apps
 apps/index.html     Nyllism Editing Software — the app sales page
-home.css             Hub-specific styles (app cards, hub hero, hub CTA)
+home.css            Hub-specific styles (hero rail, app cards, tiers, universe)
 styles.css          Full design system and responsive layout
 site.js             Menu, tabs, FAQ, dialog, scroll reveal, scroll spy
 site-config.js      Download URLs, Lemon Squeezy checkout links, Discord invite
@@ -19,9 +19,10 @@ assets/             Logo, banner art, fonts, app screen, photo stills
   og-hub.jpg         Social preview for the hub
 ```
 
-The root page is the **Nyllism hub**: the creative home of the Nyllism universe.
-The current app lives at [`apps/`](apps/) as its own page. Future apps will get
-their own subpages here later.
+The root page is the **Nyllism hub**: the creative home of the Nyllism universe
+and the canonical home of the **universal tiers**. The current app lives at
+[`apps/`](apps/) as its own page. Future apps will get their own subpages here
+later, and they inherit the same tier system.
 
 ## Preview locally
 
@@ -137,12 +138,16 @@ Any URL that returns the file directly works: Cloudflare R2, Backblaze B2,
 Bunny Storage, S3, or a release page on another service. Avoid sharing a page
 that requires a click before the download starts.
 
-## Tier checkout (Lemon Squeezy)
+## Universal tier checkout (Lemon Squeezy)
 
-The app page has a **Tiers** section (`#tiers`) with one card per tier. Each
-paid card carries a `data-checkout` key (`tier1` … `tier5`). Create a product
-for each tier in [Lemon Squeezy](https://www.lemonsqueezy.com/), then paste its
-checkout URL into `site-config.js`:
+Tiers are **universal across every Nyllism app**. The hub has the canonical
+section at `/#tiers`; the app page repeats the same six cards at `apps/#tiers`
+for convenience. Both use the same `data-checkout` keys (`tier1` … `tier5`),
+so one set of Lemon Squeezy products powers every page.
+
+Create a product for each tier in
+[Lemon Squeezy](https://www.lemonsqueezy.com/), then paste its checkout URL into
+`site-config.js`:
 
 ```js
 window.NYLLISM_SITE = {
@@ -171,6 +176,10 @@ Tier prices and frame allowances shown on the page:
 Until a URL is filled in, that tier's button shows a friendly “Checkout is
 coming online soon” notice — no dead links and no console errors. Once the
 Lemon Squeezy products exist, the buttons become direct checkout links.
+
+The six cards are duplicated in `index.html` and `apps/index.html` so both
+pages can sell directly. If prices or frame allowances change, update both
+copies; the checkout URLs in `site-config.js` are already shared.
 
 ## Before launch checklist
 
