@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "publishedAt": "2026-12-01T04:14:18.827Z",
+  "notes": "Nyllism Editing Software is ready. This release includes editor improvements, stability fixes and the new launcher with automatic updates.",
+  "installer": {
+    "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.Editing.Software.exe",
+    "size": 314860858,
+    "sha256": "9ad4617f188196355e137e5b66bfe0a4775684ceabebec405783d05669915643"
+  },
+  "portable": {
+    "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.Software.exe",
+    "size": 280452148,
+    "sha256": "be956fb8fa867927edd72cd844b83201199b41368767225dac681b0adeacb460"
+  }
+}

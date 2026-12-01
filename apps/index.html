@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nyllism Editing Software — Photo &amp; Video Studio for Windows</title>
+  <meta name="description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.">
+  <meta name="theme-color" content="#06070b">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nyllism Editing Software — Photo &amp; Video Studio for Windows">
+  <meta property="og:description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.">
+  <meta property="og:image" content="../assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nyllism Editing Software — Photo &amp; Video Studio for Windows">
+  <meta name="twitter:description" content="A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.">
+  <meta name="twitter:image" content="../assets/og-image.jpg">
+
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Nyllism Editing Software",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "description": "A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances.",
+    "author": { "@type": "Organization", "name": "Nyllism" },
+    "publisher": { "@type": "Organization", "name": "Nyllism" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#a99cff"/>
+        <stop offset="1" stop-color="#6d6cff"/>
+      </linearGradient>
+      <linearGradient id="g-histo" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#6d6cff" stop-opacity=".15"/>
+        <stop offset="1" stop-color="#a99cff" stop-opacity=".8"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><path d="M4 7V5h16v2M12 5v14M8 19h8"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4.9 19a9 9 0 1 1 14.2 0"/><path d="m12 13 4-4"/><circle cx="12" cy="13" r="1"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="6" rx="2"/><rect x="3" y="13" width="18" height="6" rx="2"/><path d="M7 8h.01M7 16h.01"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M19.5 5.6A16 16 0 0 0 15.6 4l-.5 1a14 14 0 0 0-6.2 0L8.4 4a16 16 0 0 0-3.9 1.6C2 9.3 1.3 12.9 1.6 16.4A16 16 0 0 0 6.4 19l1-1.4a10 10 0 0 1-1.5-.7l.4-.3a11.4 11.4 0 0 0 9.4 0l.4.3c-.5.3-1 .5-1.5.7l1 1.4a16 16 0 0 0 4.8-2.6c.4-4-.7-7.6-2.9-10.8ZM8.6 14.4c-.9 0-1.7-.9-1.7-2s.8-2 1.7-2 1.7.9 1.7 2-.8 2-1.7 2Zm6.8 0c-.9 0-1.7-.9-1.7-2s.8-2 1.7-2 1.7.9 1.7 2-.8 2-1.7 2Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="m5 3 14 9-6 1.5L10 20 5 3Z"/></symbol>
+    <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></symbol>
+    <symbol id="i-brush" viewBox="0 0 24 24"><path d="m14 4 6 6-8.5 8.5a3 3 0 0 1-4.2 0l-1.8-1.8a3 3 0 0 1 0-4.2L14 4Z"/><path d="m6 18-2 3"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/><circle cx="16" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8.1 8.1 12 12M20 4 8.1 15.9"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Nyllism — home">
+        <img class="brand-mark" src="../assets/logo-mark.webp" width="40" height="32" alt="">
+        <span class="brand-word">NYLLISM</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-sub">Editing Software</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="../index.html">All apps</a>
+        <a href="#inside">The difference</a>
+        <a href="#studio">Studio</a>
+        <a href="#features">What&rsquo;s inside</a>
+        <a href="#universe">Nyllism</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="build-pill"><span class="status-dot" aria-hidden="true"></span> v1.0 &middot; Windows</span>
+        <button class="btn btn-primary btn-sm" type="button" data-open-download>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          Download
+        </button>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="../index.html">All apps</a>
+      <a href="#inside">The difference</a>
+      <a href="#studio">Studio</a>
+      <a href="#features">What&rsquo;s inside</a>
+      <a href="#universe">Nyllism</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="btn btn-primary" type="button" data-open-download>
+      <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+      Download for Windows
+    </button>
+    <p>Windows installer + portable exe. Local-first, always.</p>
+  </div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-atmosphere" aria-hidden="true">
+        <div class="hero-orb hero-orb-a"></div>
+        <div class="hero-orb hero-orb-b"></div>
+        <img class="hero-watermark" src="../assets/nyllism-logo.webp" alt="" loading="eager">
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span></span>The desktop studio of the Nyllism universe</p>
+          <h1 id="hero-title">
+            <span class="hero-line">Nyllism is the universe.</span>
+            <em class="hero-line hero-line-serif">This is your studio.</em>
+          </h1>
+          <p class="hero-lead">Nyllism Editing Software is a local-first photo and video editor for Windows. Layered photo tools, a fast multitrack timeline, cinematic transitions, animated text, and creator utilities &mdash; all in one focused desktop app.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-open-download>
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+              Download for Windows
+            </button>
+            <a class="btn btn-ghost btn-lg" href="#inside">
+              See what&rsquo;s inside
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+          </div>
+          <p class="hero-meta">
+            <span>Windows installer + portable exe</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>No terminal</span>
+            <span class="meta-dot" aria-hidden="true"></span>
+            <span>Your media stays on your PC</span>
+          </p>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-halo" aria-hidden="true"></div>
+          <div class="app-window hero-app" role="img" aria-label="Preview of the Nyllism Editing Software workspace, editing a portrait with layers, colour adjustments, a live histogram and a four-track timeline.">
+            <div class="win-chrome" aria-hidden="true">
+              <div class="win-brand">
+                <img src="../assets/logo-mark.webp" width="20" height="16" alt="">
+                <span class="win-brand-copy"><b>NYLLISM</b><small>EDITING SOFTWARE</small></span>
+              </div>
+              <div class="win-modes">
+                <span class="is-active">Photo</span><span>Video</span><span>Studio</span>
+              </div>
+              <div class="win-project">
+                <b>Portrait Study</b>
+                <small>Untitled project &middot; saved locally</small>
+              </div>
+              <div class="win-chrome-right">
+                <span class="win-engine"><i></i>Engine online</span>
+                <span class="win-plan">Tier 03</span>
+                <span class="win-export">Export</span>
+              </div>
+            </div>
+
+            <div class="win-body" aria-hidden="true">
+              <aside class="win-media">
+                <div class="win-head"><span>Media</span><b>12</b></div>
+                <div class="win-media-grid">
+                  <figure class="is-active"><img src="../assets/media/thumb-portrait.jpg" alt=""><figcaption>portrait_04</figcaption></figure>
+                  <figure><img src="../assets/media/thumb-city.jpg" alt=""><figcaption>nightfall</figcaption></figure>
+                  <figure><img src="../assets/media/thumb-forest.jpg" alt=""><figcaption>highland</figcaption></figure>
+                  <figure><img src="../assets/media/thumb-castle.jpg" alt=""><figcaption>keep_02</figcaption></figure>
+                </div>
+                <div class="win-head"><span>Layers</span><b>5</b></div>
+                <ul class="win-layers">
+                  <li class="is-active"><span class="layer-eye"><svg class="icon"><use href="#i-eye"/></svg></span><img src="../assets/media/thumb-portrait.jpg" alt=""><span class="layer-name">Portrait<small>Normal</small></span></li>
+                  <li><span class="layer-eye"><svg class="icon"><use href="#i-eye"/></svg></span><span class="layer-swatch tint"></span><span class="layer-name">Indigo wash<small>Soft light</small></span></li>
+                  <li><span class="layer-eye"><svg class="icon"><use href="#i-eye"/></svg></span><span class="layer-swatch type">T</span><span class="layer-name">Title / Nyllism<small>Screen</small></span></li>
+                  <li><span class="layer-eye"><svg class="icon"><use href="#i-eye"/></svg></span><span class="layer-swatch grain"></span><span class="layer-name">Film grain<small>Overlay</small></span></li>
+                  <li class="is-muted"><span class="layer-eye"><svg class="icon"><use href="#i-eye"/></svg></span><span class="layer-swatch grade"></span><span class="layer-name">Colour grade<small>Multiply</small></span></li>
+                </ul>
+              </aside>
+
+              <section class="win-workspace">
+                <div class="win-toolbar">
+                  <span class="tool is-active"><svg class="icon"><use href="#i-cursor"/></svg></span>
+                  <span class="tool"><svg class="icon"><use href="#i-crop"/></svg></span>
+                  <span class="tool"><svg class="icon"><use href="#i-type"/></svg></span>
+                  <span class="tool"><svg class="icon"><use href="#i-brush"/></svg></span>
+                  <span class="tool"><svg class="icon"><use href="#i-layers"/></svg></span>
+                  <span class="toolbar-rule"></span>
+                  <span class="tool-text">Guides</span>
+                  <span class="tool-text is-on">Snap</span>
+                  <span class="toolbar-spacer"></span>
+                  <span class="tool-text">82%</span>
+                </div>
+                <div class="win-view">
+                  <div class="artboard">
+                    <img src="../assets/still-portrait.jpg" alt="">
+                    <div class="artboard-grade"></div>
+                    <div class="artboard-copy">
+                      <span class="artboard-kicker">A NYLLISM STUDY</span>
+                      <span class="artboard-title">Quiet<br><i>light</i></span>
+                    </div>
+                    <div class="selection">
+                      <i class="handle h1"></i><i class="handle h2"></i><i class="handle h3"></i><i class="handle h4"></i>
+                      <span class="selection-size">2400 &times; 1350</span>
+                    </div>
+                    <span class="guide guide-x"></span>
+                    <span class="guide guide-y"></span>
+                  </div>
+                </div>
+                <div class="win-status">
+                  <span>2400 &times; 1350</span><span>sRGB</span><span>Layer 1 of 5</span>
+                  <span class="status-spacer"></span><span>Zoom 82%</span>
+                </div>
+              </section>
+
+              <aside class="win-props">
+                <div class="win-prop-tabs"><span class="is-active">Adjust</span><span>Colour</span><span>Effects</span></div>
+                <div class="win-prop-block">
+                  <div class="prop-head"><span>Light</span><small>Live</small></div>
+                  <div class="prop-row"><span>Exposure</span><b>+0.18</b></div>
+                  <div class="slider"><i style="width:62%"></i><u style="left:62%"></u></div>
+                  <div class="prop-row"><span>Contrast</span><b>+12</b></div>
+                  <div class="slider"><i style="width:58%"></i><u style="left:58%"></u></div>
+                  <div class="prop-row"><span>Highlights</span><b>&minus;24</b></div>
+                  <div class="slider"><i style="width:36%"></i><u style="left:36%"></u></div>
+                  <div class="prop-row"><span>Shadow</span><b>+9</b></div>
+                  <div class="slider"><i style="width:55%"></i><u style="left:55%"></u></div>
+                </div>
+                <div class="win-prop-block">
+                  <div class="prop-head"><span>Histogram</span><small>RGB</small></div>
+                  <svg class="histogram" viewBox="0 0 140 42" preserveAspectRatio="none">
+                    <path d="M0 42V38l5-6 5 3 5-9 5-2 5 7 5-12 5-3 5 9 5-14 5-2 5 11 5-4 5 6 5-10 5-1 5 8 5-12 5 2 5 9 5-5 5 4 5-8 5 1 5 7 5-5 5 3 5-3 5 2 5-1v42Z" fill="url(#g-histo)"/>
+                  </svg>
+                </div>
+                <div class="win-prop-block prop-curve">
+                  <div class="prop-head"><span>Curves</span><small>Soft film</small></div>
+                  <svg class="curve" viewBox="0 0 140 70" preserveAspectRatio="none">
+                    <path class="curve-grid" d="M0 23.3h140M0 46.6h140M46.6 0v70M93.3 0v70"/>
+                    <path class="curve-line" d="M0 70C26 62 34 58 52 44S83 19 104 12s23-6 36-8"/>
+                    <circle cx="96" cy="18" r="2.6"/>
+                  </svg>
+                </div>
+              </aside>
+            </div>
+
+            <div class="win-timeline" aria-hidden="true">
+              <div class="timeline-head">
+                <b>Timeline</b><span class="timecode">00:00:24:12</span>
+                <span class="timeline-hint">Snap on &middot; 3 video + 1 text</span>
+                <span class="timeline-zoom">&minus; <i>100%</i> +</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="track-labels"><span>V3</span><span>V2</span><span>V1</span><span>T1</span></div>
+                <div class="track-area">
+                  <div class="timeline-ruler"><i>0:00</i><i>0:02</i><i>0:04</i><i>0:06</i><i>0:08</i><i>0:10</i><i>0:12</i></div>
+                  <div class="track"><span class="clip clip-violet" style="left:2%;width:26%">b_roll_03</span><span class="clip clip-violet" style="left:30%;width:22%">b_roll_07</span><span class="clip clip-violet" style="left:54%;width:30%">overlay_02</span></div>
+                  <div class="track"><span class="clip clip-blue" style="left:0;width:34%">portrait_04</span><span class="clip clip-pink" style="left:36%;width:28%">nightfall</span><span class="clip clip-blue" style="left:66%;width:24%">highland</span></div>
+                  <div class="track"><span class="clip clip-indigo" style="left:0;width:52%">master_cut</span><span class="clip clip-amber" style="left:54%;width:36%">keep_02</span></div>
+                  <div class="track track-text"><span class="clip clip-text" style="left:18%;width:34%">T&nbsp;&nbsp;Quiet light</span><span class="clip clip-text" style="left:60%;width:28%">T&nbsp;&nbsp;Nyllism</span></div>
+                  <span class="playhead" style="left:44%"><i></i></span>
+                  <span class="transition" style="left:35%"></span>
+                  <span class="transition" style="left:65%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-chip chip-local">
+            <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><b>100% local</b><small>Nothing leaves your PC</small></span>
+          </div>
+          <div class="hero-chip chip-fps">
+            <span class="chip-fps-value">2,400</span>
+            <span><b>frames per second</b><small>Custom export rate</small></span>
+          </div>
+          <div class="hero-chip chip-motion">
+            <span class="chip-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+            <span><b>36 transitions</b><small>25 clip animations</small></span>
+          </div>
+        </div>
+
+        <div class="stat-band reveal" aria-label="Nyllism Editing Software at a glance">
+          <div class="stat">
+            <span class="stat-value">3<span class="stat-plus">+1</span></span>
+            <span class="stat-label">Video + text tracks</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">36</span>
+            <span class="stat-label">Cinematic transitions</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">2,400</span>
+            <span class="stat-label">Max export fps</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">0</span>
+            <span class="stat-label">Cloud uploads</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section manifesto" id="inside" aria-labelledby="inside-title">
+      <div class="container">
+        <div class="section-split">
+          <div class="section-intro reveal">
+            <p class="eyebrow"><span></span>01 / The difference</p>
+            <h2 id="inside-title">Not another editor.<br><em>A different place to create.</em></h2>
+          </div>
+          <div class="manifesto-copy reveal" style="--delay:.1s">
+            <p class="manifesto-lead">Nyllism Editing Software brings photo work, video editing, motion, and text into one clean workspace. It is built to feel immediate &mdash; open it, drop in your media, and start shaping the edit.</p>
+            <p class="manifesto-sub">No cloud upload. No complicated setup. No barrier between the idea and the timeline.</p>
+            <ul class="manifesto-tags" aria-label="Workspace principles">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Layered photo</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Multitrack video</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Motion &amp; titles</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Local-first</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="manifesto-statement reveal">
+          <p><span class="statement-rule" aria-hidden="true"></span>Open it. Drop in your media. <em>Start shaping the edit.</em></p>
+          <span class="statement-mark" aria-hidden="true">N</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-section" id="studio" aria-labelledby="studio-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span></span>02 / Inside the studio</p>
+            <h2 id="studio-title">One workspace.<br><em>Every layer of the craft.</em></h2>
+          </div>
+          <p class="head-copy">Move between photo, timeline, motion, and type without leaving the room. The interface stays quiet so the work can be loud.</p>
+        </div>
+
+        <div class="studio-tabs reveal" role="tablist" aria-label="Studio preview views">
+          <button class="studio-tab is-active" id="tab-photo" type="button" role="tab" aria-selected="true" aria-controls="panel-photo" data-tab="photo" data-note="Layers, masks, curves and a live histogram — photo work with real depth, without a second app.">
+            <span class="tab-num">01</span>
+            <span class="tab-body"><b>Photo</b><small>Layers &amp; colour</small></span>
+            <span class="tab-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="studio-tab" id="tab-timeline" type="button" role="tab" aria-selected="false" aria-controls="panel-timeline" data-tab="timeline" tabindex="-1" data-note="Three video tracks, a dedicated text track, and a frame-accurate playhead that keeps up with the cut.">
+            <span class="tab-num">02</span>
+            <span class="tab-body"><b>Timeline</b><small>Cuts &amp; tracks</small></span>
+            <span class="tab-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="studio-tab" id="tab-motion" type="button" role="tab" aria-selected="false" aria-controls="panel-motion" data-tab="motion" tabindex="-1" data-note="36 transitions, 25 clip animations, 16 text animations and 12 motion presets — movement without building every keyframe by hand.">
+            <span class="tab-num">03</span>
+            <span class="tab-body"><b>Motion</b><small>Transitions &amp; presets</small></span>
+            <span class="tab-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button class="studio-tab" id="tab-text" type="button" role="tab" aria-selected="false" aria-controls="panel-text" data-tab="text" tabindex="-1" data-note="Templates, outlines, shadows, spacing and entrance animations — titles that perform, not just sit there.">
+            <span class="tab-num">04</span>
+            <span class="tab-body"><b>Text</b><small>Titles &amp; captions</small></span>
+            <span class="tab-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+
+        <div class="app-window studio-window reveal" data-studio-window>
+          <div class="win-chrome studio-chrome" aria-hidden="true">
+            <div class="win-brand">
+              <img src="../assets/logo-mark.webp" width="20" height="16" alt="">
+              <span class="win-brand-copy"><b>NYLLISM</b><small>EDITING SOFTWARE</small></span>
+            </div>
+            <div class="win-modes" data-chrome-modes>
+              <span class="is-active" data-mode-for="photo">Photo</span>
+              <span data-mode-for="timeline">Video</span>
+              <span data-mode-for="motion">Studio</span>
+            </div>
+            <div class="win-project">
+              <b data-studio-project>Portrait Study</b>
+              <small>Studio preview &middot; all edits local</small>
+            </div>
+            <div class="win-chrome-right">
+              <span class="win-engine"><i></i>Engine online</span>
+              <span class="win-plan">Local workspace</span>
+              <span class="win-export">Export</span>
+            </div>
+          </div>
+
+          <div class="studio-panels">
+            <div class="studio-panel is-active" id="panel-photo" role="tabpanel" aria-labelledby="tab-photo" data-panel="photo">
+              <div class="sp-photo" aria-hidden="true">
+                <aside class="sp-side sp-media-side">
+                  <div class="sp-side-head"><span>Media</span><b>08</b></div>
+                  <div class="sp-thumb-grid">
+                    <figure class="is-active"><img src="../assets/media/thumb-portrait.jpg" alt=""><figcaption>portrait_04</figcaption></figure>
+                    <figure><img src="../assets/media/thumb-city.jpg" alt=""><figcaption>nightfall</figcaption></figure>
+                    <figure><img src="../assets/media/thumb-forest.jpg" alt=""><figcaption>highland</figcaption></figure>
+                    <figure><img src="../assets/media/thumb-castle.jpg" alt=""><figcaption>keep_02</figcaption></figure>
+                  </div>
+                  <div class="sp-side-head"><span>Layers</span><b>6</b></div>
+                  <ul class="sp-layers">
+                    <li class="is-active"><svg class="icon"><use href="#i-eye"/></svg><img src="../assets/media/thumb-portrait.jpg" alt=""><span>Portrait<small>Normal</small></span></li>
+                    <li><svg class="icon"><use href="#i-eye"/></svg><span class="layer-swatch tint"></span><span>Indigo wash<small>Soft light</small></span></li>
+                    <li><svg class="icon"><use href="#i-eye"/></svg><span class="layer-swatch type">T</span><span>Quiet light<small>Screen</small></span></li>
+                    <li><svg class="icon"><use href="#i-eye"/></svg><span class="layer-swatch grain"></span><span>Film grain<small>Overlay</small></span></li>
+                    <li class="is-muted"><svg class="icon"><use href="#i-eye"/></svg><span class="layer-swatch grade"></span><span>Grade<small>Multiply</small></span></li>
+                  </ul>
+                  <div class="sp-blend-row"><span>Blend</span><b>Soft light</b><svg class="icon"><use href="#i-chevron"/></svg></div>
+                </aside>
+
+                <div class="sp-photo-main">
+                  <div class="sp-toolbar">
+                    <span class="tool is-active"><svg class="icon"><use href="#i-cursor"/></svg></span>
+                    <span class="tool"><svg class="icon"><use href="#i-crop"/></svg></span>
+                    <span class="tool"><svg class="icon"><use href="#i-type"/></svg></span>
+                    <span class="tool"><svg class="icon"><use href="#i-brush"/></svg></span>
+                    <span class="tool"><svg class="icon"><use href="#i-layers"/></svg></span>
+                    <span class="sp-tool-chip"><svg class="icon"><use href="#i-crop"/></svg>Crop &middot; 16:9</span>
+                    <span class="spacer"></span>
+                    <span class="sp-tool-text">Fit</span>
+                  </div>
+                  <div class="sp-photo-canvas">
+                    <div class="sp-artboard">
+                      <img src="../assets/still-portrait.jpg" alt="">
+                      <div class="sp-artboard-grade"></div>
+                      <div class="sp-artboard-copy"><span>A NYLLISM STUDY</span><b>Quiet<br><i>light</i></b></div>
+                      <div class="sp-selection"><i></i><i></i><i></i><i></i><span>Mask &middot; feathered</span></div>
+                      <span class="sp-crop-grid"></span>
+                    </div>
+                    <span class="sp-float sp-float-hist"><svg class="icon"><use href="#i-sliders"/></svg>Live histogram</span>
+                    <span class="sp-float sp-float-zoom">82%</span>
+                  </div>
+                  <div class="sp-filmstrip">
+                    <span class="sp-strip-label">Filmstrip</span>
+                    <img src="../assets/media/thumb-portrait.jpg" alt=""><img src="../assets/media/thumb-city.jpg" alt=""><img src="../assets/media/thumb-forest.jpg" alt=""><img src="../assets/media/thumb-castle.jpg" alt="">
+                    <span class="sp-strip-time">00:00:04:08</span>
+                  </div>
+                </div>
+
+                <aside class="sp-side sp-adjust-side">
+                  <div class="sp-prop-tabs"><span class="is-active">Colour</span><span>Light</span><span>Detail</span></div>
+                  <div class="sp-prop-block">
+                    <div class="sp-prop-head"><span>Colour grade</span><small>Cinematic</small></div>
+                    <div class="sp-slider-row"><span>Temperature</span><b>&minus;8</b></div>
+                    <div class="slider"><i style="width:44%"></i><u style="left:44%"></u></div>
+                    <div class="sp-slider-row"><span>Tint</span><b>+4</b></div>
+                    <div class="slider"><i style="width:54%"></i><u style="left:54%"></u></div>
+                    <div class="sp-slider-row"><span>Vibrance</span><b>+18</b></div>
+                    <div class="slider"><i style="width:66%"></i><u style="left:66%"></u></div>
+                    <div class="sp-slider-row"><span>Saturation</span><b>&minus;6</b></div>
+                    <div class="slider"><i style="width:47%"></i><u style="left:47%"></u></div>
+                  </div>
+                  <div class="sp-prop-block">
+                    <div class="sp-prop-head"><span>Histogram</span><small>RGB</small></div>
+                    <svg class="histogram" viewBox="0 0 140 42" preserveAspectRatio="none">
+                      <path d="M0 42V39l4-5 4 2 4-8 4-1 4 6 4-11 4-2 4 8 4-12 4-1 4 10 4-3 4 5 4-9 4-1 4 7 4-10 4 2 4 8 4-4 4 3 4-7 4 1 4 6 4-3 4 2 4-2v41Z" fill="url(#g-histo)"/>
+                    </svg>
+                  </div>
+                  <div class="sp-presets"><span class="is-active">Cinematic</span><span>Warm</span><span>Mono</span><span>Fade</span></div>
+                </aside>
+              </div>
+            </div>
+
+            <div class="studio-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" data-panel="timeline" hidden>
+              <div class="sp-timeline" aria-hidden="true">
+                <div class="sp-timeline-main">
+                  <div class="sp-preview">
+                    <img src="../assets/still-city.jpg" alt="">
+                    <div class="sp-preview-shade"></div>
+                    <div class="sp-preview-copy"><small>SCENE 03 / NIGHTFALL</small><b>Leave the<br><i>light on.</i></b></div>
+                    <div class="sp-playbar">
+                      <span class="sp-play"><svg class="icon"><use href="#i-play"/></svg></span>
+                      <span class="sp-time">00:00:24:12</span>
+                      <span class="sp-progress"><i></i></span>
+                      <span class="sp-time">00:00:48:00</span>
+                      <span class="sp-vol"><svg class="icon"><use href="#i-volume"/></svg></span>
+                    </div>
+                  </div>
+
+                  <div class="sp-track-editor">
+                    <div class="sp-track-head"><b>Timeline</b><span>Frame 588 / 1152</span><span class="sp-snap">Snapping on</span></div>
+                    <div class="sp-track-grid">
+                      <div class="sp-track-labels"><span>V3</span><span>V2</span><span>V1</span><span>T1</span></div>
+                      <div class="sp-track-area">
+                        <div class="sp-ruler"><i>0:00</i><i>0:04</i><i>0:08</i><i>0:12</i><i>0:16</i><i>0:20</i><i>0:24</i><i>0:28</i><i>0:32</i></div>
+                        <div class="sp-track"><span class="clip clip-violet" style="left:2%;width:25%">grade.mov</span><span class="clip clip-violet" style="left:29%;width:23%">glow.mov</span><span class="clip clip-violet" style="left:54%;width:31%">grain.mov</span></div>
+                        <div class="sp-track"><span class="clip clip-blue" style="left:0;width:34%">nightfall_a</span><span class="clip clip-pink" style="left:36%;width:28%">nightfall_b</span><span class="clip clip-blue" style="left:66%;width:24%">street_04</span></div>
+                        <div class="sp-track"><span class="clip clip-indigo" style="left:0;width:52%">master_cut</span><span class="clip clip-amber" style="left:54%;width:36%">keep_02</span></div>
+                        <div class="sp-track sp-track-text"><span class="clip clip-text" style="left:18%;width:34%">T&nbsp;&nbsp;Leave the light on</span><span class="clip clip-text" style="left:60%;width:28%">T&nbsp;&nbsp;Nyllism</span></div>
+                        <span class="playhead" style="left:44%"><i></i></span>
+                        <span class="transition" style="left:35%"></span>
+                        <span class="transition" style="left:65%"></span>
+                        <span class="sp-tl-tooltip">00:00:24:12 &middot; V1</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="sp-clip-side">
+                  <div class="sp-side-head"><span>Clip</span><b>V1 &middot; 03</b></div>
+                  <div class="sp-clip-preview"><img src="../assets/media/thumb-city.jpg" alt=""><span>nightfall_b.mp4<small>1920 &times; 1080 &middot; 24 fps</small></span></div>
+                  <div class="sp-clip-field"><span>Speed</span><b>1.0&times;</b><div class="slider"><i style="width:50%"></i><u style="left:50%"></u></div></div>
+                  <div class="sp-clip-field"><span>Volume</span><b>&minus;6 dB</b><div class="slider"><i style="width:42%"></i><u style="left:42%"></u></div></div>
+                  <div class="sp-clip-split"><span>Fade in <b>0.4s</b></span><span>Fade out <b>0.8s</b></span></div>
+                  <div class="sp-clip-toggles"><span class="is-on"><svg class="icon"><use href="#i-check"/></svg>Flip H</span><span>Flip V</span></div>
+                  <div class="sp-transition-card">
+                    <div><small>Transition out</small><b>Prism wipe</b></div>
+                    <span class="sp-transition-graphic"></span>
+                    <span class="sp-duration">0.8s</span>
+                  </div>
+                </aside>
+              </div>
+            </div>
+
+            <div class="studio-panel" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion" data-panel="motion" hidden>
+              <div class="sp-motion" aria-hidden="true">
+                <div class="sp-motion-stage">
+                  <div class="sp-split sp-split-a"><img src="../assets/still-forest.jpg" alt=""></div>
+                  <div class="sp-split sp-split-b"><img src="../assets/still-castle.jpg" alt=""></div>
+                  <span class="sp-split-line"></span>
+                  <span class="sp-split-label">Prism wipe &middot; 0.8s</span>
+                  <span class="sp-motion-badge"><svg class="icon"><use href="#i-spark"/></svg>36 transitions</span>
+                  <div class="sp-motion-caption"><small>MOTION PRESET / 06</small><b>Directional blur</b></div>
+                </div>
+
+                <aside class="sp-motion-side">
+                  <div class="sp-side-head"><span>Motion</span><b>12 presets</b></div>
+                  <div class="sp-motion-tile is-active"><span class="tile-graphic tile-wipe"></span><span><b>Prism wipe</b><small>Directional</small></span></div>
+                  <div class="sp-motion-tile"><span class="tile-graphic tile-zoom"></span><span><b>Slow push</b><small>Camera</small></span></div>
+                  <div class="sp-motion-tile"><span class="tile-graphic tile-drift"></span><span><b>Soft drift</b><small>Ambient</small></span></div>
+                  <div class="sp-curve-card">
+                    <div class="sp-prop-head"><span>Easing</span><small>Custom</small></div>
+                    <svg class="curve" viewBox="0 0 150 70" preserveAspectRatio="none">
+                      <path class="curve-grid" d="M0 23.3h150M0 46.6h150M50 0v70M100 0v70"/>
+                      <path class="curve-line" d="M8 66C45 66 46 14 78 12s47-4 64-4"/>
+                      <circle cx="78" cy="12" r="2.8"/><circle cx="8" cy="66" r="2.2"/>
+                    </svg>
+                  </div>
+                  <div class="sp-motion-duration"><span>Duration</span><b>0.80s</b></div>
+                  <div class="slider"><i style="width:40%"></i><u style="left:40%"></u></div>
+                </aside>
+
+                <div class="sp-transition-strip">
+                  <span class="strip-title">Transitions</span>
+                  <span class="sp-tr-tile is-active"><i class="tr-wipe"></i>Prism</span>
+                  <span class="sp-tr-tile"><i class="tr-fade"></i>Fade</span>
+                  <span class="sp-tr-tile"><i class="tr-slide"></i>Slide</span>
+                  <span class="sp-tr-tile"><i class="tr-circle"></i>Circle</span>
+                  <span class="sp-tr-tile"><i class="tr-pixel"></i>Pixelize</span>
+                  <span class="sp-tr-tile"><i class="tr-blur"></i>Blur</span>
+                  <span class="sp-tr-more">+30</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" data-panel="text" hidden>
+              <div class="sp-text" aria-hidden="true">
+                <div class="sp-text-stage">
+                  <img src="../assets/still-portrait.jpg" alt="">
+                  <div class="sp-text-shade"></div>
+                  <div class="sp-title-art">
+                    <span>NYLLISM EDITING SOFTWARE</span>
+                    <b>Leave<br><i>your mark.</i></b>
+                  </div>
+                  <div class="sp-title-box"><i></i><i></i><i></i><i></i><span>Title &middot; 64 px</span></div>
+                  <div class="sp-text-safe"><span>Safe area</span></div>
+                </div>
+
+                <aside class="sp-text-side">
+                  <div class="sp-side-head"><span>Title</span><b>Text layer</b></div>
+                  <div class="sp-font-card"><span class="font-aa">Aa</span><span><b>Bebas Neue</b><small>Bundled &middot; 36 fonts</small></span><svg class="icon"><use href="#i-chevron"/></svg></div>
+                  <div class="sp-text-fields">
+                    <div class="sp-slider-row"><span>Size</span><b>64</b></div>
+                    <div class="slider"><i style="width:64%"></i><u style="left:64%"></u></div>
+                    <div class="sp-slider-row"><span>Tracking</span><b>+12</b></div>
+                    <div class="slider"><i style="width:58%"></i><u style="left:58%"></u></div>
+                    <div class="sp-slider-row"><span>Line height</span><b>0.92</b></div>
+                    <div class="slider"><i style="width:46%"></i><u style="left:46%"></u></div>
+                  </div>
+                  <div class="sp-text-swatches"><i class="is-active"></i><i></i><i></i><i></i><span>#F2F0EB</span></div>
+                  <div class="sp-text-toggles"><span class="is-on">Outline</span><span>Shadow</span><span>Background</span></div>
+                  <div class="sp-text-anim">
+                    <small>Entrance animation</small>
+                    <div class="sp-anim-chips"><span class="is-active">Rise &amp; blur</span><span>Type on</span><span>Split</span></div>
+                  </div>
+                </aside>
+
+                <div class="sp-text-strip">
+                  <span class="strip-title">Templates</span>
+                  <span class="sp-template is-active"><b>Cinematic</b><i>AA</i></span>
+                  <span class="sp-template"><b>Editorial</b><i>aa</i></span>
+                  <span class="sp-template"><b>Statement</b><i>AQ</i></span>
+                  <span class="sp-template"><b>Caption</b><i>Ab</i></span>
+                  <span class="sp-tr-more">+16</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-note" aria-live="polite">
+          <span class="note-index" data-studio-index>01</span>
+          <p data-studio-note>Layers, masks, curves and a live histogram &mdash; photo work with real depth, without a second app.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span></span>03 / What&rsquo;s inside</p>
+            <h2 id="features-title">Built for the whole edit.<br><em>Not just the highlight.</em></h2>
+          </div>
+          <p class="head-copy">Seven pieces of the studio, working as one. No mode-switching detours, no cloud tabs, no waiting on a render farm.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-photo reveal">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><span class="card-index">01</span></div>
+            <div class="bento-visual layer-visual" aria-hidden="true">
+              <div class="layer-stack">
+                <div class="layer-img layer-img-back"><img src="../assets/still-castle.jpg" alt=""></div>
+                <div class="layer-img layer-img-mid"><img src="../assets/still-forest.jpg" alt=""></div>
+                <div class="layer-img layer-img-front"><img src="../assets/still-portrait.jpg" alt=""><span class="layer-tag">Portrait &middot; Normal</span></div>
+              </div>
+              <div class="mini-layer-panel">
+                <div class="mini-panel-head">Layers <span>5</span></div>
+                <div class="mini-layer is-active"><svg class="icon"><use href="#i-eye"/></svg><img src="../assets/media/thumb-portrait.jpg" alt=""><span>Portrait<small>Normal</small></span></div>
+                <div class="mini-layer"><svg class="icon"><use href="#i-eye"/></svg><span class="layer-swatch tint"></span><span>Indigo wash<small>Soft light</small></span></div>
+                <div class="mini-layer"><svg class="icon"><use href="#i-eye"/></svg><span class="layer-swatch grain"></span><span>Film grain<small>Overlay</small></span></div>
+                <div class="mini-hist"><i></i><svg viewBox="0 0 120 28" preserveAspectRatio="none"><path d="M0 28V24l5-2 5 3 5-8 5 2 5 5 5-10 5-3 5 7 5-9 5 1 5 7 5-4 5 3 5-6 5 1 5 5 5-7 5 2 5 6 5-3 5 2 5-4 5 1v5Z" fill="url(#g-histo)"/></svg></div>
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3>Photo editing with real depth</h3>
+              <p>Work with layers, blend modes, selections, masks, crop, curves, levels, live histogram, brush and eraser tools, text layers, free transform, guides, and an eyedropper.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-timeline reveal" style="--delay:.08s">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-film"/></svg></span><span class="card-index">02</span></div>
+            <div class="bento-visual tl-visual" aria-hidden="true">
+              <div class="tl-preview"><img src="../assets/still-city.jpg" alt=""><span class="tl-play"><svg class="icon"><use href="#i-play"/></svg></span><span class="tl-preview-tag">Scene 03 &middot; Nightfall</span></div>
+              <div class="mini-timeline">
+                <div class="mini-ruler"><i>0:00</i><i>0:04</i><i>0:08</i><i>0:12</i><i>0:16</i><i>0:20</i><i>0:24</i></div>
+                <div class="mini-track"><span class="clip clip-violet" style="left:4%;width:42%">grade.mov</span><span class="clip clip-violet" style="left:48%;width:34%">glow.mov</span></div>
+                <div class="mini-track"><span class="clip clip-blue" style="left:0;width:33%">nightfall_a</span><span class="clip clip-pink" style="left:35%;width:30%">nightfall_b</span><span class="clip clip-blue" style="left:67%;width:25%">street_04</span></div>
+                <div class="mini-track"><span class="clip clip-indigo" style="left:0;width:55%">master_cut</span><span class="clip clip-amber" style="left:57%;width:34%">keep_02</span></div>
+                <div class="mini-track mini-track-text"><span class="clip clip-text" style="left:20%;width:40%">T&nbsp;&nbsp;Leave the light on</span></div>
+                <span class="playhead" style="left:46%"><i></i></span>
+                <span class="transition" style="left:34%"></span>
+                <span class="transition" style="left:66%"></span>
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3>A video timeline that keeps up</h3>
+              <p>Three video tracks plus a dedicated text track. Frame-accurate playhead, snapping, trim and move, speed control, volume, fades, flips, and smooth preview playback.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-motion reveal">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="card-index">03</span></div>
+            <div class="bento-visual motion-visual" aria-hidden="true">
+              <span class="motion-wash"></span>
+              <div class="motion-metrics">
+                <span><b>36</b><small>Transitions</small></span>
+                <span><b>25</b><small>Clip animations</small></span>
+                <span><b>16</b><small>Text animations</small></span>
+                <span><b>12</b><small>Motion presets</small></span>
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3>Motion without the friction</h3>
+              <p>Choose from 36 transitions, 25 clip animations, 16 text animations, and 12 motion presets. Add movement to clips, titles, and overlays without building every keyframe by hand.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-text reveal" style="--delay:.06s">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-type"/></svg></span><span class="card-index">04</span></div>
+            <div class="bento-visual text-visual" aria-hidden="true">
+              <span class="text-visual-aa">Aa</span>
+              <span class="text-visual-serif">Leave your mark.</span>
+              <div class="text-visual-chips"><span>Outline</span><span>Shadow</span><span>Spacing</span></div>
+            </div>
+            <div class="card-copy">
+              <h3>Text that performs</h3>
+              <p>Style titles with templates, alignment, outlines, shadows, spacing, background colors, and entrance/exit animations.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-export reveal" style="--delay:.12s">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg></span><span class="card-index">05</span></div>
+            <div class="bento-visual export-visual" aria-hidden="true">
+              <svg class="fps-dial" viewBox="0 0 140 140">
+                <circle class="dial-track" cx="70" cy="70" r="56"/>
+                <circle class="dial-progress" cx="70" cy="70" r="56"/>
+                <g class="dial-ticks">
+                  <line x1="70" y1="8" x2="70" y2="16"/><line x1="70" y1="124" x2="70" y2="132"/>
+                  <line x1="8" y1="70" x2="16" y2="70"/><line x1="124" y1="70" x2="132" y2="70"/>
+                  <line x1="26" y1="26" x2="32" y2="32"/><line x1="108" y1="108" x2="114" y2="102"/>
+                  <line x1="26" y1="114" x2="32" y2="108"/><line x1="108" y1="32" x2="114" y2="38"/>
+                </g>
+              </svg>
+              <span class="fps-value">2,400<small>fps max</small></span>
+              <span class="fps-range">1 &rarr; 2,400</span>
+            </div>
+            <div class="card-copy">
+              <h3>Export your way</h3>
+              <p>Match your source frame rate automatically or set a custom export rate from 1 to 2,400 fps. Photo exports bake in your adjustments, crop, layers, and tone work.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-local reveal">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><span class="card-index">06</span></div>
+            <div class="bento-visual local-visual" aria-hidden="true">
+              <div class="local-drive">
+                <span class="drive-icon"><svg class="icon"><use href="#i-drive"/></svg></span>
+                <span><b>Your machine</b><small>Engine workspace</small></span>
+                <span class="local-status"><i></i>Local</span>
+              </div>
+              <div class="local-meters">
+                <span><i style="width:22%"></i><b>Media</b><small>Stays here</small></span>
+                <span><i style="width:14%"></i><b>Uploads</b><small>0 bytes</small></span>
+              </div>
+              <div class="local-badges"><span>Simple installer</span><span>Portable exe</span><span>No cloud</span></div>
+            </div>
+            <div class="card-copy">
+              <h3>Local by design</h3>
+              <p>Your media stays on your machine. The editor runs locally, the installer is simple, and the portable exe lets you work without a traditional install.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-discord reveal" style="--delay:.08s">
+            <div class="card-top"><span class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg></span><span class="card-index">07</span></div>
+            <div class="bento-visual discord-visual" aria-hidden="true">
+              <div class="presence-card">
+                <div class="presence-top"><span class="presence-avatar">N</span><span><b>Nyllo</b><small>Editing thru Nyllism</small></span><span class="presence-live"><i></i>Rich Presence</span></div>
+                <div class="presence-body"><span class="presence-thumb"><img src="../assets/media/thumb-portrait.jpg" alt=""></span><span><b>Portrait Study</b><small>Photo &middot; 5 layers</small></span></div>
+                <div class="presence-bar"><i></i></div>
+                <div class="presence-foot"><span><svg class="icon"><use href="#i-discord"/></svg>Connected</span><span class="tier-chip">Tier 03 &middot; 100,000 frames</span></div>
+              </div>
+            </div>
+            <div class="card-copy">
+              <h3>Built into Nyllism</h3>
+              <p>Connect Discord to carry your Nyllism tier into the app, show what you&rsquo;re editing through Rich Presence, and stay connected to the community.</p>
+              <a class="inline-link" href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">Join the Nyllism Discord <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section universe" id="universe" aria-labelledby="universe-title">
+      <div class="universe-atmosphere" aria-hidden="true">
+        <img src="../assets/nyllism-banner.gif" alt="" loading="lazy" decoding="async">
+        <span class="universe-orb"></span>
+      </div>
+      <div class="container">
+        <div class="universe-grid">
+          <div class="universe-copy reveal">
+            <p class="eyebrow"><span></span>04 / The world around the work</p>
+            <h2 id="universe-title">Nyllism is bigger<br><em>than one app.</em></h2>
+            <p class="universe-lead">Nyllism is the world around the work &mdash; a creative identity, a community, and a place to belong.</p>
+            <p class="universe-sub">Nyllism Editing Software is the desktop studio built for that world. It is where the edit happens.</p>
+
+            <div class="world-map" aria-label="Nyllism is the universe; Nyllism Editing Software is the app within it">
+              <div class="world-card world-universe">
+                <span class="world-kicker">The universe</span>
+                <div class="world-title-row">
+                  <img src="../assets/logo-mark.webp" width="31" height="25" alt="">
+                  <span class="world-name">NYLLISM</span>
+                  <span class="world-pill">Not an app</span>
+                </div>
+                <p>Creative identity &middot; community &middot; culture</p>
+              </div>
+              <div class="world-connector" aria-hidden="true"><span></span><i>contains</i></div>
+              <div class="world-card world-app">
+                <span class="world-kicker">The studio</span>
+                <div class="world-title-row">
+                  <span class="world-app-mark"><svg class="icon"><use href="#i-monitor"/></svg></span>
+                  <span class="world-name">Nyllism Editing Software</span>
+                  <span class="world-pill is-accent">The app</span>
+                </div>
+                <p>Windows desktop &middot; local-first &middot; photo, video, motion</p>
+              </div>
+            </div>
+
+            <a class="btn btn-ghost universe-link" href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">
+              Explore Nyllism
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+            </a>
+          </div>
+
+          <aside class="access-panel reveal" id="access" style="--delay:.1s" aria-labelledby="access-title">
+            <div class="access-glow" aria-hidden="true"></div>
+            <div class="access-head">
+              <span class="access-kicker"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg>Discord-linked access</span>
+              <h3 id="access-title">Your tier travels with you.</h3>
+              <p>Connect your Discord account to unlock your Nyllism frame allowance. Your highest matching role is applied automatically. If you are not connected, you still get the Free allowance.</p>
+            </div>
+
+            <table class="tier-table">
+              <caption class="sr-only">Nyllism tier frame allowances</caption>
+              <thead><tr><th scope="col">Nyllism tier</th><th scope="col">Frame allowance</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="tier-dot"></span>Free</th><td>2,000</td></tr>
+                <tr><th scope="row"><span class="tier-dot"></span>Tier 1</th><td>10,000</td></tr>
+                <tr><th scope="row"><span class="tier-dot"></span>Tier 2</th><td>25,000</td></tr>
+                <tr><th scope="row"><span class="tier-dot"></span>Tier 3</th><td>100,000</td></tr>
+                <tr><th scope="row"><span class="tier-dot"></span>Tier 4</th><td>1,000,000</td></tr>
+                <tr><th scope="row"><span class="tier-dot"></span>Tier 5</th><td>150,000,000</td></tr>
+              </tbody>
+            </table>
+
+            <div class="access-foot">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Highest matching role wins.</span>
+              <small>No Discord? The Free allowance still applies.</small>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="section how" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span></span>05 / How it works</p>
+            <h2 id="how-title">Four steps.<br><em>No detours.</em></h2>
+          </div>
+          <p class="head-copy">From a fresh download to a finished export, the path stays short. The work stays yours.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num">01</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+            <div><h3>Download</h3><p>Choose the installer or the portable exe.</p></div>
+          </li>
+          <li class="step reveal" style="--delay:.06s">
+            <span class="step-num">02</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <div><h3>Open your world</h3><p>Import photos, video, and audio into one workspace.</p></div>
+          </li>
+          <li class="step reveal" style="--delay:.12s">
+            <span class="step-num">03</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>
+            <div><h3>Create</h3><p>Edit, animate, caption, and compose.</p></div>
+          </li>
+          <li class="step reveal" style="--delay:.18s">
+            <span class="step-num">04</span>
+            <span class="step-icon"><svg class="icon" aria-hidden="true"><use href="#i-drive"/></svg></span>
+            <div><h3>Export</h3><p>Render locally and keep your files on your machine.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro reveal">
+          <p class="eyebrow"><span></span>06 / The short answers</p>
+          <h2 id="faq-title">Questions,<br><em>answered.</em></h2>
+          <p>Everything you need to know before the first import. No asterisks, no cloud fine print.</p>
+          <div class="faq-help">
+            <span class="faq-help-icon"><svg class="icon" aria-hidden="true"><use href="#i-discord"/></svg></span>
+            <div><b>Still curious?</b><p>The Nyllism community is the fastest place to ask.</p></div>
+            <a class="inline-link" href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">Join <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+          </div>
+        </div>
+
+        <div class="faq-list reveal" style="--delay:.08s">
+          <details open>
+            <summary><span>Is Nyllism an app?</span><i class="plus" aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Nyllism is the parent universe and community. Nyllism Editing Software is the desktop app.</p></div>
+          </details>
+          <details>
+            <summary><span>Do I need Discord to use it?</span><i class="plus" aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Discord is optional. It unlocks Nyllism tier allowances and Rich Presence.</p></div>
+          </details>
+          <details>
+            <summary><span>Is my media uploaded?</span><i class="plus" aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>No. Your media stays local to your PC.</p></div>
+          </details>
+          <details>
+            <summary><span>Does it work without installing?</span><i class="plus" aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Yes. Use the portable exe, or install it with the standard Windows installer.</p></div>
+          </details>
+          <details>
+            <summary><span>What do I get without a Nyllism role?</span><i class="plus" aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>The Free allowance: 2,000 frames.</p></div>
+          </details>
+          <details>
+            <summary><span>What platforms are supported?</span><i class="plus" aria-hidden="true"></i></summary>
+            <div class="faq-answer"><p>Windows desktop.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="final-atmosphere" aria-hidden="true">
+        <img class="final-logo" src="../assets/nyllism-banner.webp" alt="" loading="lazy" decoding="async">
+        <span class="final-orb"></span>
+        <span class="final-grid"></span>
+      </div>
+      <div class="container final-inner reveal">
+        <p class="final-kicker"><span></span>Your studio is waiting</p>
+        <h2 id="final-title">Make the edit.<br><em>Leave your mark.</em></h2>
+        <p class="final-copy">Download Nyllism Editing Software and create inside the Nyllism universe.</p>
+        <div class="final-actions">
+          <button class="btn btn-primary btn-lg" type="button" data-open-download>
+            <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+            Download for Windows
+          </button>
+          <a class="btn btn-ghost btn-lg" href="#universe">
+            Explore Nyllism
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+        <p class="final-meta">Windows 10 / 11 &middot; Installer + portable exe &middot; Local-first</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="footer-logo" href="../index.html">
+            <img src="../assets/logo-mark.webp" width="40" height="32" alt="">
+            <span><b>NYLLISM</b><small>EDITING SOFTWARE</small></span>
+            <span class="sr-only">— back to top</span>
+          </a>
+          <p>Nyllism is the universe. Nyllism Editing Software is the app.</p>
+          <p class="footer-small">Photo, video, and motion &mdash; local-first on Windows.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <div>
+            <h3>The studio</h3>
+            <a href="#inside">The difference</a>
+            <a href="#studio">Inside the studio</a>
+            <a href="#features">What&rsquo;s inside</a>
+            <a href="#how">How it works</a>
+          </div>
+          <div>
+            <h3>Nyllism</h3>
+            <a href="#universe">The universe</a>
+            <a href="#access">Access &amp; tiers</a>
+            <a href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">Discord community</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div>
+            <h3>Details</h3>
+            <span>Windows 10 / 11</span>
+            <span>Version 1.0.0</span>
+            <span>Installer + portable</span>
+            <span>Local-first</span>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Nyllism. All rights reserved.</p>
+        <p class="footer-created">Created by <b>Nyllo</b>.</p>
+        <a class="to-top" href="../index.html">Back to top <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="download-dialog" id="download-dialog" aria-labelledby="download-title">
+    <div class="download-shell">
+      <button class="download-close" type="button" data-close-download aria-label="Close download panel">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+
+      <div class="download-head">
+        <div class="download-head-copy">
+          <span class="download-kicker"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Nyllism Editing Software</span>
+          <h2 id="download-title">Download for Windows</h2>
+          <p>Two ways in. Both run the full studio locally on your PC.</p>
+        </div>
+        <figure class="download-preview">
+          <img src="../assets/app-home.webp" alt="The Nyllism Editing Software home screen, with ways to edit a photo, build a video, or open the creator studio." loading="lazy" decoding="async">
+          <figcaption>The current home screen</figcaption>
+        </figure>
+      </div>
+
+      <div class="download-options">
+        <a class="download-option is-featured" href="#" data-download="installer">
+          <span class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg></span>
+          <span class="download-copy">
+            <span class="download-tag">Recommended</span>
+            <b>Windows installer</b>
+            <small>Adds Nyllism to your Start menu and desktop. The familiar way in.</small>
+            <em>~300 MB &middot; .exe</em>
+          </span>
+          <span class="download-arrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+        </a>
+
+        <a class="download-option" href="#" data-download="portable">
+          <span class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-drive"/></svg></span>
+          <span class="download-copy">
+            <span class="download-tag is-muted">No install</span>
+            <b>Portable exe</b>
+            <small>Runs without a traditional install. First launch takes about 30 seconds.</small>
+            <em>~267 MB &middot; .exe</em>
+          </span>
+          <span class="download-arrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+        </a>
+      </div>
+
+      <div class="download-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+        <p><b>Unsigned build.</b> Windows SmartScreen may show &ldquo;More info &rarr; Run anyway&rdquo; the first time you open either file.</p>
+      </div>
+      <p class="download-status" role="status" data-download-status></p>
+
+      <div class="download-foot">
+        <span>Windows 10 / 11 &middot; 64-bit &middot; Your media stays local.</span>
+        <a href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">Need help? <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript">This page works without JavaScript, but the interactive studio preview and download panel need it. You can still read every section below.</div>
+  </noscript>
+
+  <script src="../site-config.js"></script>
+  <script src="../site.js" defer></script>
+</body>
+</html>

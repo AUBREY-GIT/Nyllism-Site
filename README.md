@@ -1,0 +1,160 @@
+# Nyllim — creative universe website
+
+A static marketing site for the **Nyllim** universe and its desktop app,
+**Nyllim Editing Software**, the Windows photo and video editor.
+
+- No framework, no build step, no package manager.
+- Plain HTML, CSS, and JavaScript.
+- Designed for Netlify, but any static host works.
+
+```
+index.html          Nyllim hub (universe home) — links out to the apps
+apps/index.html     Nyllim Editing Software — the app sales page
+home.css             Hub-specific styles (app cards, hub hero, hub CTA)
+styles.css          Full design system and responsive layout
+site.js             Menu, tabs, FAQ, dialog, scroll reveal, scroll spy
+site-config.js      Download URLs and Discord invite
+assets/             Logo, banner art, fonts, app screen, photo stills
+  og-image.jpg      Social preview for the app page
+  og-hub.jpg         Social preview for the hub
+```
+
+The root page is the **Nyllim hub**: the creative home of the Nyllim universe.
+The current app lives at [`apps/`](apps/) as its own page. Future apps will get
+their own subpages here later.
+
+## Preview locally
+
+From this folder:
+
+```powershell
+python -m http.server 8123 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8123/> for the hub, or <http://127.0.0.1:8123/apps/> for
+the Nyllim Editing Software page. A local server is needed so the font files and
+images load with the right headers; opening `index.html` directly also works for
+layout checks.
+
+## Publish with Netlify
+
+The site is ready to publish as-is. Release binaries are **not** included —
+see [Download links](#download-links) below.
+
+### Drag and drop
+
+1. Open <https://app.netlify.com/drop>.
+2. Drag the whole `nyllism-site` folder onto the page.
+3. Netlify deploys it and gives you a URL such as
+   `https://nyllism-site.netlify.app/`.
+4. Rename the site or attach a custom domain under
+   **Site configuration → Domain management**.
+
+No build command or publish directory is needed. Netlify serves `index.html`
+from the folder root; the app page is then reachable at `/apps/`.
+
+### Deploy from Git
+
+1. Push this folder to a GitHub, GitLab, or Bitbucket repository.
+2. In Netlify, choose **Add new site → Import an existing project**.
+3. Pick the repository, then set:
+   - **Build command:** leave blank
+   - **Publish directory:** the folder that contains `index.html`
+4. Deploy. Every push to the production branch redeploys the site.
+
+### Custom domain
+
+Add the domain under **Domain management**, then update the canonical and
+social-preview URLs in `index.html` and `apps/index.html`:
+
+- `<link rel="canonical" ...>` in each page's `<head>`
+- `og:image` and `twitter:image` (use an absolute URL such as
+  `https://your-domain.com/assets/og-hub.jpg` for the hub and
+  `https://your-domain.com/assets/og-image.jpg` for the app)
+- `og:url` / `twitter:url` if added
+
+## Download links
+
+Keep the installer and portable builds out of the site folder; large binaries
+are a poor fit for a static-site deploy. Host them on **GitHub Releases** or
+another direct-download host, then point to them from `site-config.js`.
+
+### GitHub Releases (recommended)
+
+1. Open the repository’s **Releases** page and create a new release, for example
+   tag `v1.0.0`.
+2. Upload both builds as release assets:
+   - `Install Nyllim Editing Software.exe`
+   - `Nyllim Editing Software.exe`
+
+3. Copy each asset’s download URL. A stable “latest release” URL looks like
+   this (spaces are URL-encoded as `%20`):
+
+   ```
+   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllim%20Editing%20Software.exe
+   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllim%20Editing%20Software.exe
+   ```
+
+4. Paste them into `site-config.js`:
+
+   ```js
+   window.NYLLISM_SITE = {
+     downloads: {
+       installer: "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllim%20Editing%20Software.exe",
+       portable:  "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllim%20Editing%20Software.exe"
+     },
+     discord: "https://discord.gg/H9eHmGhxRa",
+     github: ""
+   };
+   ```
+
+5. Commit and push. The download dialog picks up the new URLs on reload.
+
+If a URL is left empty, its button stays visible but shows a friendly
+“Direct downloads are coming online” notice instead of pointing at a missing
+file. That is the current placeholder state.
+
+### Other hosts
+
+Any URL that returns the file directly works: Cloudflare R2, Backblaze B2,
+Bunny Storage, S3, or a release page on another service. Avoid sharing a page
+that requires a click before the download starts.
+
+## Before launch checklist
+
+- [ ] Installer and portable URLs added to `site-config.js`.
+- [ ] Discord invite is current.
+- [ ] Canonical URL, `og:image`, and `twitter:image` use the live domain.
+- [ ] `assets/og-hub.jpg` and `assets/og-image.jpg` reflect the final branding
+      (both 1200 × 630).
+- [ ] Download buttons tested in Chrome and Edge on Windows.
+- [ ] Mobile menu, studio tabs, FAQ, and download dialog tested at 390 px.
+- [ ] Release notes mention the unsigned build and SmartScreen prompt.
+
+## Design and content notes
+
+- **Nyllim** is the universe, community, and creative identity.
+- **Nyllim Editing Software** is the Windows desktop app.
+- The root page is the hub; the app page lives at `apps/`.
+- Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
+  Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.
+- Highest matching Discord role wins; without Discord, the Free allowance
+  applies.
+- Primary CTA: **Download for Windows**. Secondary: **Explore Nyllim**.
+- Footer credit: **Created by Nyllo**.
+
+## Credits
+
+- Nyllim logo, wordmark, banner art, animated banner, and app screenshot:
+  Nyllim / Nyllo.
+- Typefaces: **Space Grotesk** (Florian Karsten), **Inter** (Rasmus Andersson),
+  and **Instrument Serif** (Instrument) — all under the SIL Open Font License.
+  Subset `.woff2` files are included for the page.
+- Photography: Unsplash stills used under the
+  [Unsplash License](https://unsplash.com/license). The original photographer
+  attribution URLs were not retained; replace or credit them directly if the
+  stills are reused outside this site.
+- Social preview cards: composed in HTML and rendered locally from the site’s
+  own brand assets.
+
+Created by **Nyllo**.

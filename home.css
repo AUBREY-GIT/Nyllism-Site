@@ -1,0 +1,203 @@
+/* ---------- Nyllism hub — home ---------- */
+
+.hero-hub {
+  min-height: calc(100svh - var(--header-h));
+  display: flex;
+  align-items: center;
+  padding-bottom: 70px;
+}
+
+/* ---------- App card ---------- */
+.app-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  margin-top: 46px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  overflow: hidden;
+}
+
+.app-card-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  background:
+    radial-gradient(480px 300px at 50% 40%, rgba(109, 108, 255, 0.12), transparent 70%),
+    radial-gradient(300px 300px at 85% 15%, rgba(154, 92, 255, 0.1), transparent 70%);
+}
+
+.app-frame {
+  position: relative;
+  width: min(100%, 560px);
+  height: 440px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #000;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.8), 0 0 60px rgba(109, 108, 255, 0.12);
+  transform: rotate(-1.2deg);
+}
+
+.app-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-card-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 46px 42px;
+}
+
+.status-pill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border-radius: 99px;
+  border: 1px solid rgba(72, 214, 165, 0.35);
+  background: rgba(72, 214, 165, 0.1);
+  color: #7fe8cd;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.status-pill i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #48d6a5;
+  box-shadow: 0 0 8px #48d6a5;
+}
+
+.app-card-copy h3 {
+  margin-top: 18px;
+  font-family: var(--display);
+  font-size: clamp(26px, 3vw, 36px);
+  letter-spacing: -0.04em;
+}
+
+.app-card-lede {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+.app-meta {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.app-meta li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted-2);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.app-meta li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #a99cff, #6d6cff);
+}
+
+.app-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+
+.app-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--muted-2);
+  font-size: 13px;
+  text-align: center;
+}
+
+.app-next svg {
+  width: 16px;
+  height: 16px;
+  color: var(--violet);
+}
+
+.app-next a {
+  color: var(--lilac);
+  font-weight: 600;
+}
+
+/* ---------- Hub final CTA ---------- */
+.final-cta .final-inner {
+  max-width: 900px;
+}
+
+/* ---------- Hub footer ---------- */
+.site-footer {
+  background: #05060a;
+}
+
+/* ---------- Hub reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hub responsive ---------- */
+@media (max-width: 980px) {
+  .app-card {
+    grid-template-columns: 1fr;
+  }
+
+  .app-card-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 22px;
+  }
+
+  .app-frame {
+    height: 380px;
+  }
+
+  .app-card-copy {
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-hub {
+    min-height: auto;
+  }
+
+  .app-frame {
+    height: 330px;
+  }
+}

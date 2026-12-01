@@ -1,0 +1,23 @@
+/*
+  NYLLISM SITE CONFIG
+  -------------------
+  Paste your hosted build links below before publishing.
+
+  Static hosts are a poor fit for 250–300 MB installers, so upload the
+  installer and portable exe to GitHub Releases or another direct-download
+  host, then paste those URLs here. Example:
+
+    installer: "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllism%20Editing%20Software.exe",
+    portable:  "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism%20Editing%20Software.exe"
+
+  Leave a value empty and its button will show a friendly "coming online"
+  message instead of linking to a missing file.
+*/
+window.NYLLISM_SITE = {
+  downloads: {
+    installer: "",
+    portable: ""
+  },
+  discord: "https://discord.gg/H9eHmGhxRa",
+  github: ""
+};

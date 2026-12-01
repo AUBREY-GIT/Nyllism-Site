@@ -1,0 +1,10 @@
+# Release binaries belong on a download host, not in the static site
+*.exe
+*.msi
+*.msix
+*.zip
+
+# Local scratch files
+*.log
+Thumbs.db
+.DS_Store
