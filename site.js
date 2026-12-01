@@ -5,8 +5,17 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const config = window.NYLLISM_SITE || {};
 
-  /* ---------- Header scroll state ---------- */
-  const header = $(".site-header");
+  /* ---------- Back to top ---------- */
+  $$(".to-top").forEach((link) => {
+    const href = link.getAttribute("href") || "";
+    if (!href.startsWith("#")) return; // real navigation (e.g. app page -> hub)
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (history.replaceState) history.replaceState(null, "", window.location.pathname + window.location.search);
+    });
+  });
+
   const updateHeader = () => {
     if (header) header.classList.toggle("is-scrolled", window.scrollY > 8);
   };
