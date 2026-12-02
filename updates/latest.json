@@ -1,16 +1,16 @@
 {
   "version": "1.1.1",
-  "publishedAt": "2026-12-02T03:00:27.466Z",
+  "publishedAt": "2026-12-02T03:20:14.850Z",
   "notes": "Nyllism 1.1.1 — one launcher, separate apps.\n\nNaming\n- The application is Nyllism.\n- Inside the editing app, the top-left reads Nyllism Editing.\n- Inside the music app, the top-left reads Nyllism Music.\n- The installer is Install Nyllism.exe and the launcher portable is Nyllism.exe.\n\nSeparate apps\n- The Nyllism launcher now presents Nyllism Editing and Nyllism Music as separate apps.\n- Each card shows Install, Installing with progress, or Open.\n- Install downloads the standalone app into %LOCALAPPDATA%\\Nyllism\\Apps and launches it.\n- The standalone apps run on their own and open straight into their workspace.\n\nStartup\n- The launcher paints immediately with a real loading overlay tied to engine health.\n- Portable caches live in LocalAppData and survive restarts and temp cleanup.\n\nApps\n- Nyllism Editing: photo, video and creator studio.\n- Nyllism Music: multitrack recording, drum machine, synths, piano roll, loops, mixer, WAV/MP3 export and local autosave.\n\nWorkspace\n- The editing and music cards use the Nyllism film and waveform artwork.\n- The main workspace background remains fully customizable in Settings → Appearance.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
     "size": 316841800,
-    "sha256": "b19db0497be2ca04f0169447f4a2497c909e3712538cce3f39d3c9ad095eba81"
+    "sha256": "4545ff5f104d04dcfa8eba4ee16e088cda6c1b63caae24efda8b8f7ff22c0a32"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 282753334,
-    "sha256": "f25881503c01d4d95a6491d803186ac1a97f29f4522f5a7218c2ec7e95663eff"
+    "size": 282753336,
+    "sha256": "4e9a79885552ce2069271cdf676a743aa4cd05081e0ca1efc46a03bc714bfd60"
   },
   "apps": {
     "editing": {
