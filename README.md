@@ -1,16 +1,17 @@
 # Nyllism — creative universe website
 
-A static marketing site for the **Nyllism** universe and its desktop app,
-**Nyllism Editing**, the Windows photo and video editor.
+A static marketing site for the **Nyllism** suite and its Windows apps,
+**Nyllism Editing** (photo, video, and creator work) and **Nyllism Music**
+(multitrack recording, sequencing, and mixing).
 
 - No framework, no build step, no package manager.
 - Plain HTML, CSS, and JavaScript.
 - Deployed on Vercel; any static host works.
 
 ```
-index.html          Nyllism hub (universe home, universal tiers) — links to the apps
-apps/index.html     Nyllism Editing — the app sales page
-home.css            Hub-specific styles (hero rail, app cards, tiers, universe)
+index.html          Nyllism hub (suite home, universal tiers) — links to the apps
+apps/index.html     Nyllism Editing — the photo and video app page
+home.css            Hub-specific styles (hero rail, suite cards, launcher, tiers)
 styles.css          Full design system and responsive layout
 site.js             Menu, tabs, FAQ, dialog, release status, scroll reveal, scroll spy
 site-config.js      Download URLs, release API, Lemon Squeezy checkout links, Discord invite
@@ -20,10 +21,11 @@ assets/             Logo, banner art, fonts, app screen, photo stills
   og-hub.jpg         Social preview for the hub
 ```
 
-The root page is the **Nyllism hub**: the creative home of the Nyllism universe
-and the canonical home of the **universal tiers**. The current app lives at
-[`apps/`](apps/) as its own page. Future apps will get their own subpages here
-later, and they inherit the same tier system.
+The root page is the **Nyllism hub**: the creative home of the Nyllism suite and
+the canonical home of the **universal tiers**. It presents both apps and the
+one-launcher workflow. Nyllism Editing has its own detail page at
+[`apps/`](apps/); Nyllism Music is presented on the hub. Future apps can get
+their own subpages here later, and they inherit the same tier system.
 
 ## App status and version
 
@@ -117,24 +119,25 @@ another direct-download host, then point to them from `site-config.js`.
 1. Open the repository’s **Releases** page and create a new release, for example
    tag `v1.0.0`.
 2. Upload both builds as release assets:
-   - `Install Nyllism.exe`
-   - `Nyllism Editing.exe`
+   - `Install.Nyllism.exe`
+   - `Nyllism.exe`
 
 3. Copy each asset’s download URL. A stable “latest release” URL looks like
    this (spaces are URL-encoded as `%20`):
 
    ```
-   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllism%20Editing%20Software.exe
-   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism%20Editing%20Software.exe
+   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install.Nyllism.exe
+   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism.exe
    ```
 
 4. Paste them into `site-config.js`:
 
    ```js
    window.NYLLISM_SITE = {
+     releaseApi: "https://api.github.com/repos/YOUR-NAME/nyllism-releases/releases/latest",
      downloads: {
-       installer: "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllism%20Editing%20Software.exe",
-       portable:  "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism%20Editing%20Software.exe"
+       installer: "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
+       portable:  "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.exe"
      },
      discord: "https://discord.gg/H9eHmGhxRa",
      github: ""
@@ -210,14 +213,15 @@ copies; the checkout URLs in `site-config.js` are already shared.
 
 ## Design and content notes
 
-- **Nyllism** is the universe, community, and creative identity.
-- **Nyllism Editing** is the Windows desktop app.
-- The root page is the hub; the app page lives at `apps/`.
+- **Nyllism** is the suite, universe, community, and creative identity.
+- **Nyllism Editing** and **Nyllism Music** are the two Windows apps inside the
+  Nyllism launcher. They can also run as separate app windows.
+- The root page is the hub; the Editing page lives at `apps/`.
 - Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
   Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.
 - Highest matching Discord role wins; without Discord, the Free allowance
   applies.
-- Primary CTA: **Download for Windows**. Secondary: **Explore Nyllism**.
+- Primary CTA: **Download the suite**. Secondary: **Explore the suite**.
 - Footer credit: **Created by Nyllo**.
 
 ## Credits

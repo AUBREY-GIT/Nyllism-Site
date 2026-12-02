@@ -7,8 +7,8 @@
   installer and portable exe to GitHub Releases or another direct-download
   host, then paste those URLs here. Example:
 
-    installer: "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install%20Nyllism%20Editing%20Software.exe",
-    portable:  "https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism%20Editing%20Software.exe"
+    installer: "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
+    portable:  "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.exe"
 
   Leave a value empty and its button will show a friendly "coming online"
   message instead of linking to a missing file.
