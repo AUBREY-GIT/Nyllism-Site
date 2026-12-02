@@ -18,7 +18,7 @@ window.NYLLISM_SITE = {
   releaseApi: "https://api.github.com/repos/AUBREY-GIT/nyllism-releases/releases/latest",
   downloads: {
     installer: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-    portable: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe"
+    portable: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe"
   },
   // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
   // paste each product's checkout URL here. Leave a value empty and its button

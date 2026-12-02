@@ -1,15 +1,27 @@
 {
-  "version": "1.1.0",
-  "publishedAt": "2026-12-02T02:11:45.244Z",
-  "notes": "Nyllism 1.1.0 — Music, a faster launcher, and the new names.\n\nNaming\n- The photo, video and creator app is now Nyllism Editing.\n- The music app is Nyllism Music; its top-left header shows that name.\n- The installer is now Install Nyllism.exe and the portable is Nyllism Editing.exe.\n\nStartup\n- The launcher paints immediately and the loading screen is a real in-app overlay that waits for the engine, then fades.\n- Portable builds cache their extracted app in LocalAppData, so they stay fast after a restart or temp cleanup.\n- The installed build remains the fastest option.\n\nMusic\n- Multitrack arrangement with playhead, zoom and transport.\n- Microphone recording onto armed audio tracks.\n- 16-step drum machine with synthesized kits.\n- Electric Keys, Sub Bass, Neon Lead, Glass Pluck, Air Pad and Soft Organ with a piano roll.\n- Starter loops for drums, chords, bass, arps and pads, fully editable.\n- Per-track volume, pan, mute/solo, reverb and delay sends, plus a master limiter.\n- Import WAV, MP3, M4A, OGG and FLAC.\n- Export WAV or 320 kbps MP3.\n- Local autosave for sessions and recorded takes.\n\nWorkspace\n- The editing and music launcher cards now use the Nyllism film and waveform artwork.\n- The main workspace background remains fully customizable in Settings → Appearance.",
+  "version": "1.1.1",
+  "publishedAt": "2026-12-02T03:00:27.466Z",
+  "notes": "Nyllism 1.1.1 — one launcher, separate apps.\n\nNaming\n- The application is Nyllism.\n- Inside the editing app, the top-left reads Nyllism Editing.\n- Inside the music app, the top-left reads Nyllism Music.\n- The installer is Install Nyllism.exe and the launcher portable is Nyllism.exe.\n\nSeparate apps\n- The Nyllism launcher now presents Nyllism Editing and Nyllism Music as separate apps.\n- Each card shows Install, Installing with progress, or Open.\n- Install downloads the standalone app into %LOCALAPPDATA%\\Nyllism\\Apps and launches it.\n- The standalone apps run on their own and open straight into their workspace.\n\nStartup\n- The launcher paints immediately with a real loading overlay tied to engine health.\n- Portable caches live in LocalAppData and survive restarts and temp cleanup.\n\nApps\n- Nyllism Editing: photo, video and creator studio.\n- Nyllism Music: multitrack recording, drum machine, synths, piano roll, loops, mixer, WAV/MP3 export and local autosave.\n\nWorkspace\n- The editing and music cards use the Nyllism film and waveform artwork.\n- The main workspace background remains fully customizable in Settings → Appearance.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-    "size": 316838623,
-    "sha256": "76f952c3df7bb8a9a2a26e8ad4528bd7115f50727b5cf4019e61c9a9bc42b3fd"
+    "size": 316841800,
+    "sha256": "b19db0497be2ca04f0169447f4a2497c909e3712538cce3f39d3c9ad095eba81"
   },
   "portable": {
-    "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-    "size": 282741628,
-    "sha256": "f57382c27a566e724b3bd168d125a7323d89411e82a133ac8e8fa0068ced12ae"
+    "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
+    "size": 282753334,
+    "sha256": "f25881503c01d4d95a6491d803186ac1a97f29f4522f5a7218c2ec7e95663eff"
+  },
+  "apps": {
+    "editing": {
+      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
+      "size": 282759271,
+      "sha256": "8b9203e91ac930459f53e110c3c358f590139a6e842e5c12f69b6d31c90e0293"
+    },
+    "music": {
+      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
+      "size": 282755781,
+      "sha256": "ffe72b302b8ee91b77970c5bc265b83fe50f7d627b35f05ef125b337aed367e8"
+    }
   }
 }
