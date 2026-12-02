@@ -1,27 +1,37 @@
 {
-  "version": "1.2.0",
-  "publishedAt": "2026-12-02T05:47:28.626Z",
-  "notes": "Nyllism 1.2.0 — the AI Music Builder, and a friendlier all-in-one launcher.\n\n- Nyllism Music now includes the AI Music Builder (Tier 1 and above). Describe a track and Nyllism writes a complete, editable arrangement: drums, bass, chords, melody, arps and pads.\n- Build 16–64 bar songs in 16 genres, with key, tempo, energy, detail and swing controls, one-click variations and an auto-mix.\n- Every AI part lands on a real track you can edit note by note. Builds include a vocal guide and a lyric sheet, and you can undo the load in one click.\n- Lyric sheets now draw from three verse banks per theme, so longer songs stay fresh instead of repeating a verse.\n- Nyllism Editing and Nyllism Music now open inside Nyllism by default.\n- The launcher cards show Open immediately; there is nothing to download first.\n- Settings → Workspace → \"Open apps inside Nyllism\" controls this.\n- Turn it off to install and launch Nyllism Editing and Nyllism Music as separate app windows, Riot-style.\n- Separate apps keep their own windows and extraction caches, and can run alongside the launcher.\n- All previous photo, video, creator and music features remain.\n- The main workspace background remains customizable in Settings → Appearance.",
+  "version": "1.2.1",
+  "publishedAt": "2026-12-02T18:36:38.758Z",
+  "notes": "Nyllism 1.2.1 — Nyllism Draw with DrawReplay, plus the 3D studio.\n\n- New app: Nyllism Draw, a painting studio where every stroke is saved as history instead of being flattened into a file.\n- DrawReplay: scrub the timeline to rewind any drawing, save named versions, branch alternate directions, and compare versions side by side.\n- Export a timelapse of the drawing being made (WebM), save a PNG at any point in the timeline, or export the project and replay files.\n- Ink, pencil, marker and eraser with pressure support, layers with opacity, and a built-in colour palette.\n- New app: Nyllism 3D — build lit scenes from primitives, import .glb models, and render stills or GLB files with studio lighting recipes.\n- Nyllism Editing, Nyllism Music, Nyllism 3D and Nyllism Draw all open inside Nyllism by default. Settings → Workspace can give each one its own window.\n- The AI Music Builder from 1.2.0 (Tier 1 and above) is included.\n- All previous photo, video, creator and music features remain.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-    "size": 316859840,
-    "sha256": "9d80449c3bd45cacedabe66d99374b649a7da970492ff0b876a46cf712a401d0"
+    "size": 319994890,
+    "sha256": "61728cc400220ef575db2539c5b6f02692d5ec93f76b4c4dc3ad12c232aa0299"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 282776810,
-    "sha256": "e9d111fe6a4f782f88c79dbe9c4110ed2b21618a78d57af8d155b4c6f3e77aa4"
+    "size": 284842928,
+    "sha256": "a6edc12c485931bef865a6da81c8e50cd30449bfaa977a5c61066bf16528094c"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 282758430,
-      "sha256": "f027c53fe6eef277dca5d5342bbb34add331678671d70665504e5961ff47e30e"
+      "size": 284831380,
+      "sha256": "43f142c585fbbc171f10e3ccbda8461eb312b82329639efc7b7632bd137c85e4"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 282770951,
-      "sha256": "9f977bcf136ca2dea484578b331b06967a52f190bef5ba0f942a91311c734dc5"
+      "size": 284823728,
+      "sha256": "e7bf92c72b9735431beddc50815557ef4193f0477687b873b27142e47789b0a3"
+    },
+    "3d": {
+      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
+      "size": 284864058,
+      "sha256": "75679a66c1e92d7cf025f8e276c932bd6065857d37ea2ea70006e387acfe7388"
+    },
+    "draw": {
+      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
+      "size": 284829324,
+      "sha256": "805ba9ae92fd74f4ba77742142f67f21961bb2d74013e37da8ef31f35546e3c9"
     }
   }
 }

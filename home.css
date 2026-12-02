@@ -301,6 +301,34 @@
     radial-gradient(300px 260px at 90% 10%, rgba(109, 108, 255, 0.12), transparent 70%);
 }
 
+.suite-media-3d {
+  background:
+    radial-gradient(420px 260px at 45% 35%, rgba(92, 200, 255, 0.1), transparent 70%),
+    radial-gradient(300px 280px at 85% 20%, rgba(124, 107, 255, 0.16), transparent 70%);
+}
+
+.suite-media-draw {
+  background:
+    radial-gradient(420px 260px at 45% 35%, rgba(255, 122, 200, 0.12), transparent 70%),
+    radial-gradient(300px 280px at 85% 20%, rgba(124, 107, 255, 0.16), transparent 70%);
+}
+
+.suite-card-wide { grid-column: 1 / -1; }
+
+@media (min-width: 900px) {
+  .suite-card-wide {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: stretch;
+  }
+  .suite-card-wide .suite-media {
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+    min-height: 380px;
+  }
+  .suite-card-wide .suite-copy { align-self: center; }
+}
+
 .suite-frame,
 .music-window {
   width: 100%;
@@ -744,6 +772,16 @@
 .launcher-app-icon.is-music {
   background: rgba(72, 214, 165, 0.12);
   color: #8fe9d2;
+}
+
+.launcher-app-icon.is-3d {
+  background: rgba(92, 200, 255, 0.12);
+  color: #9fdcff;
+}
+
+.launcher-app-icon.is-draw {
+  background: rgba(255, 122, 200, 0.12);
+  color: #ffb3e0;
 }
 
 .launcher-app-icon .icon {
