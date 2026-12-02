@@ -1,37 +1,37 @@
 {
-  "version": "1.2.1",
-  "publishedAt": "2026-12-02T18:36:38.758Z",
-  "notes": "Nyllism 1.2.1 — Nyllism Draw with DrawReplay, plus the 3D studio.\n\n- New app: Nyllism Draw, a painting studio where every stroke is saved as history instead of being flattened into a file.\n- DrawReplay: scrub the timeline to rewind any drawing, save named versions, branch alternate directions, and compare versions side by side.\n- Export a timelapse of the drawing being made (WebM), save a PNG at any point in the timeline, or export the project and replay files.\n- Ink, pencil, marker and eraser with pressure support, layers with opacity, and a built-in colour palette.\n- New app: Nyllism 3D — build lit scenes from primitives, import .glb models, and render stills or GLB files with studio lighting recipes.\n- Nyllism Editing, Nyllism Music, Nyllism 3D and Nyllism Draw all open inside Nyllism by default. Settings → Workspace can give each one its own window.\n- The AI Music Builder from 1.2.0 (Tier 1 and above) is included.\n- All previous photo, video, creator and music features remain.",
+  "version": "1.2.2",
+  "publishedAt": "2026-12-02T23:25:33.632Z",
+  "notes": "Nyllism 1.2.2 — a reliable updater, and everything from 1.2.1.\n\n- Fixed the portable updater. Updates now apply without opening console windows, waiting on recycled process IDs, or launching duplicate installers.\n- The portable extraction cache is reset for each new version, so the launcher can no longer reuse stale files and silently stay on the old build.\n- Closing the app during an update now waits on the actual file lock instead of a process ID, so the new build always replaces the old one.\n- Nyllism Draw with DrawReplay, the Nyllism 3D studio and the AI Music Builder are all included, exactly as in 1.2.1.\n- Nyllism Editing, Music, 3D and Draw still open inside Nyllism by default; Settings → Workspace can give each its own window.\n- All previous photo, video, creator and music features remain.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-    "size": 319994890,
-    "sha256": "61728cc400220ef575db2539c5b6f02692d5ec93f76b4c4dc3ad12c232aa0299"
+    "size": 319996515,
+    "sha256": "151dc443da8d37d9fd594872140f86b10ab6f8b9ae960d70cae5aacabd0a8a74"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 284842928,
-    "sha256": "a6edc12c485931bef865a6da81c8e50cd30449bfaa977a5c61066bf16528094c"
+    "size": 284849240,
+    "sha256": "2b7ecba9c6bc7f6d0e3f14b2001650894ccafcb6be36aa81e669700e7ea55eb8"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 284831380,
-      "sha256": "43f142c585fbbc171f10e3ccbda8461eb312b82329639efc7b7632bd137c85e4"
+      "size": 284848737,
+      "sha256": "31f7e503d7fd0e0df8bf9d1f6844865e98487032b0b1de9da2d4b79d21a1270b"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 284823728,
-      "sha256": "e7bf92c72b9735431beddc50815557ef4193f0477687b873b27142e47789b0a3"
+      "size": 284838679,
+      "sha256": "c9d31cb0bc5f10f36d7d0a30a66f963edb95fcccf00349f345b8a0f30a4f75fb"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 284864058,
-      "sha256": "75679a66c1e92d7cf025f8e276c932bd6065857d37ea2ea70006e387acfe7388"
+      "size": 284848494,
+      "sha256": "eeed1e372e174a17c2348f8340a74bb6f7612c8473e2cfaa92ad253a51b81c73"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 284829324,
-      "sha256": "805ba9ae92fd74f4ba77742142f67f21961bb2d74013e37da8ef31f35546e3c9"
+      "size": 284835528,
+      "sha256": "22803adca64ff39383d526dbf62a6fbb805320f7b69a4d520b7a640f1ee7dda2"
     }
   }
 }
