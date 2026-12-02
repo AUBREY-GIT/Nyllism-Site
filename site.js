@@ -5,6 +5,79 @@
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
   const config = window.NYLLISM_SITE || {};
 
+  /* ---------- App status and version ---------- */
+  const releaseApi = String(config.releaseApi || "").trim();
+  const setReleaseText = (selector, value) => {
+    if (!value) return;
+    $$(selector).forEach((node) => {
+      node.textContent = value;
+    });
+  };
+  const formatVersion = (value) => {
+    const version = String(value || "").trim();
+    if (!version) return "";
+    return /^v/i.test(version) ? version : `v${version}`;
+  };
+  const formatReleaseDate = (value) => {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "";
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC"
+    }).format(date);
+  };
+
+  const applyRelease = (release) => {
+    if (!release || typeof release !== "object") return;
+
+    const version = formatVersion(release.version);
+    const status = String(release.status || "Live").trim();
+    const published = formatReleaseDate(release.publishedAt);
+
+    setReleaseText("[data-app-version]", version);
+    setReleaseText("[data-app-status]", status);
+    setReleaseText("[data-app-released]", published);
+
+    const schema = document.getElementById("app-schema");
+    if (!schema || !version) return;
+    try {
+      const data = JSON.parse(schema.textContent);
+      data.softwareVersion = version.replace(/^v/i, "");
+      if (published) data.datePublished = new Date(release.publishedAt).toISOString().slice(0, 10);
+      schema.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+      // Keep the static structured data if it cannot be parsed.
+    }
+  };
+
+  const fetchPublishedRelease = () => {
+    if (!releaseApi) return Promise.resolve(null);
+    return fetch(releaseApi, {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" }
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((release) => {
+        if (!release || !release.tag_name) return null;
+        return {
+          version: release.tag_name,
+          status: release.draft ? "In development" : release.prerelease ? "Preview" : "Live",
+          publishedAt: release.published_at
+        };
+      })
+      .catch(() => null);
+  };
+
+  if (releaseApi) {
+    fetchPublishedRelease()
+      .then(applyRelease)
+      .catch(() => {
+        // Static status and version in the HTML remain as the fallback.
+      });
+  }
+
   /* ---------- Back to top ---------- */
   $$(".to-top").forEach((link) => {
     const href = link.getAttribute("href") || "";

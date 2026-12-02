@@ -14,6 +14,8 @@
   message instead of linking to a missing file.
 */
 window.NYLLISM_SITE = {
+  // Latest published release, used for the app status and version shown on the site.
+  releaseApi: "https://api.github.com/repos/AUBREY-GIT/nyllism-releases/releases/latest",
   downloads: {
     installer: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.Editing.Software.exe",
     portable: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.Software.exe"

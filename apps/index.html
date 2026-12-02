@@ -27,13 +27,15 @@
   <link rel="stylesheet" href="../styles.css">
   <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 
-  <script type="application/ld+json">
+  <script type="application/ld+json" id="app-schema">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Nyllism Editing Software",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11",
+    "softwareVersion": "1.0.3",
+    "datePublished": "2026-12-01",
     "description": "A local-first Windows photo and video editor inside the Nyllism universe. Layered photo tools, multitrack video, animations, captions, and tier-based frame allowances from $1.",
     "author": { "@type": "Organization", "name": "Nyllism" },
     "publisher": { "@type": "Organization", "name": "Nyllism" }
@@ -105,7 +107,12 @@
       </nav>
 
       <div class="header-actions">
-        <span class="build-pill"><span class="status-dot" aria-hidden="true"></span> v1.0 &middot; Windows</span>
+        <span class="build-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-app-status>Live</span>
+          &middot;
+          <span data-app-version>v1.0.3</span>
+        </span>
         <button class="btn btn-primary btn-sm" type="button" data-open-download>
           <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
           Download
@@ -162,6 +169,12 @@
             </a>
           </div>
           <p class="hero-meta">
+            <span class="hero-release">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-app-status>Live</span>
+              <b data-app-version>v1.0.3</b>
+            </span>
+            <span class="meta-dot" aria-hidden="true"></span>
             <span>Windows installer + portable exe</span>
             <span class="meta-dot" aria-hidden="true"></span>
             <span>No terminal</span>
@@ -1091,6 +1104,14 @@
           <span class="download-kicker"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Nyllism Editing Software</span>
           <h2 id="download-title">Download for Windows</h2>
           <p>Two ways in. Both run the full studio locally on your PC.</p>
+          <p class="download-release">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-app-status>Live</span>
+            <span aria-hidden="true">&middot;</span>
+            <span>version <b data-app-version>v1.0.3</b></span>
+            <span aria-hidden="true">&middot;</span>
+            <span>released <span data-app-released>Dec 1, 2026</span></span>
+          </p>
         </div>
         <figure class="download-preview">
           <img src="../assets/app-home.webp" alt="The Nyllism Editing Software home screen, with ways to edit a photo, build a video, or open the creator studio." loading="lazy" decoding="async">
@@ -1105,7 +1126,7 @@
             <span class="download-tag">Recommended</span>
             <b>Windows installer</b>
             <small>Adds Nyllism to your Start menu and desktop. The familiar way in.</small>
-            <em>~300 MB &middot; .exe</em>
+            <em>~315 MB &middot; .exe</em>
           </span>
           <span class="download-arrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
         </a>
@@ -1116,7 +1137,7 @@
             <span class="download-tag is-muted">No install</span>
             <b>Portable exe</b>
             <small>Runs without a traditional install. First launch takes about 30 seconds.</small>
-            <em>~267 MB &middot; .exe</em>
+            <em>~280 MB &middot; .exe</em>
           </span>
           <span class="download-arrow"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
         </a>

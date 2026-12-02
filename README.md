@@ -12,8 +12,9 @@ index.html          Nyllism hub (universe home, universal tiers) — links to th
 apps/index.html     Nyllism Editing Software — the app sales page
 home.css            Hub-specific styles (hero rail, app cards, tiers, universe)
 styles.css          Full design system and responsive layout
-site.js             Menu, tabs, FAQ, dialog, scroll reveal, scroll spy
-site-config.js      Download URLs, Lemon Squeezy checkout links, Discord invite
+site.js             Menu, tabs, FAQ, dialog, release status, scroll reveal, scroll spy
+site-config.js      Download URLs, release API, Lemon Squeezy checkout links, Discord invite
+updates/latest.json App update feed (version, notes, sizes, checksums)
 assets/             Logo, banner art, fonts, app screen, photo stills
   og-image.jpg      Social preview for the app page
   og-hub.jpg         Social preview for the hub
@@ -23,6 +24,20 @@ The root page is the **Nyllism hub**: the creative home of the Nyllism universe
 and the canonical home of the **universal tiers**. The current app lives at
 [`apps/`](apps/) as its own page. Future apps will get their own subpages here
 later, and they inherit the same tier system.
+
+## App status and version
+
+The hub and app page read the latest published build from the public GitHub
+releases API (`releaseApi` in [`site-config.js`](site-config.js)) and fill the
+status, version, and release date into the status pills, hero meta line, and
+download panel on load. Publishing a new GitHub release updates the site
+automatically — no redeploy needed.
+
+If the API is unavailable or rate-limited, the static text in the HTML remains
+as the fallback. Keep that fallback roughly in sync with the current release.
+
+[`updates/latest.json`](updates/latest.json) is the app's update feed (notes,
+installer sizes, checksums); the website status badges do not read it.
 
 ## Preview locally
 
