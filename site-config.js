@@ -17,8 +17,8 @@ window.NYLLISM_SITE = {
   // Latest published release, used for the app status and version shown on the site.
   releaseApi: "https://api.github.com/repos/AUBREY-GIT/nyllism-releases/releases/latest",
   downloads: {
-    installer: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.Editing.Software.exe",
-    portable: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.Software.exe"
+    installer: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
+    portable: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe"
   },
   // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
   // paste each product's checkout URL here. Leave a value empty and its button

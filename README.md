@@ -1,7 +1,7 @@
 # Nyllism — creative universe website
 
 A static marketing site for the **Nyllism** universe and its desktop app,
-**Nyllism Editing Software**, the Windows photo and video editor.
+**Nyllism Editing**, the Windows photo and video editor.
 
 - No framework, no build step, no package manager.
 - Plain HTML, CSS, and JavaScript.
@@ -9,7 +9,7 @@ A static marketing site for the **Nyllism** universe and its desktop app,
 
 ```
 index.html          Nyllism hub (universe home, universal tiers) — links to the apps
-apps/index.html     Nyllism Editing Software — the app sales page
+apps/index.html     Nyllism Editing — the app sales page
 home.css            Hub-specific styles (hero rail, app cards, tiers, universe)
 styles.css          Full design system and responsive layout
 site.js             Menu, tabs, FAQ, dialog, release status, scroll reveal, scroll spy
@@ -48,7 +48,7 @@ python -m http.server 8123 --bind 127.0.0.1
 ```
 
 Open <http://127.0.0.1:8123/> for the hub, or <http://127.0.0.1:8123/apps/> for
-the Nyllism Editing Software page. A local server is needed so the font files and
+the Nyllism Editing page. A local server is needed so the font files and
 images load with the right headers; opening `index.html` directly also works for
 layout checks.
 
@@ -117,8 +117,8 @@ another direct-download host, then point to them from `site-config.js`.
 1. Open the repository’s **Releases** page and create a new release, for example
    tag `v1.0.0`.
 2. Upload both builds as release assets:
-   - `Install Nyllism Editing Software.exe`
-   - `Nyllism Editing Software.exe`
+   - `Install Nyllism Editing.exe`
+   - `Nyllism Editing.exe`
 
 3. Copy each asset’s download URL. A stable “latest release” URL looks like
    this (spaces are URL-encoded as `%20`):
@@ -211,7 +211,7 @@ copies; the checkout URLs in `site-config.js` are already shared.
 ## Design and content notes
 
 - **Nyllism** is the universe, community, and creative identity.
-- **Nyllism Editing Software** is the Windows desktop app.
+- **Nyllism Editing** is the Windows desktop app.
 - The root page is the hub; the app page lives at `apps/`.
 - Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
   Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.
