@@ -1,27 +1,27 @@
 {
-  "version": "1.1.1",
-  "publishedAt": "2026-12-02T03:20:14.850Z",
-  "notes": "Nyllism 1.1.1 — one launcher, separate apps.\n\nNaming\n- The application is Nyllism.\n- Inside the editing app, the top-left reads Nyllism Editing.\n- Inside the music app, the top-left reads Nyllism Music.\n- The installer is Install Nyllism.exe and the launcher portable is Nyllism.exe.\n\nSeparate apps\n- The Nyllism launcher now presents Nyllism Editing and Nyllism Music as separate apps.\n- Each card shows Install, Installing with progress, or Open.\n- Install downloads the standalone app into %LOCALAPPDATA%\\Nyllism\\Apps and launches it.\n- The standalone apps run on their own and open straight into their workspace.\n\nStartup\n- The launcher paints immediately with a real loading overlay tied to engine health.\n- Portable caches live in LocalAppData and survive restarts and temp cleanup.\n\nApps\n- Nyllism Editing: photo, video and creator studio.\n- Nyllism Music: multitrack recording, drum machine, synths, piano roll, loops, mixer, WAV/MP3 export and local autosave.\n\nWorkspace\n- The editing and music cards use the Nyllism film and waveform artwork.\n- The main workspace background remains fully customizable in Settings → Appearance.",
+  "version": "1.2.0",
+  "publishedAt": "2026-12-02T05:47:28.626Z",
+  "notes": "Nyllism 1.2.0 — the AI Music Builder, and a friendlier all-in-one launcher.\n\n- Nyllism Music now includes the AI Music Builder (Tier 1 and above). Describe a track and Nyllism writes a complete, editable arrangement: drums, bass, chords, melody, arps and pads.\n- Build 16–64 bar songs in 16 genres, with key, tempo, energy, detail and swing controls, one-click variations and an auto-mix.\n- Every AI part lands on a real track you can edit note by note. Builds include a vocal guide and a lyric sheet, and you can undo the load in one click.\n- Lyric sheets now draw from three verse banks per theme, so longer songs stay fresh instead of repeating a verse.\n- Nyllism Editing and Nyllism Music now open inside Nyllism by default.\n- The launcher cards show Open immediately; there is nothing to download first.\n- Settings → Workspace → \"Open apps inside Nyllism\" controls this.\n- Turn it off to install and launch Nyllism Editing and Nyllism Music as separate app windows, Riot-style.\n- Separate apps keep their own windows and extraction caches, and can run alongside the launcher.\n- All previous photo, video, creator and music features remain.\n- The main workspace background remains customizable in Settings → Appearance.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-    "size": 316841800,
-    "sha256": "4545ff5f104d04dcfa8eba4ee16e088cda6c1b63caae24efda8b8f7ff22c0a32"
+    "size": 316859840,
+    "sha256": "9d80449c3bd45cacedabe66d99374b649a7da970492ff0b876a46cf712a401d0"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 282753336,
-    "sha256": "4e9a79885552ce2069271cdf676a743aa4cd05081e0ca1efc46a03bc714bfd60"
+    "size": 282776810,
+    "sha256": "e9d111fe6a4f782f88c79dbe9c4110ed2b21618a78d57af8d155b4c6f3e77aa4"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 282759271,
-      "sha256": "8b9203e91ac930459f53e110c3c358f590139a6e842e5c12f69b6d31c90e0293"
+      "size": 282758430,
+      "sha256": "f027c53fe6eef277dca5d5342bbb34add331678671d70665504e5961ff47e30e"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 282755781,
-      "sha256": "ffe72b302b8ee91b77970c5bc265b83fe50f7d627b35f05ef125b337aed367e8"
+      "size": 282770951,
+      "sha256": "9f977bcf136ca2dea484578b331b06967a52f190bef5ba0f942a91311c734dc5"
     }
   }
 }
