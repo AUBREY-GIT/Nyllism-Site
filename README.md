@@ -117,7 +117,7 @@ another direct-download host, then point to them from `site-config.js`.
 1. Open the repository’s **Releases** page and create a new release, for example
    tag `v1.0.0`.
 2. Upload both builds as release assets:
-   - `Install Nyllism Editing.exe`
+   - `Install Nyllism.exe`
    - `Nyllism Editing.exe`
 
 3. Copy each asset’s download URL. A stable “latest release” URL looks like
