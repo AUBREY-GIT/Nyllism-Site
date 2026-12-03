@@ -128,6 +128,27 @@
   const downloads = config.downloads || {};
   const downloadOptions = $$("[data-download]");
 
+  const detectPlatform = () => {
+    const ua = navigator.userAgent || "";
+    if (/CrOS/i.test(ua)) return "chromeos";
+    if (/Mac/i.test(navigator.platform || "") || /Mac OS X/i.test(ua)) return "mac";
+    if (/Linux/i.test(navigator.platform || "") || /Linux/i.test(ua)) return "linux";
+    return "windows";
+  };
+  const platform = detectPlatform();
+  const platformTitles = {
+    windows: "Download Nyllism for Windows",
+    mac: "Download Nyllism for macOS",
+    linux: "Download Nyllism for Linux",
+    chromeos: "Download Nyllism for ChromeOS"
+  };
+  const featuredKey = platform === "linux" ? "linux" : platform === "chromeos" ? "chromeos" : platform;
+  const titleNode = $("[data-download-title]");
+  if (titleNode) titleNode.textContent = platformTitles[platform] || "Download Nyllism";
+  downloadOptions.forEach((link) => {
+    link.classList.toggle("is-featured", link.getAttribute("data-download") === featuredKey);
+  });
+
   const unavailableMessage = "Direct downloads are coming online. Join the Discord for the latest build.";
 
   downloadOptions.forEach((link) => {
