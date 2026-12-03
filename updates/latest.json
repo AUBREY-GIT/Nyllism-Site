@@ -1,37 +1,42 @@
 {
-  "version": "1.2.2",
-  "publishedAt": "2026-12-02T23:25:33.632Z",
-  "notes": "Nyllism 1.2.2 — a reliable updater, and everything from 1.2.1.\n\n- Fixed the portable updater. Updates now apply without opening console windows, waiting on recycled process IDs, or launching duplicate installers.\n- The portable extraction cache is reset for each new version, so the launcher can no longer reuse stale files and silently stay on the old build.\n- Closing the app during an update now waits on the actual file lock instead of a process ID, so the new build always replaces the old one.\n- Nyllism Draw with DrawReplay, the Nyllism 3D studio and the AI Music Builder are all included, exactly as in 1.2.1.\n- Nyllism Editing, Music, 3D and Draw still open inside Nyllism by default; Settings → Workspace can give each its own window.\n- All previous photo, video, creator and music features remain.",
+  "version": "1.2.4",
+  "publishedAt": "2026-12-03T02:04:02.675Z",
+  "notes": "Nyllism 1.2.4 — pro brushes, animation, and a game engine.\n\n- Nyllism Draw now opens like Procreate: a canvas gallery instead of a blank page. Pick a size, a paper colour, and start painting.\n- Every canvas is its own document with a live thumbnail, rename, duplicate and delete. Autosave keeps them all separate.\n- 45 studio brushes across Sketching, Inking, Painting, Artistic, Airbrushing, Smudge, Erasing and Textures — with real stroke previews.\n- Brush Studio builds new brushes from scratch: draw a tip with the mouse or pen, or turn any photo into a textured tip.\n- Tune size, spacing, flow, opacity, softness, grain, scatter, angle jitter, pressure response and smudge pull. Custom brushes live in My Brushes.\n- New smudge and airbrush tools. The smudge tool samples the active layer and pulls colour with a soft, feathered tip.\n- The animator adds a frame strip, onion skins, FPS playback, frame duplicate/reorder/delete, looping and keyboard frame stepping.\n- Export animations as WebM loops or a single sprite-sheet PNG for Nyllism Engine and other tools.\n- Custom canvas sizes up to 4K, paper colours, and a gallery-first home screen that also remembers your place when you switch apps.\n- Nyllism Engine is the new sixth app: a 2D game editor with a scene outliner, physics, behaviours, play mode and a one-file HTML export.\n- Every brush stroke is still a DrawReplay event: scrub, fork, compare and export a timelapse, now with brush snapshots and custom tips.\n- All 1.2.x features remain: DrawReplay, the Nyllism 3D studio, the AI Music Builder, the launcher patch notes and the portable updater fix.\n- Nyllism Editing, Music, 3D, Draw and Engine open inside Nyllism by default; Settings → Workspace can give each its own window.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-    "size": 319996515,
-    "sha256": "151dc443da8d37d9fd594872140f86b10ab6f8b9ae960d70cae5aacabd0a8a74"
+    "size": 320259542,
+    "sha256": "2a6938cf219eee5d28e66e31e84899333cd5d7410991c2fb419eb580386fe2a6"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 284849240,
-    "sha256": "2b7ecba9c6bc7f6d0e3f14b2001650894ccafcb6be36aa81e669700e7ea55eb8"
+    "size": 285120304,
+    "sha256": "f975fb2305294e58b7cf74f0772acaca2cb7c4517038d68276e2d1402bd89872"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 284848737,
-      "sha256": "31f7e503d7fd0e0df8bf9d1f6844865e98487032b0b1de9da2d4b79d21a1270b"
+      "size": 285100441,
+      "sha256": "883e6c2c62273fda5fd24afda6221dd32f5e1c8db6022e6420a72a06ff08f159"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 284838679,
-      "sha256": "c9d31cb0bc5f10f36d7d0a30a66f963edb95fcccf00349f345b8a0f30a4f75fb"
+      "size": 285087978,
+      "sha256": "11f287a1d9f56f951a9d0c7a3212b5d5a871df5258638e3d112e86bc06cb3800"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 284848494,
-      "sha256": "eeed1e372e174a17c2348f8340a74bb6f7612c8473e2cfaa92ad253a51b81c73"
+      "size": 285097966,
+      "sha256": "e9339379b37dc1b23194dd628e17c75641332d26b48afa5b7a01f8b0e8b2d333"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 284835528,
-      "sha256": "22803adca64ff39383d526dbf62a6fbb805320f7b69a4d520b7a640f1ee7dda2"
+      "size": 285101844,
+      "sha256": "a533bda25877fa1c45c79747695c2407abc1d3fd329b2420be782050b6573e39"
+    },
+    "game": {
+      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
+      "size": 285110269,
+      "sha256": "44339f098eec77a96917c17406412ab9fa1203ca539b2920cde265ed200c41cf"
     }
   }
 }

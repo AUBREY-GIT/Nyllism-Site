@@ -313,6 +313,12 @@
     radial-gradient(300px 280px at 85% 20%, rgba(124, 107, 255, 0.16), transparent 70%);
 }
 
+.suite-media-engine {
+  background:
+    radial-gradient(420px 260px at 45% 35%, rgba(63, 214, 165, 0.12), transparent 70%),
+    radial-gradient(300px 280px at 85% 20%, rgba(92, 200, 255, 0.14), transparent 70%);
+}
+
 .suite-card-wide { grid-column: 1 / -1; }
 
 @media (min-width: 900px) {
@@ -782,6 +788,11 @@
 .launcher-app-icon.is-draw {
   background: rgba(255, 122, 200, 0.12);
   color: #ffb3e0;
+}
+
+.launcher-app-icon.is-engine {
+  background: rgba(63, 214, 165, 0.12);
+  color: #9df0d3;
 }
 
 .launcher-app-icon .icon {
