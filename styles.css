@@ -957,6 +957,14 @@ h2 em, h1 em {
 .world-app { border-color: rgba(169, 156, 255, 0.26); background: linear-gradient(135deg, rgba(109, 108, 255, 0.1), rgba(255, 255, 255, 0.02)); }
 .world-app-mark { display: grid; place-items: center; width: 25px; height: 25px; border-radius: 6px; background: rgba(109, 108, 255, 0.15); color: var(--violet); }
 .world-app-mark .icon { width: 13px; height: 13px; }
+.world-suite { padding-bottom: 20px; }
+.world-apps { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+.world-apps li {
+  display: inline-flex; align-items: baseline; gap: 5px; padding: 6px 9px;
+  border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, 0.025);
+}
+.world-apps b { color: var(--text-soft); font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: -0.01em; }
+.world-apps span { color: var(--muted-2); font-size: 8px; }
 .universe-link { margin-top: 26px; }
 .universe-link .icon { width: 14px; height: 14px; }
 

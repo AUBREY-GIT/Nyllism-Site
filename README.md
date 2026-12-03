@@ -1,8 +1,10 @@
 # Nyllism — creative universe website
 
-A static marketing site for the **Nyllism** suite and its Windows apps,
-**Nyllism Editing** (photo, video, and creator work) and **Nyllism Music**
-(multitrack recording, sequencing, and mixing).
+A static marketing site for the **Nyllism** suite and its five Windows apps:
+**Nyllism Editing** (photo, video, and creator work), **Nyllism Music**
+(AI song builder, recording, and mixing), **Nyllism 3D** (real-time scenes and
+renders), **Nyllism Draw** (Pro brushes, animation, and DrawReplay), and
+**Nyllism Engine** (2D games and one-file HTML export).
 
 - No framework, no build step, no package manager.
 - Plain HTML, CSS, and JavaScript.
@@ -22,10 +24,11 @@ assets/             Logo, banner art, fonts, app screen, photo stills
 ```
 
 The root page is the **Nyllism hub**: the creative home of the Nyllism suite and
-the canonical home of the **universal tiers**. It presents both apps and the
+the canonical home of the **universal tiers**. It presents all five apps and the
 one-launcher workflow. Nyllism Editing has its own detail page at
-[`apps/`](apps/); Nyllism Music is presented on the hub. Future apps can get
-their own subpages here later, and they inherit the same tier system.
+[`apps/`](apps/); Music, 3D, Draw and Engine are presented on the hub. Future
+apps can get their own subpages here later, and they inherit the same tier
+system.
 
 ## App status and version
 
@@ -214,8 +217,9 @@ copies; the checkout URLs in `site-config.js` are already shared.
 ## Design and content notes
 
 - **Nyllism** is the suite, universe, community, and creative identity.
-- **Nyllism Editing** and **Nyllism Music** are the two Windows apps inside the
-  Nyllism launcher. They can also run as separate app windows.
+- **Nyllism Editing**, **Nyllism Music**, **Nyllism 3D**, **Nyllism Draw** and
+  **Nyllism Engine** are the five Windows apps inside the Nyllism launcher.
+  They can also run as separate app windows.
 - The root page is the hub; the Editing page lives at `apps/`.
 - Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
   Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.
