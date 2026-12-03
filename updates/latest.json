@@ -1,42 +1,42 @@
 {
-  "version": "1.3.0",
-  "publishedAt": "2026-12-03T04:39:26.163Z",
-  "notes": "Nyllism 1.3.0 — one Nyllism installer, every desktop.\n\n- Nyllism now ships native installers instead of one Windows-only setup: Windows, macOS and Linux have their own Nyllism Installer.\n- Windows uses a one-click Nyllism Installer with Nyllism artwork, Start menu and desktop shortcuts, and a clean uninstall. The portable Nyllism.exe is still there for no-install use.\n- macOS gets a branded DMG with a drag-to-Applications layout for Apple silicon and Intel.\n- Linux gets a portable AppImage and a Debian/Ubuntu .deb with a desktop entry.\n- ChromeOS is supported through the Linux (Crostini) environment: enable Linux in Settings, then install the .deb or run the AppImage.\n- The bundled processing engine and FFmpeg are now built for the platform they run on, and the app launches the right binary on Windows, macOS and Linux.\n- Updates are platform-aware: Windows still applies in place, while macOS and Linux notify you and open the matching installer download.\n- All 1.2.5 work is included: Nyllism 3D now renders on demand, shares geometry, reports draw calls and frame time live, and adds Efficiency/Balanced/Quality modes.\n- New 3D tools: arrays, mirror, isolation, outliner search, exact dimensions, drop to floor, material-to-every-mesh, GLB drag-and-drop, STL printing export, transparent PNG renders and WebM turntable videos.\n- Every app has a guided tutorial that opens on first use and can be replayed from Quick start & shortcuts: Launcher, Editing, Music, 3D, Draw and Engine.\n- All 1.2.4 work remains: the Pro-brush Draw gallery, custom brush tips, smudge and airbrush, the frame animator with WebM and sprite-sheet export, and the Nyllism Engine game editor.",
+  "version": "1.3.2",
+  "publishedAt": "2026-12-03T20:40:42.197Z",
+  "notes": "Nyllism 1.3.2 — a full toolset for Nyllism Draw.\n\n- New selection tools: Lasso select, Magic wand (by colour) and Transform, with move, scale and rotate for the selected strokes.\n- New painting tools: Bucket fill, Eyedropper, Vector shapes (line, rectangle, ellipse, arrow) and a Frame divider that splits a box into comic panels.\n- New Blur brush, a stronger and smoother Smudge, and four special pens: Glow Pen, Neon Pen, Stardust Pen and Ink Bleed.\n- Non-destructive filters for brightness, contrast, saturation, hue and blur, applied live, in replay and in exports.\n- New Canvas panel for width, height, paper colour and quick aspect presets, without losing a stroke.\n- Cleaner drawing UI: grouped tool rail, contextual options bar for every tool, a single selection box and tidier panels.\n- Every new mark is still a recorded stroke, so undo, DrawReplay, branches, timelapse and PNG export remain exact.\n- All 1.3.1 work remains: eight whole interface styles, the Nyllism Web edition, and Discord sign-in in your own browser.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 320391613,
-    "sha256": "0a72bfa81fbab85680c03b196c308c782412d2ac6e651222ed82dc9ff7c6c011"
+    "size": 320616333,
+    "sha256": "c3a11483e720ba10e5fca298df3e2776a8142034411e04a2d5c6e0e1c0cfa037"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 285164734,
-    "sha256": "f3eda065eb90b1dafd292580239c162c3432dcafb4148bd22e44d49f2fd6f6f1"
+    "size": 285407276,
+    "sha256": "50646c0508b28efe5d9dcaa27c10a534ad5f45fd9626ec8a3510262e77765216"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 285383766,
-      "sha256": "f5463e1b11bf064aac0322953ec042db31b8dfd07b2f7c0810b33e3de089c00e"
+      "size": 285392378,
+      "sha256": "c4ec38144d31496b35b46347477821c225eee109ab73e235dd124033d1c6c7c6"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 285382154,
-      "sha256": "209e12f73baf9961dd367f3745e0179c22c863fd19f87d37e2591a46cad773bf"
+      "size": 285398181,
+      "sha256": "e067a95f86866ff4e52757b2f4fa45b965b4d4ca89ea9aa7ff4a5bf902b15fc6"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 285407315,
-      "sha256": "3741c090053bdcded344ab5cf78cd3f903006a20cf4de786e553eaa3edbcafe9"
+      "size": 285405774,
+      "sha256": "0793cca00d8410042d7ea7fd3af0a675d26df8b76897a3d2ac05a2b4006e72cf"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 285394670,
-      "sha256": "1ac82dda6979eb13fcd57b9fd3d634c59864fd1d9a2e0ce4e2fd3ade681e06f3"
+      "size": 285386047,
+      "sha256": "ad8a378f79ed3b6eb8ab96a479ad838161491d17f7a779480ea82c6ecdb756a3"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 285391395,
-      "sha256": "f934ffe9411ccf5d38316983a33878ca414ee4eb8d2324195b00f0de068c3b1a"
+      "size": 285383485,
+      "sha256": "be5cee2c3a4774f68bc1c76332a7f5e3bb8e62efd9ded76cceeecffbcda02261"
     }
   },
   "mac": {
@@ -47,26 +47,26 @@
     "x64": {
       "dmg": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.dmg",
-        "size": 396187185,
-        "sha256": "e33ebf7d4239e57b2bfbd3e6e2f5e85e5205051bf69ed3f89693e326cf565c62"
+        "size": 396216403,
+        "sha256": "2ef69eea23f99e3174091ff9e0171fa20ca965b5c468d36100a81edb3043ef8f"
       },
       "zip": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.zip",
-        "size": 384451664,
-        "sha256": "7f53fa0b75520ad267294c6cbf4b0b0d493ecf4bddabb64829eced487753d2f8"
+        "size": 384466929,
+        "sha256": "c779cee547a07d88a897632f8594190b379df8fa55ba1b8704f852c4e91fbedc"
       }
     }
   },
   "linux": {
     "appimage": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.AppImage",
-      "size": 451434319,
-      "sha256": "fe9067ffcbfe144084c536fb0fae3b3edc246c9ae021810f6d89d00650a01795"
+      "size": 451824207,
+      "sha256": "0da8281d87f10a89fea3f779017e393290e5c344c1c8b85b866c418b7a34190c"
     },
     "deb": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
-      "size": 485777184,
-      "sha256": "2f96d9ae64a2df9e58b72602030b19e0781561d5c088ffc2920be4dbf09c0203"
+      "size": 486076784,
+      "sha256": "147806e09cea323f16d467bac66e8d41bac2ca9f22168fe3eeb4ab2df2f236d9"
     }
   }
 }
