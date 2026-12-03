@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Nyllism</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --fade-ms: 220ms;
+        --ease: cubic-bezier(.22, 1, .36, 1);
+        --accent: #7c6bff;
+        --accent-2: #a08dff;
+        --text: #e9ecf4;
+        --muted: #8f97ab;
+        --muted-2: #666f83;
+      }
+
+      * { box-sizing: border-box; }
+      html, body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #050609;
+        color: var(--text);
+        font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .window-titlebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 38px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6px 0 14px;
+        background: linear-gradient(180deg, rgba(5, 6, 9, .78), rgba(5, 6, 9, 0));
+        -webkit-app-region: drag;
+        color: rgba(233, 236, 244, .58);
+        font-size: 10.5px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+      }
+
+      .splash-controls {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+        -webkit-app-region: no-drag;
+      }
+
+      .splash-controls button {
+        width: 32px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        border: 0;
+        border-radius: 5px;
+        background: transparent;
+        color: #9aa0ad;
+        transition: background .14s ease, color .14s ease;
+      }
+
+      .splash-controls button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+      .splash-controls button:active { transform: scale(.94); }
+      .splash-controls button.close:hover { background: #e5484d; color: #fff; }
+
+      .splash {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        opacity: 1;
+        transform: scale(1);
+        transition:
+          opacity var(--fade-ms) var(--ease),
+          transform var(--fade-ms) var(--ease);
+      }
+
+      .splash::before {
+        content: '';
+        position: absolute;
+        inset: -48px;
+        z-index: 0;
+        background-image: url('./assets/default-background.png');
+        background-size: cover;
+        background-position: center;
+        opacity: .34;
+        filter: blur(10px) saturate(1.15);
+        transform: scale(1.06);
+      }
+
+      .banner-media {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        background: #050609;
+        animation: media-in 340ms var(--ease) both;
+      }
+
+      .banner-media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: scale(1.012);
+        filter: saturate(1.06);
+        transition: filter var(--fade-ms) var(--ease), transform 600ms var(--ease);
+      }
+
+      .banner-shade {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(124, 107, 255, .16), transparent 48%),
+          linear-gradient(180deg, rgba(5, 6, 9, .58) 0%, rgba(5, 6, 9, .18) 34%, rgba(5, 6, 9, .62) 74%, rgba(5, 6, 9, .94) 100%);
+      }
+
+      .banner {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(24px, 5vh, 60px) clamp(20px, 5vw, 72px) clamp(86px, 14vh, 124px);
+        text-align: center;
+      }
+
+      .banner-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 100%;
+        animation: copy-in 320ms var(--ease) both;
+      }
+
+      .eyebrow {
+        color: var(--accent-2);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 4.5px;
+        text-transform: uppercase;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, .8);
+      }
+
+      h1 {
+        margin: 7px 0 3px;
+        font-size: clamp(32px, 5.2vw, 62px);
+        font-weight: 800;
+        letter-spacing: -1.8px;
+        line-height: 1.05;
+        text-shadow: 0 8px 34px rgba(0, 0, 0, .92), 0 2px 8px rgba(0, 0, 0, .8);
+      }
+
+      .made-by {
+        margin: 0;
+        color: #d3d8e5;
+        font-size: 13px;
+        font-weight: 500;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
+      }
+
+      .made-by strong { color: #fff; font-weight: 800; }
+
+      .rule {
+        width: 300px;
+        max-width: 80%;
+        height: 1px;
+        margin: clamp(14px, 2.4vh, 22px) auto 12px;
+        background: linear-gradient(90deg, transparent, rgba(160, 141, 255, .95), transparent);
+      }
+
+      .tagline {
+        color: #d0d5e3;
+        font-size: 11.5px;
+        letter-spacing: .5px;
+        font-weight: 600;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
+      }
+
+      .footer-stage {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: clamp(22px, 5vh, 54px);
+        height: 52px;
+      }
+
+      .loading-state {
+        position: absolute;
+        inset: 0;
+        transition: opacity 240ms var(--ease), transform 240ms var(--ease);
+      }
+
+      .progress {
+        position: relative;
+        width: 260px;
+        max-width: 70%;
+        height: 3px;
+        margin: 0 auto 12px;
+        overflow: hidden;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, .14);
+      }
+
+      .progress::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 42%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--accent), #c4b5ff);
+        box-shadow: 0 0 16px rgba(124, 107, 255, .85);
+        animation: sweep 1.15s cubic-bezier(.45, 0, .55, 1) infinite;
+      }
+
+      .status {
+        color: #cbd1e0;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 2.2px;
+        text-transform: uppercase;
+        text-shadow: 0 2px 9px rgba(0, 0, 0, .9);
+      }
+
+      .continue {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        white-space: nowrap;
+        padding: 9px 16px;
+        border-radius: 99px;
+        background: rgba(7, 9, 14, .62);
+        border: 1px solid rgba(160, 141, 255, .28);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, .46);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: .2px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, calc(-50% + 8px));
+        transition:
+          opacity 240ms var(--ease),
+          transform 240ms var(--ease),
+          border-color 240ms var(--ease);
+      }
+
+      .continue:hover { border-color: rgba(160, 141, 255, .6); }
+      .continue span {
+        color: var(--accent-2);
+        font-size: 18px;
+        animation: nudge 1.4s ease-in-out infinite;
+      }
+
+      html.is-ready body { cursor: pointer; }
+      html.is-ready .banner-media img { filter: saturate(1.12); transform: scale(1); }
+      html.is-ready .loading-state { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+      html.is-ready .continue { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+      html.is-ready .continue span { animation-play-state: paused; }
+      html.is-ready .progress::after { animation-play-state: paused; opacity: 0; }
+
+      html.is-leaving .splash {
+        opacity: 0;
+        transform: scale(1.012);
+      }
+
+      @keyframes media-in {
+        from { opacity: 0; transform: scale(1.03); }
+        to { opacity: 1; transform: none; }
+      }
+
+      @keyframes copy-in {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+      }
+
+      @keyframes sweep {
+        0% { left: -42%; }
+        100% { left: 100%; }
+      }
+
+      @keyframes nudge {
+        0%, 100% { transform: translateX(0); }
+        50% { transform: translateX(4px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: .001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: .001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="window-titlebar">
+      <span>Nyllism</span>
+      <div class="splash-controls">
+        <button type="button" data-window-action="minimize" title="Minimize" aria-label="Minimize">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14" /></svg>
+        </button>
+        <button type="button" data-window-action="maximize" title="Maximize" aria-label="Maximize">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1" /></svg>
+        </button>
+        <button type="button" data-window-action="close" class="close" title="Close" aria-label="Close">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="splash">
+      <div class="banner-media"><img src="./assets/nyllism-banner.gif" alt="Nyllism banner" /></div>
+      <div class="banner-shade"></div>
+      <div class="banner">
+        <div class="banner-copy">
+          <div class="eyebrow">Nyllism</div>
+          <h1>Nyllism</h1>
+          <p class="made-by">Created by <strong>Nyllo</strong></p>
+          <div class="rule"></div>
+          <div class="tagline">Photo · Video · Creator Studio</div>
+        </div>
+        <div class="footer-stage">
+          <div class="loading-state">
+            <div class="progress"></div>
+            <div class="status">Preparing your workspace</div>
+          </div>
+          <div class="continue">Opening your workspace <span>→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        let leaving = false
+        let scheduled = false
+        const fadeMs = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fade-ms')) || 220
+
+        function continueToApp() {
+          if (leaving || !document.documentElement.classList.contains('is-ready')) return
+          leaving = true
+          document.documentElement.classList.add('is-leaving')
+          window.setTimeout(() => window.location.replace('./index.html'), fadeMs)
+        }
+
+        // Enter automatically as soon as the engine is ready. Clicking is only
+        // an accelerator; the splash should never strand someone on a prompt.
+        function autoContinue() {
+          if (scheduled || leaving || !document.documentElement.classList.contains('is-ready')) return
+          scheduled = true
+          window.setTimeout(continueToApp, 260)
+        }
+
+        new MutationObserver(autoContinue).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['class'],
+        })
+        autoContinue()
+
+        document.addEventListener('click', continueToApp)
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            continueToApp()
+          }
+        })
+
+        document.querySelectorAll('[data-window-action]').forEach((button) => {
+          button.addEventListener('click', (event) => {
+            event.stopPropagation()
+            const api = window.electronAPI
+            if (!api) return
+            const action = button.getAttribute('data-window-action')
+            if (action === 'minimize') api.minimizeWindow()
+            else if (action === 'maximize') api.maximizeWindow()
+            else if (action === 'close') api.closeWindow()
+          })
+        })
+      })()
+    </script>
+  </body>
+</html>

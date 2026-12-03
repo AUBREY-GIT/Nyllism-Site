@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Game — made with Nyllism Engine</title>
+<style>
+  html, body { height: 100%; margin: 0; background: #05070c; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hint { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+    font: 500 11px Inter, system-ui, sans-serif; color: rgba(200,210,228,.55);
+    background: rgba(8,10,16,.6); padding: 6px 12px; border-radius: 20px;
+    border: 1px solid rgba(80,90,112,.35); pointer-events: none; }
+  #over { position: fixed; inset: 0; display: none; place-items: center;
+    background: rgba(4,6,10,.72); backdrop-filter: blur(6px); z-index: 5; }
+  #over.show { display: grid; }
+  #card { text-align: center; padding: 26px 32px; border-radius: 16px;
+    background: #10141d; border: 1px solid #2a3242; color: #fff;
+    font: 600 14px Inter, system-ui, sans-serif; }
+  #card h1 { margin: 0 0 6px; font-size: 24px; }
+  #card p { margin: 0 0 16px; color: #8f97ab; font-weight: 500; }
+  #card button { height: 34px; padding: 0 16px; border: 0; border-radius: 8px;
+    background: linear-gradient(100deg,#7c6bff,#3f8ee8); color: #fff; font-weight: 700; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game"></canvas></div>
+<div id="hint">Arrows / WASD to move · Space to jump · R to restart</div>
+<div id="over"><div id="card"><h1>You win!</h1><p>Every coin collected.</p><button id="again">Play again</button></div></div>
+<script>
+const P = {"version":1,"name":"First Game","width":1600,"height":900,"background":"#0b0e14","gravity":2100,"cameraFollow":true,"entities":[{"id":"e_mx6td3gc_1","name":"Ground","kind":"box","x":0,"y":800,"w":1600,"h":100,"rotation":0,"opacity":1,"visible":true,"color":"#232a38","behavior":"none","speed":90,"jump":620,"range":180,"amplitude":18,"solid":true,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_5","name":"Platform","kind":"box","x":300,"y":640,"w":260,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#2f3950","behavior":"none","speed":90,"jump":620,"range":180,"amplitude":18,"solid":true,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_6","name":"Platform","kind":"box","x":650,"y":520,"w":220,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#2f3950","behavior":"none","speed":90,"jump":620,"range":180,"amplitude":18,"solid":true,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_7","name":"Platform","kind":"box","x":1010,"y":620,"w":220,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#2f3950","behavior":"none","speed":90,"jump":620,"range":180,"amplitude":18,"solid":true,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_8","name":"Platform","kind":"box","x":1290,"y":470,"w":200,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#2f3950","behavior":"none","speed":90,"jump":620,"range":180,"amplitude":18,"solid":true,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_9","name":"Coin","kind":"box","x":360,"y":600,"w":26,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#ffd166","behavior":"collect","speed":90,"jump":620,"range":180,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_a","name":"Coin","kind":"box","x":700,"y":480,"w":26,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#ffd166","behavior":"collect","speed":90,"jump":620,"range":180,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_b","name":"Coin","kind":"box","x":1060,"y":580,"w":26,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#ffd166","behavior":"collect","speed":90,"jump":620,"range":180,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_c","name":"Coin","kind":"box","x":1340,"y":430,"w":26,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#ffd166","behavior":"collect","speed":90,"jump":620,"range":180,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_d","name":"Coin","kind":"box","x":900,"y":760,"w":26,"h":26,"rotation":0,"opacity":1,"visible":true,"color":"#ffd166","behavior":"collect","speed":90,"jump":620,"range":180,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_3","name":"Patroller","kind":"box","x":720,"y":760,"w":44,"h":40,"rotation":0,"opacity":1,"visible":true,"color":"#ff6b7a","behavior":"patrol","speed":110,"jump":620,"range":240,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_4","name":"Goal","kind":"box","x":1500,"y":720,"w":42,"h":80,"rotation":0,"opacity":1,"visible":true,"color":"#3fd6a5","behavior":"goal","speed":90,"jump":620,"range":180,"amplitude":18,"solid":false,"gravity":false,"bounce":0},{"id":"e_mx6td3gc_2","name":"Player","kind":"box","x":120,"y":720,"w":44,"h":58,"rotation":0,"opacity":1,"visible":true,"color":"#5cc8ff","behavior":"player","speed":280,"jump":700,"range":180,"amplitude":18,"solid":false,"gravity":true,"bounce":0}],"updatedAt":1796257544124};
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const over = document.getElementById('over');
+let W = 0, H = 0, dpr = 1;
+const keys = {};
+let ents = [], player = null, score = 0, status = 'playing', message = '', messageTimer = 0, cam = { x: 0, y: 0, scale: 1 };
+const images = {};
+function img(src) { if (!images[src]) { const i = new Image(); i.src = src; images[src] = i; } return images[src]; }
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+}
+function reset() {
+  ents = P.entities.map(function (e) {
+    return Object.assign({}, e, { vx: 0, vy: 0, baseX: e.x, baseY: e.y, dir: 1, collected: false, onGround: false, clock: 0 });
+  });
+  ents.forEach(function (e) {
+    e.fn = null;
+    if (e.script) { try { e.fn = new Function('self', 'ctx', e.script); } catch (_) { e.fn = null; } }
+  });
+  player = ents.filter(function (e) { return e.behavior === 'player'; })[0] || null;
+  score = 0; status = 'playing'; message = ''; messageTimer = 0; over.classList.remove('show');
+}
+function say(text) { message = text; messageTimer = 1.4; }
+function respawn() {
+  if (!player) return;
+  player.x = player.baseX; player.y = player.baseY; player.vx = 0; player.vy = 0; say('Back to the start');
+}
+function overlap(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+function step(dt) {
+  if (status !== 'playing') return;
+  if (messageTimer > 0) { messageTimer -= dt; if (messageTimer <= 0) message = ''; }
+  const solids = ents.filter(function (e) { return e.solid && e.visible && e !== player; });
+  const input = {
+    left: !!(keys.ArrowLeft || keys.KeyA),
+    right: !!(keys.ArrowRight || keys.KeyD),
+    jump: !!(keys.Space || keys.ArrowUp || keys.KeyW),
+  };
+  for (const e of ents) {
+    if (!e.visible || e.collected) continue;
+    e.clock += dt;
+    if (e !== player) {
+      if (e.behavior === 'patrol') {
+        e.x += e.dir * e.speed * dt;
+        if (e.x > e.baseX + e.range) { e.x = e.baseX + e.range; e.dir = -1; }
+        else if (e.x < e.baseX - e.range) { e.x = e.baseX - e.range; e.dir = 1; }
+      } else if (e.behavior === 'spin') { e.rotation += e.speed * dt; }
+      else if (e.behavior === 'bob') { e.y = e.baseY + Math.sin(e.clock * 2) * e.amplitude; }
+      else if (e.behavior === 'follow' && player) {
+        const dx = player.x + player.w / 2 - (e.x + e.w / 2);
+        const dy = player.y + player.h / 2 - (e.y + e.h / 2);
+        const len = Math.hypot(dx, dy) || 1;
+        e.x += dx / len * Math.min(e.speed, 420) * dt;
+        e.y += dy / len * Math.min(e.speed, 420) * dt;
+      }
+    }
+    if (e.fn) {
+      try {
+        e.fn(e, { input: input, dt: dt, score: score, player: player, win: function () { status = 'won'; over.classList.add('show'); }, respawn: respawn });
+      } catch (_) { e.fn = null; }
+    }
+  }
+  if (player) {
+    const axis = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
+    player.vx = axis * player.speed;
+    if (axis) player.dir = axis;
+    if ((keys.Space || keys.ArrowUp || keys.KeyW) && player.onGround) { player.vy = -player.jump; player.onGround = false; }
+    if (player.gravity) player.vy += P.gravity * dt;
+    player.vy = Math.min(player.vy, 1600);
+    player.x += player.vx * dt;
+    for (const s of solids) { if (s === player || !overlap(player, s)) continue;
+      if (player.vx > 0) player.x = s.x - player.w; else if (player.vx < 0) player.x = s.x + s.w; player.vx = 0; }
+    player.y += player.vy * dt;
+    player.onGround = false;
+    for (const s of solids) { if (s === player || !overlap(player, s)) continue;
+      if (player.vy > 0) { player.y = s.y - player.h; player.vy = 0; player.onGround = true; }
+      else if (player.vy < 0) { player.y = s.y + s.h; player.vy = 0; } }
+    if (player.y > P.height + 260) respawn();
+  }
+  for (const e of ents) {
+    if (!e.visible || e.collected) continue;
+    if (e.behavior === 'collect' && player && overlap(player, e)) { e.collected = true; score++; }
+    else if (e.behavior === 'goal' && player && overlap(player, e)) { status = 'won'; over.classList.add('show'); }
+    else if ((e.behavior === 'patrol' || e.behavior === 'follow') && player && overlap(player, e)) respawn();
+  }
+}
+function camera() {
+  if (P.cameraFollow && player) {
+    const scale = Math.max(W / P.width, H / P.height);
+    const cx = player.x + player.w / 2 - W / (2 * scale);
+    const cy = player.y + player.h / 2 - H / (2 * scale);
+    cam.scale = scale;
+    cam.x = Math.max(0, Math.min(cx, P.width - W / scale));
+    cam.y = Math.max(0, Math.min(cy, P.height - H / scale));
+  } else {
+    cam.scale = Math.min(W / P.width, H / P.height);
+    cam.x = (P.width - W / cam.scale) / 2;
+    cam.y = (P.height - H / cam.scale) / 2;
+  }
+}
+function drawEntity(e) {
+  ctx.globalAlpha = e.opacity;
+  const cx = e.x + e.w / 2, cy = e.y + e.h / 2;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(e.rotation * Math.PI / 180); ctx.translate(-cx, -cy);
+  if (e.kind === 'text') {
+    ctx.fillStyle = e.color; ctx.font = '700 ' + (e.fontSize || 28) + 'px Inter, system-ui, sans-serif';
+    ctx.textBaseline = 'top'; ctx.fillText(e.text || 'Text', e.x, e.y); ctx.restore(); return;
+  }
+  if (e.behavior === 'collect') {
+    const r = Math.min(e.w, e.h) / 2;
+    const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, r * 2.2);
+    g.addColorStop(0, 'rgba(255,209,102,.4)'); g.addColorStop(1, 'rgba(255,209,102,0)');
+    ctx.fillStyle = g; ctx.fillRect(cx - r * 2.2, cy - r * 2.2, r * 4.4, r * 4.4);
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = e.color; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2; ctx.stroke(); ctx.restore(); return;
+  }
+  if (e.kind === 'sprite' && e.image) { const i = img(e.image); if (i.complete) ctx.drawImage(i, e.x, e.y, e.w, e.h); }
+  else { ctx.fillStyle = e.color; ctx.beginPath(); ctx.roundRect(e.x, e.y, e.w, e.h, Math.min(8, e.w / 5, e.h / 5)); ctx.fill(); }
+  if (e.behavior === 'goal') { ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(e.x + 8, e.y); ctx.lineTo(e.x + 8, e.y + e.h); ctx.stroke(); }
+  if (e.behavior === 'player') {
+    const ey = e.y + e.h * 0.32, er = Math.max(2, e.w * 0.09), off = e.dir * e.w * 0.08;
+    ctx.fillStyle = '#07131d'; ctx.beginPath(); ctx.arc(e.x + e.w * 0.36 + off, ey, er, 0, Math.PI * 2); ctx.arc(e.x + e.w * 0.64 + off, ey, er, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+  ctx.globalAlpha = 1;
+}
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#05070c'; ctx.fillRect(0, 0, W, H);
+  camera();
+  ctx.save(); ctx.translate(-cam.x * cam.scale, -cam.y * cam.scale); ctx.scale(cam.scale, cam.scale);
+  ctx.fillStyle = P.background; ctx.fillRect(0, 0, P.width, P.height);
+  for (const e of ents) { if (e.visible && !e.collected) drawEntity(e); }
+  ctx.restore();
+  const label = '★ ' + score;
+  ctx.font = '600 13px Inter, system-ui, sans-serif';
+  const w = ctx.measureText(label).width + 22;
+  ctx.fillStyle = 'rgba(8,10,16,.72)'; ctx.beginPath(); ctx.roundRect(14, 14, w, 30, 8); ctx.fill();
+  ctx.fillStyle = '#ffd166'; ctx.fillText(label, 25, 34);
+  if (message) {
+    ctx.font = '700 20px Inter, system-ui, sans-serif';
+    const mw = ctx.measureText(message).width + 36;
+    ctx.fillStyle = 'rgba(8,10,16,.8)'; ctx.beginPath(); ctx.roundRect((W - mw) / 2, 60, mw, 46, 10); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(message, W / 2, 90); ctx.textAlign = 'left';
+  }
+}
+let last = 0, acc = 0;
+function frame(now) {
+  if (!last) last = now;
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; acc += dt;
+  while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; }
+  draw();
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', resize);
+window.addEventListener('keydown', function (e) {
+  keys[e.code] = true;
+  if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'ArrowDown') e.preventDefault();
+  if (e.code === 'KeyR') { reset(); }
+});
+window.addEventListener('keyup', function (e) { keys[e.code] = false; });
+document.getElementById('again').addEventListener('click', reset);
+// Small read-only API so the game can be embedded or automated.
+window.NyllismGame = {
+  restart: reset,
+  get score() { return score; },
+  get status() { return status; },
+  get player() { return player ? { x: player.x, y: player.y, onGround: player.onGround } : null; },
+};
+resize(); reset(); requestAnimationFrame(frame);
+</script>
+</body>
+</html>
