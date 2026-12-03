@@ -121,16 +121,18 @@ another direct-download host, then point to them from `site-config.js`.
 
 1. Open the repository’s **Releases** page and create a new release, for example
    tag `v1.0.0`.
-2. Upload both builds as release assets:
-   - `Install.Nyllism.exe`
-   - `Nyllism.exe`
+2. Upload the builds as release assets:
+   - `Nyllism.Installer.exe` (Windows installer)
+   - `Nyllism.exe` (Windows portable)
+   - `Nyllism.Installer-x64.dmg` (macOS)
+   - `Nyllism.Installer.AppImage` and `Nyllism.Installer.deb` (Linux and ChromeOS)
 
 3. Copy each asset’s download URL. A stable “latest release” URL looks like
    this (spaces are URL-encoded as `%20`):
 
    ```
-   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Install.Nyllism.exe
-   https://github.com/YOUR-NAME/nyllism-site/releases/latest/download/Nyllism.exe
+   https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.Installer.exe
+   https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.exe
    ```
 
 4. Paste them into `site-config.js`:
@@ -139,8 +141,12 @@ another direct-download host, then point to them from `site-config.js`.
    window.NYLLISM_SITE = {
      releaseApi: "https://api.github.com/repos/YOUR-NAME/nyllism-releases/releases/latest",
      downloads: {
-       installer: "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Install.Nyllism.exe",
-       portable:  "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.exe"
+       windows:  "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
+       portable: "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.exe",
+       mac:      "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.dmg",
+       linux:    "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.Installer.AppImage",
+       linuxDeb: "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
+       chromeos: "https://github.com/YOUR-NAME/nyllism-releases/releases/latest/download/Nyllism.Installer.deb"
      },
      discord: "https://discord.gg/H9eHmGhxRa",
      github: ""
