@@ -1210,6 +1210,8 @@ details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .download-note .icon { width: 14px; height: 14px; margin-top: 2px; color: var(--amber); }
 .download-note p { color: var(--muted-2); font-size: 10.5px; line-height: 1.55; }
 .download-note b { color: #c9c5d8; font-weight: 600; }
+.download-note a { color: var(--lilac); text-decoration: underline; text-underline-offset: 2px; }
+.download-note a:hover { color: var(--text); }
 .download-status { min-height: 16px; margin-top: 8px; color: var(--amber); font-size: 10.5px; }
 .download-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 4px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 9.5px; }
 .download-foot a { display: inline-flex; align-items: center; gap: 4px; color: var(--lilac); }
