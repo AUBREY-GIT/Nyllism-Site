@@ -1,42 +1,42 @@
 {
-  "version": "1.3.2",
-  "publishedAt": "2026-12-03T20:40:42.197Z",
-  "notes": "Nyllism 1.3.2 — a full toolset for Nyllism Draw.\n\n- New selection tools: Lasso select, Magic wand (by colour) and Transform, with move, scale and rotate for the selected strokes.\n- New painting tools: Bucket fill, Eyedropper, Vector shapes (line, rectangle, ellipse, arrow) and a Frame divider that splits a box into comic panels.\n- New Blur brush, a stronger and smoother Smudge, and four special pens: Glow Pen, Neon Pen, Stardust Pen and Ink Bleed.\n- Non-destructive filters for brightness, contrast, saturation, hue and blur, applied live, in replay and in exports.\n- New Canvas panel for width, height, paper colour and quick aspect presets, without losing a stroke.\n- Cleaner drawing UI: grouped tool rail, contextual options bar for every tool, a single selection box and tidier panels.\n- Every new mark is still a recorded stroke, so undo, DrawReplay, branches, timelapse and PNG export remain exact.\n- All 1.3.1 work remains: eight whole interface styles, the Nyllism Web edition, and Discord sign-in in your own browser.",
+  "version": "1.3.3",
+  "publishedAt": "2026-12-03T23:46:15.320Z",
+  "notes": "Nyllism 1.3.3 — video editing, on the web too.\n\n- Nyllism Editing now opens a real video editor in the browser: import local video or images, trim, split, add titles, apply looks and export without installing the desktop app.\n- Browser export records the finished timeline in real time and downloads a WebM file with video and mixed audio. Keep the tab visible while it records.\n- New Colour & effects panel for every clip: Cinematic, Golden, Teal, Punch, Mono, Dream and Vintage presets, plus brightness, contrast, saturation, hue, blur, sepia, monochrome and vignette.\n- New per-clip opacity and blend modes (screen, multiply, overlay, soft light, hard light, colour dodge, luminosity).\n- Desktop exports apply the same colour grade through the bundled FFmpeg engine.\n- Export presets now include TikTok/Reels 9:16, square 1:1 and portrait 4:5 alongside 720p, 1080p, 1440p and 4K.\n- Photo editing and Creator Studio remain desktop-only in the browser; the video editor no longer shows those download-only tools.\n- All 1.3.2 work remains: the Draw toolset, eight interface styles, Discord sign-in in your own browser, and the mobile-friendly installable web app.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 320616333,
-    "sha256": "c3a11483e720ba10e5fca298df3e2776a8142034411e04a2d5c6e0e1c0cfa037"
+    "size": 320705532,
+    "sha256": "9b0a6fef842e811bfbeede1d9c063156d638204a228b10e678745a2c33cca72e"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 285407276,
-    "sha256": "50646c0508b28efe5d9dcaa27c10a534ad5f45fd9626ec8a3510262e77765216"
+    "size": 285401289,
+    "sha256": "9d1adadd72cd426e0fc4387a13ad2065fc4f1289bd7e612dec7108706528a5f6"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 285392378,
-      "sha256": "c4ec38144d31496b35b46347477821c225eee109ab73e235dd124033d1c6c7c6"
+      "size": 285425709,
+      "sha256": "05787e818de7f02af3eb01cef33a14d0e6740ae2fbecb654a1f1b3b7f10bf12f"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 285398181,
-      "sha256": "e067a95f86866ff4e52757b2f4fa45b965b4d4ca89ea9aa7ff4a5bf902b15fc6"
+      "size": 285429869,
+      "sha256": "a12f5da1f51b02dd2d2e72ba1ece865e1f084888bf9751420544c273ce6a2550"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 285405774,
-      "sha256": "0793cca00d8410042d7ea7fd3af0a675d26df8b76897a3d2ac05a2b4006e72cf"
+      "size": 285413733,
+      "sha256": "70461d164c23de6c8a6ff8b33b42ce591b422b33821c0d7db2be7aadf7b78b9d"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 285386047,
-      "sha256": "ad8a378f79ed3b6eb8ab96a479ad838161491d17f7a779480ea82c6ecdb756a3"
+      "size": 285415966,
+      "sha256": "958c608fafc6cc673a00d665c6b9f17d2279cc0b989898b080ff937d50a13889"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 285383485,
-      "sha256": "be5cee2c3a4774f68bc1c76332a7f5e3bb8e62efd9ded76cceeecffbcda02261"
+      "size": 285405028,
+      "sha256": "31eb3d8a8b09b5d4050b3ff3c8dc545e172583ce6b7eb3e1af4738dcbf8fb65b"
     }
   },
   "mac": {
@@ -47,26 +47,26 @@
     "x64": {
       "dmg": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.dmg",
-        "size": 396216403,
-        "sha256": "2ef69eea23f99e3174091ff9e0171fa20ca965b5c468d36100a81edb3043ef8f"
+        "size": 396261320,
+        "sha256": "1457a72745996af63cfa0fb21b17035164aa7e269b70996411613b75f2687581"
       },
       "zip": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.zip",
-        "size": 384466929,
-        "sha256": "c779cee547a07d88a897632f8594190b379df8fa55ba1b8704f852c4e91fbedc"
+        "size": 384561504,
+        "sha256": "9f7ddf030238b7527acc1d5736b999be794549fcb28966efe5e372b3f810d7ba"
       }
     }
   },
   "linux": {
     "appimage": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.AppImage",
-      "size": 451824207,
-      "sha256": "0da8281d87f10a89fea3f779017e393290e5c344c1c8b85b866c418b7a34190c"
+      "size": 451922554,
+      "sha256": "62a7729a6c0af7e3b9029d90e9819b3a61c3c9ba2e408a5c9553504afacf8196"
     },
     "deb": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
-      "size": 486076784,
-      "sha256": "147806e09cea323f16d467bac66e8d41bac2ca9f22168fe3eeb4ab2df2f236d9"
+      "size": 486169296,
+      "sha256": "c475b3d9f91a4bd6a796603640f9fadaec0f98346a4061281291bba8a0835f5b"
     }
   }
 }
