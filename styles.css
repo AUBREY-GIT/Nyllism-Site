@@ -965,6 +965,8 @@ h2 em, h1 em {
 }
 .world-apps b { color: var(--text-soft); font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: -0.01em; }
 .world-apps span { color: var(--muted-2); font-size: 8px; }
+.world-extra { margin-top: 12px !important; color: var(--muted-2); font-size: 10px !important; line-height: 1.5; }
+.world-extra b { color: var(--text-soft); font-weight: 600; }
 .universe-link { margin-top: 26px; }
 .universe-link .icon { width: 14px; height: 14px; }
 
