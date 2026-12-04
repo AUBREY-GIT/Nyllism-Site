@@ -1,42 +1,42 @@
 {
-  "version": "1.3.3",
-  "publishedAt": "2026-12-03T23:46:15.320Z",
-  "notes": "Nyllism 1.3.3 — video editing, on the web too.\n\n- Nyllism Editing now opens a real video editor in the browser: import local video or images, trim, split, add titles, apply looks and export without installing the desktop app.\n- Browser export records the finished timeline in real time and downloads a WebM file with video and mixed audio. Keep the tab visible while it records.\n- New Colour & effects panel for every clip: Cinematic, Golden, Teal, Punch, Mono, Dream and Vintage presets, plus brightness, contrast, saturation, hue, blur, sepia, monochrome and vignette.\n- New per-clip opacity and blend modes (screen, multiply, overlay, soft light, hard light, colour dodge, luminosity).\n- Desktop exports apply the same colour grade through the bundled FFmpeg engine.\n- Export presets now include TikTok/Reels 9:16, square 1:1 and portrait 4:5 alongside 720p, 1080p, 1440p and 4K.\n- Photo editing and Creator Studio remain desktop-only in the browser; the video editor no longer shows those download-only tools.\n- All 1.3.2 work remains: the Draw toolset, eight interface styles, Discord sign-in in your own browser, and the mobile-friendly installable web app.",
+  "version": "1.3.4",
+  "publishedAt": "2026-12-04T01:11:54.301Z",
+  "notes": "Nyllism 1.3.4 — a studio-grade music update, plus Nyllism Crosshair.\n\n- Nyllism Crosshair: a cosmetic, click-through desktop overlay with eight drawn shapes plus a custom image shape for PNG, SVG, GIF or JPG.\n- Motion: spin at any speed, rainbow colour cycling, and a pulse that breathes in and out, with an animated live preview.\n- Place it your way: drag anywhere in the preview to move the crosshair, or nudge it one pixel at a time with the arrow keys (Shift moves 10 px). Per-profile offsets and per-display placement are saved.\n- Off by default and off on every launch. The overlay only appears after you switch it on for that session.\n- Profiles you can save, share and import, Ctrl+Alt+X to toggle and Ctrl+Alt+Right to cycle, plus stream-proof mode for clean recordings.\n- Crosshair is external by design: no game memory reads, no code injection, no input simulation and no anti-cheat interaction, with in-app guidance to check each game's rules.\n- Mixer insert FX rack for every track: low/mid/high EQ, compression, drive, low-pass filter, chorus, reverb and delay.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 320705532,
-    "sha256": "9b0a6fef842e811bfbeede1d9c063156d638204a228b10e678745a2c33cca72e"
+    "size": 320756010,
+    "sha256": "0509e7f83e2569b36828534b95abaddff0d973f5e7ace5d0c3335b0d76fe1c13"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 285401289,
-    "sha256": "9d1adadd72cd426e0fc4387a13ad2065fc4f1289bd7e612dec7108706528a5f6"
+    "size": 285459769,
+    "sha256": "864841e073f9bf78447b7b93c0950b09ec7dc389c6b3603ff6f5ee4d7d92dc8e"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 285425709,
-      "sha256": "05787e818de7f02af3eb01cef33a14d0e6740ae2fbecb654a1f1b3b7f10bf12f"
+      "size": 285449398,
+      "sha256": "93cc1326d466d634d023ef7d767921029c6a1aa0436d1347a0fa87bab3e287d6"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 285429869,
-      "sha256": "a12f5da1f51b02dd2d2e72ba1ece865e1f084888bf9751420544c273ce6a2550"
+      "size": 285454211,
+      "sha256": "a2d02b55333e3f788c423ee5b2eb56a403929f3762fd707ae322a23659e5fc30"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 285413733,
-      "sha256": "70461d164c23de6c8a6ff8b33b42ce591b422b33821c0d7db2be7aadf7b78b9d"
+      "size": 285483711,
+      "sha256": "d5af85324177387254d3e2800cb1d108509a8c664cab372cbc01e4e3c788ee17"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 285415966,
-      "sha256": "958c608fafc6cc673a00d665c6b9f17d2279cc0b989898b080ff937d50a13889"
+      "size": 285454288,
+      "sha256": "f93180dfdbc98888302733650ecb2e93e9b7982e0fe5c247f22f4d9fe97341a9"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 285405028,
-      "sha256": "31eb3d8a8b09b5d4050b3ff3c8dc545e172583ce6b7eb3e1af4738dcbf8fb65b"
+      "size": 285451947,
+      "sha256": "0f710f2a7b1fc5f00c3dabd163904d3ad865d95bc264257ee0d13c78f53858bd"
     }
   },
   "mac": {
@@ -47,26 +47,26 @@
     "x64": {
       "dmg": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.dmg",
-        "size": 396261320,
-        "sha256": "1457a72745996af63cfa0fb21b17035164aa7e269b70996411613b75f2687581"
+        "size": 396324332,
+        "sha256": "a52c871189c807ec8569e967d54511713611b0ffb0f07f529aafd714289f4ee2"
       },
       "zip": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.zip",
-        "size": 384561504,
-        "sha256": "9f7ddf030238b7527acc1d5736b999be794549fcb28966efe5e372b3f810d7ba"
+        "size": 384611823,
+        "sha256": "15dd0a632ea59e9545da6d432cf8ccdd07e6fba876b5b56c4eb1d15415da3531"
       }
     }
   },
   "linux": {
     "appimage": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.AppImage",
-      "size": 451922554,
-      "sha256": "62a7729a6c0af7e3b9029d90e9819b3a61c3c9ba2e408a5c9553504afacf8196"
+      "size": 451971340,
+      "sha256": "6cf610dabb40f5be7ff1bce2d1821324666ca82f19f0304855fc254bfc9476f0"
     },
     "deb": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
-      "size": 486169296,
-      "sha256": "c475b3d9f91a4bd6a796603640f9fadaec0f98346a4061281291bba8a0835f5b"
+      "size": 486219388,
+      "sha256": "b799f65f633b13fca2ddb216d673423379040087c852cb4a24f96e373411fc54"
     }
   }
 }
