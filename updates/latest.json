@@ -1,42 +1,42 @@
 {
-  "version": "1.3.4",
-  "publishedAt": "2026-12-04T01:38:59.009Z",
-  "notes": "Nyllism 1.3.4 — a studio-grade music update, plus Nyllism Crosshair.\n\n- Nyllism Crosshair: a cosmetic, click-through desktop overlay with eight drawn shapes plus a custom image shape for PNG, SVG, GIF or JPG.\n- Motion: spin at any speed, rainbow colour cycling, and a pulse that breathes in and out, with an animated live preview.\n- Place it your way: drag anywhere in the preview to move the crosshair, or nudge it one pixel at a time with the arrow keys (Shift moves 10 px). Per-profile offsets and per-display placement are saved.\n- Off by default and off on every launch. The overlay only appears after you switch it on for that session.\n- Profiles you can save, share and import, Ctrl+Alt+X to toggle and Ctrl+Alt+Right to cycle, plus stream-proof mode for clean recordings.\n- Crosshair is external by design: no game memory reads, no code injection, no input simulation and no anti-cheat interaction, with in-app guidance to check each game's rules.\n- Mixer insert FX rack for every track: low/mid/high EQ, compression, drive, low-pass filter, chorus, reverb and delay.",
+  "version": "1.3.6",
+  "publishedAt": "2026-12-04T05:17:59.113Z",
+  "notes": "Nyllism 1.3.6 â€” Nyllism Aim, a full 3D aim trainer.\n\n- New Nyllism Aim app shaped like a proper 3D aim trainer: a lobby with level, XP and playlists, a ready screen and countdown before each run, a full-screen range for play, and a graded results screen.\n- Reliable pointer-lock mouse capture for the range, with automatic relative-mouse fallback if a system blocks pointer lock.\n- Aiming no longer snaps: the view is kept when the countdown ends, mouse deltas are smoothed and clamped, and the first capture events are ignored.\n- Eight drills â€” Gridshot, Spidershot, Flick, Tracking, Target switch, Micro, Reflex and Strafe â€” each with its own personal best.\n- Five playlists chain drills into Valorant warm-up, CS2 prefire, Overwatch tracking, Precision lab and an all-round benchmark, with step-by-step progress.\n- Custom scenario builder: target count, size, lifetime, movement, spread and round length, then save your own drills.\n- Game profiles for Valorant, CS2, Overwatch 2, Apex Legends, Fortnite and Rainbow Six convert your real sensitivity and DPI into a shared cm/360.\n- Armoured training bots by default, plus glowing orbs, body-and-head dummies, or your own imported GLB, GLTF or OBJ character. Models are scaled to 1.8 m, stood on the floor, given head and body hitboxes, and remembered on the device.\n- Real aiming with pointer lock, WASD movement and adjustable FOV. Headshots score 150, body 100, plus speed bonus and streak multiplier, with damage numbers where the shot landed and hitmarkers.\n- Three arenas (Range, Neon, Warehouse), target size and colour, hit sounds and volume, and any sight from the Nyllism crosshair library.\n- Results with a grade, accuracy, reaction time, headshots, best streak, KPS and XP. Level, personal bests, recent runs and saved scenarios persist on the device.\n- Nyllism Crosshair library from 1.3.5: 48 ready-made crosshairs with categories, search and one-click add, plus a visual shape picker.\n- 128 whole interfaces from 1.3.5, with Show more and search so the panel stays clean; light interfaces now have correct light chrome.\n- Everything earlier remains: image/spin/rainbow/pulse crosshairs, drag-to-place, default-off overlay, the music FX rack and sequencer, and browser video editing.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 320756011,
-    "sha256": "e4d1770a599d024e0795e195fa373b07f81d6958bbaa1d9ccffcd5843f53d6b2"
+    "size": 320967749,
+    "sha256": "8e02063f848f4e215025b640d19d2ec61f3b7f0376ffbc9b33c11aa84a0b7e32"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 285459369,
-    "sha256": "dc29a906fb900f04641ef7dd17c24618d609099e3339eac5c6c86bfca4050ca5"
+    "size": 285669839,
+    "sha256": "63b06929e46710068d24de8eaffe5497f46164a49cbdc3f6586187d91f37e656"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 285449398,
-      "sha256": "93cc1326d466d634d023ef7d767921029c6a1aa0436d1347a0fa87bab3e287d6"
+      "size": 285663565,
+      "sha256": "16379350b41e7f42d5b97555811e84b3ada37e60e1f7c9c652f7db95e923b188"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 285454211,
-      "sha256": "a2d02b55333e3f788c423ee5b2eb56a403929f3762fd707ae322a23659e5fc30"
+      "size": 285676654,
+      "sha256": "79f91606a79366e3eb3890f818e1fddea522b89df6ac3e0072517ffb447d77b1"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 285483711,
-      "sha256": "d5af85324177387254d3e2800cb1d108509a8c664cab372cbc01e4e3c788ee17"
+      "size": 285676702,
+      "sha256": "5f775f557f0408304cdb27e0a8f75a796b69e86ca0f0df944526cffd9e0a66ae"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 285454288,
-      "sha256": "f93180dfdbc98888302733650ecb2e93e9b7982e0fe5c247f22f4d9fe97341a9"
+      "size": 285670193,
+      "sha256": "7fd582803d0cd5a909a607467cf386d6b2632150374dcc56aa1c398d6cad1563"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 285451947,
-      "sha256": "0f710f2a7b1fc5f00c3dabd163904d3ad865d95bc264257ee0d13c78f53858bd"
+      "size": 285645728,
+      "sha256": "af41dc6f1929b9217cbd366778163e701596c81c9980a0727b813fae738588c2"
     }
   },
   "mac": {
@@ -47,26 +47,26 @@
     "x64": {
       "dmg": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.dmg",
-        "size": 396324332,
-        "sha256": "a52c871189c807ec8569e967d54511713611b0ffb0f07f529aafd714289f4ee2"
+        "size": 396542388,
+        "sha256": "71ef8ac34374579fa5346b6739b9ffdab48f5f6a7695700ad2951714f6091719"
       },
       "zip": {
         "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.zip",
-        "size": 384611823,
-        "sha256": "15dd0a632ea59e9545da6d432cf8ccdd07e6fba876b5b56c4eb1d15415da3531"
+        "size": 384828683,
+        "sha256": "28e170a7683c75f2eaf021ac3a9c0c1acf089f9b0d01fbcb3ebb458aeb97ccf0"
       }
     }
   },
   "linux": {
     "appimage": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.AppImage",
-      "size": 451971340,
-      "sha256": "6cf610dabb40f5be7ff1bce2d1821324666ca82f19f0304855fc254bfc9476f0"
+      "size": 452192700,
+      "sha256": "6ccd4a0cc2cfec10ddc5d73b234fbc5f8dcbd285ef6cec52dba914179375ce37"
     },
     "deb": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
-      "size": 486219388,
-      "sha256": "b799f65f633b13fca2ddb216d673423379040087c852cb4a24f96e373411fc54"
+      "size": 486432396,
+      "sha256": "8c4c98815ce21f922bc12f13c1ff379829c9d9047d7f12500bdca88020630202"
     }
   }
 }
