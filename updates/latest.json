@@ -1,42 +1,42 @@
 {
-  "version": "1.4.0",
-  "publishedAt": "2026-12-05T08:33:48.592Z",
-  "notes": "NYLLISM 1.4.0\n=============\n\nReal hardware output - key remapping, mouse buttons and keyboard lighting.\n\n- Key and mouse-button mappings now actually run. Enable Hardware output in Settings and a low-level Windows input hook applies them system-wide while Nyllism is open: remap to another key, a media key, a macro, launch an app or disable the input.\n- Macros execute for real, including key chords, sequences and millisecond delays. Assign a macro to a key or mouse button and it runs in any app or game.\n- Game mode suppresses the Windows keys system-wide, and the scroll wheel can be remapped or disabled.\n- Nyllism Keys writes lighting directly to compatible keyboards over USB HID, with no SteelSeries GG required. Static, Breathing, Spectrum, Wave, Reactive, Ripple and Off are streamed in real time, and per-key colours are included.\n- Lighting is verified on SteelSeries Apex Pro Mini Wireless over USB and its 2.4 GHz dongle. Other Apex models use the same protocol; unsupported keyboards show an honest Preview only status instead of a fake success.\n- Nyllism Mouse can apply sensitivity through the Windows pointer-speed API, so DPI stage changes affect the cursor on any mouse. DPI, polling, lift-off and mouse lighting stay as profile settings because they need a vendor protocol, and Settings says so plainly.\n- New Hardware output cards show live status, the connected device and any error. Nothing silently pretends to work.\n- Platform note: system-wide remapping and pointer-speed output are Windows-only. Lighting uses USB HID where the keyboard exposes it.\n- Everything from 1.3.9 remains: universal cross-brand USB detection, CAM, the dynamic audio mixer, 150 textured interfaces, 22 surface textures, the aim trainer, the draggable launcher and profile auto-switching.\n- Shortcuts from 1.3.9 still work: Alt+K opens Nyllism Keys, Alt+M opens Nyllism Mouse.\n\nTip: open Keys or Mouse, go to Settings, and turn on Hardware output. In Keys, the Keyboard output card also has a Send lighting now button and a live-effect switch.",
+  "version": "1.4.1",
+  "publishedAt": "2026-12-05T10:03:37.034Z",
+  "notes": "NYLLISM 1.4.1\n=============\n\nA calmer, clearer Nyllism Keys and Nyllism Mouse.\n\n- New studio layout with larger, more readable type, more breathing room and fewer competing cards.\n- The keyboard preview is now a dark hardware stage with backlit keycaps and a smooth spectrum across the deck, instead of a bright grid of buttons.\n- Spectrum now flows continuously across the keyboard, and per-key paint reads as a real glowing keycap.\n- Mouse pages get a product-style mouse preview, a single sensitivity composition and a full-width button map.\n- Hardware output is a compact status strip: live lighting, send now, stop and the live-effect switch are one click away.\n- Per-key paint gains a keycap preview, and button mapping gains quick assignments for Disable, Ctrl, Space and Play / Pause.\n- The effect picker is a compact four-column grid, so brightness, speed and colours stay visible without scrolling as far.\n- Everything from 1.4.0 remains: real system-wide key and mouse-button remapping, macros, game mode, scroll remapping, direct SteelSeries Apex lighting and Windows pointer-speed sensitivity.\n\nTip: open Keys or Mouse and use the compact Lighting and Settings pages. The keyboard on screen is the live hardware preview.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 325405812,
-    "sha256": "c0705b238c2e1b7f4f8952807b2e621b89a2d7b72053f7dbebbf069ee45dccba"
+    "size": 325407162,
+    "sha256": "e4c813a1a47e36e33fcae48bf1a5e8dc10567219b22b82d41152d4ff8cb662bf"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 288433856,
-    "sha256": "b264a1ba108ae8dfeb93787d84835a7cddd974f2db5e781c2451a574379513fd"
+    "size": 288419315,
+    "sha256": "7c8b929d0517fca4b8fff011a255ca79b791da00cba9897ebd8df54826ec54cf"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 288395877,
-      "sha256": "1e2ad1b60bd719e271314853c231172423e939a046509fd4c1f7259b2c2970dd"
+      "size": 288410342,
+      "sha256": "4223cf7f6aaa11a2d77fadba247695537020a6e6eede645cd040df8273fad81b"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 288404841,
-      "sha256": "c3ab4e8567fdcac5781727b3783e0f9eaec34eb7d520d60efb4752a81c8f4b2c"
+      "size": 288434604,
+      "sha256": "8e10a2d6cf54076b175017268d67c5f8552fcb00d52c6addd46790343c596772"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 288417231,
-      "sha256": "cfe7a0ea0f639092d2569b02c50e6076ede760bd96b64798ab87fba625fffdd5"
+      "size": 288426360,
+      "sha256": "44baf0bef5d883ea1d03b91c957c4c94940aac46565b837592e8137ed958e028"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 288395371,
-      "sha256": "a621a9babbaf67df875818750f186c6f70e8d1feba230528f026b3e29dbf3643"
+      "size": 288419797,
+      "sha256": "1256b3d26d36cd6134a4e9d970ee054e55b9955137323f3f5973d71ef49c3144"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 288410008,
-      "sha256": "0cf29687f8c46dbb1cf878e3a72d1df7779e8f76d861172fd4662e3cce2702f2"
+      "size": 288421344,
+      "sha256": "8ac3face1243d2d092d4a960e5d35966a4e43154afb35678cbde9a1e60a3a537"
     }
   },
   "mac": {
