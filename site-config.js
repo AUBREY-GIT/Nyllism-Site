@@ -29,12 +29,13 @@ window.NYLLISM_SITE = {
   // WorkOS client ID is also public; keep the client secret in Vercel env.
   auth: {
     firebase: {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyAyZjL4mK8UE6xd0mbHOULAKN6GvZcmvNM",
+      authDomain: "nyllism.firebaseapp.com",
+      projectId: "nyllism",
+      storageBucket: "nyllism.firebasestorage.app",
+      messagingSenderId: "113219547851",
+      appId: "1:113219547851:web:736ff8ed7e53d1dbd2214e",
+      measurementId: "G-SL957S6WYT"
     },
     turnstileSiteKey: "0x4AAAAAAGhKpw5KWTYKCyRf",
     workos: {
