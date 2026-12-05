@@ -16,7 +16,11 @@ apps/index.html     Nyllism Editing — the photo and video app page
 home.css            Hub-specific styles (hero rail, suite cards, launcher, tiers)
 styles.css          Full design system and responsive layout
 site.js             Menu, tabs, FAQ, dialog, release status, scroll reveal, scroll spy
-site-config.js      Download URLs, release API, Lemon Squeezy checkout links, Discord invite
+site-config.js      Download URLs, release API, auth config, checkout links, Discord invite
+login/              Sign-in page (Firebase, Turnstile, WorkOS)
+api/auth/           Vercel functions for Turnstile and WorkOS sessions
+lib/auth.js         Signed session and cookie helpers
+.env.example        Server secrets for login
 updates/latest.json App update feed (version, notes, sizes, checksums)
 assets/             Logo, banner art, fonts, app screen, photo stills
   og-image.jpg      Social preview for the app page
@@ -44,6 +48,92 @@ as the fallback. Keep that fallback roughly in sync with the current release.
 [`updates/latest.json`](updates/latest.json) is the app's update feed (notes,
 installer sizes, checksums); the website status badges do not read it.
 
+## Login (Firebase + Turnstile + WorkOS)
+
+The `/login/` page supports:
+
+- **Firebase** email/password registration and sign-in, plus Google.
+- **Cloudflare Turnstile** as the quick bot check before Firebase auth.
+- **WorkOS AuthKit** enterprise SSO, with a signed HttpOnly session cookie.
+
+The page is additive — it does not gate downloads, tiers, or the web app yet.
+If login is not configured, it falls back to a friendly “coming online soon”
+message. On localhost or `?setup=1`, it shows the exact missing keys.
+
+Current scope is **account sign-in only**. The WorkOS session is available at
+`/api/auth/session`, but Discord entitlements and the desktop/web apps are not
+wired to it yet.
+
+### Public config
+
+Fill these in [`site-config.js`](site-config.js):
+
+```js
+auth: {
+  firebase: {
+    apiKey: "…",
+    authDomain: "your-project.firebaseapp.com",
+    projectId: "your-project",
+    storageBucket: "your-project.appspot.com",
+    messagingSenderId: "…",
+    appId: "…"
+  },
+  turnstileSiteKey: "…",
+  workos: { clientId: "client_…" }
+}
+```
+
+### Server environment (Vercel)
+
+Add these in **Project → Settings → Environment Variables**:
+
+| Variable | Purpose |
+| --- | --- |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret |
+| `WORKOS_CLIENT_ID` | WorkOS AuthKit client ID |
+| `WORKOS_CLIENT_SECRET` | WorkOS AuthKit client secret |
+| `WORKOS_REDIRECT_URI` | Must exactly match the WorkOS redirect URI, e.g. `https://nyllism.vercel.app/api/auth/workos/callback` |
+| `AUTH_SESSION_SECRET` | 32+ random bytes used to sign the session cookie |
+| `SITE_URL` | Public origin used when `WORKOS_REDIRECT_URI` is omitted |
+
+See [`.env.example`](.env.example) for the same list. Never commit `.env`.
+
+### Setup checklist
+
+1. Create a Firebase project, add a **Web** app, enable **Email/Password**
+   and **Google**, then copy the Firebase config into `site-config.js`.
+2. Create a Cloudflare Turnstile site for `nyllism.vercel.app` and
+   `127.0.0.1`; add the site key to `site-config.js` and the secret to Vercel.
+3. Create a WorkOS AuthKit project, add
+   `https://nyllism.vercel.app/api/auth/workos/callback` as a redirect URI,
+   then add the client ID to `site-config.js` and the client ID/secret to
+   Vercel.
+4. Set `AUTH_SESSION_SECRET` to a long random value.
+5. Redeploy. Visit `/login/` and complete one sign-in per method.
+
+### Local testing
+
+`python -m http.server` serves the login page, but not the `/api/auth/*`
+functions. The page will render its setup state, but Turnstile verification and
+WorkOS sessions need the Vercel runtime:
+
+```powershell
+vercel dev
+```
+
+For production hardening, enable **Firebase App Check** (or mint custom tokens
+server-side after verifying Turnstile). Turnstile here is a user-facing gate
+before the Firebase client call; it is not a cryptographic replacement for
+Firebase App Check.
+
+The Vercel functions are plain Node handlers with no npm dependencies:
+
+- `POST /api/auth/turnstile` verifies a Turnstile token.
+- `GET /api/auth/workos/start` starts AuthKit with a short-lived state cookie.
+- `GET /api/auth/workos/callback` exchanges the code and sets the session.
+- `GET /api/auth/session` returns the signed-in WorkOS session.
+- `POST /api/auth/logout` clears the session.
+
 ## Preview locally
 
 From this folder:
@@ -52,10 +142,11 @@ From this folder:
 python -m http.server 8123 --bind 127.0.0.1
 ```
 
-Open <http://127.0.0.1:8123/> for the hub, or <http://127.0.0.1:8123/apps/> for
-the Nyllism Editing page. A local server is needed so the font files and
-images load with the right headers; opening `index.html` directly also works for
-layout checks.
+Open <http://127.0.0.1:8123/> for the hub,
+<http://127.0.0.1:8123/apps/> for the Nyllism Editing page, or
+<http://127.0.0.1:8123/login/> for sign-in. A local server is needed so the font
+files and images load with the right headers; opening `index.html` directly also
+works for layout checks. The `/api/auth/*` functions need `vercel dev`.
 
 ## Publish
 
@@ -211,6 +302,11 @@ copies; the checkout URLs in `site-config.js` are already shared.
 ## Before launch checklist
 
 - [ ] Installer and portable URLs added to `site-config.js`.
+- [ ] Firebase web config, Turnstile site key, and WorkOS client ID added to
+      `site-config.js`.
+- [ ] `TURNSTILE_SECRET_KEY`, `WORKOS_CLIENT_SECRET`, and `AUTH_SESSION_SECRET`
+      added to Vercel.
+- [ ] Email, Google, and WorkOS SSO sign-in tested end to end.
 - [ ] Lemon Squeezy checkout URLs added to `site-config.js` (Tiers 1–5).
 - [ ] Discord invite is current.
 - [ ] Canonical URL, `og:image`, and `twitter:image` use the live domain.
@@ -223,9 +319,9 @@ copies; the checkout URLs in `site-config.js` are already shared.
 ## Design and content notes
 
 - **Nyllism** is the suite, universe, community, and creative identity.
-- **Nyllism Editing**, **Nyllism Music**, **Nyllism 3D**, **Nyllism Draw** and
-  **Nyllism Engine** are the five Windows apps inside the Nyllism launcher.
-  They can also run as separate app windows.
+- The hub presents five studio cards — Editing, Music, 3D, Draw and Engine —
+  alongside the rest of the ten-app suite in the feature grid. They can run
+  inside the Nyllism launcher or as separate app windows.
 - The root page is the hub; the Editing page lives at `apps/`.
 - Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
   Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.

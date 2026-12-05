@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — Nyllism</title>
+  <meta name="description" content="Sign in to Nyllism with email, Google, or your organization's SSO.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#06070b">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="preload" href="../assets/fonts/SpaceGrotesk-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="auth.css">
+  <noscript><style>.auth-form, .auth-google, .auth-sso { display: none; }</style></noscript>
+</head>
+<body class="auth-page">
+  <header class="site-header auth-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-mark" src="../assets/logo-mark.webp" width="40" height="32" alt="">
+        <span class="brand-word">NYLLISM</span>
+        <span class="brand-rule" aria-hidden="true"></span>
+        <span class="brand-sub">Account</span>
+      </a>
+      <div class="header-actions" style="margin-left:auto">
+        <a class="btn btn-ghost btn-sm" href="../index.html">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6 6m-6-6 6-6"/></svg>
+          Back to site
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-atmosphere" aria-hidden="true">
+      <span class="auth-orb auth-orb-a"></span>
+      <span class="auth-orb auth-orb-b"></span>
+      <span class="auth-grid"></span>
+      <img class="auth-watermark" src="../assets/nyllism-logo.webp" alt="" loading="eager">
+    </div>
+
+    <div class="container auth-layout">
+      <div class="auth-intro">
+        <p class="eyebrow auth-eyebrow"><span></span>Nyllism account</p>
+        <h1>Sign in.<br><em>Keep your world in sync.</em></h1>
+        <p class="auth-lead">Sign in to Nyllism with email, Google, or your organization&rsquo;s SSO. A single account surface, ready for the suite and the web app.</p>
+
+        <ul class="auth-points">
+          <li>
+            <span class="auth-point-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+            <span><b>Email or Google.</b> A familiar way in, handled by Firebase.</span>
+          </li>
+          <li>
+            <span class="auth-point-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+            <span><b>SSO for teams.</b> WorkOS covers SAML, OIDC, Google Workspace, Microsoft Entra, and Okta.</span>
+          </li>
+          <li>
+            <span class="auth-point-icon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span>
+            <span><b>Ready for the suite.</b> One account surface for the web app and future account features.</span>
+          </li>
+        </ul>
+
+        <a class="inline-link auth-back" href="../play/">
+          Open the web app
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <section class="auth-card" aria-label="Nyllism account">
+        <div class="auth-card-glow" aria-hidden="true"></div>
+
+        <div class="auth-setup" data-auth-setup hidden>
+          <b>Login setup required</b>
+          <p data-auth-setup-copy></p>
+        </div>
+
+        <noscript>
+          <p class="auth-noscript">Sign-in needs JavaScript. Enable it to continue, or use the Nyllism desktop app.</p>
+        </noscript>
+
+        <div data-auth-signedout>
+          <div class="auth-card-head">
+            <span class="auth-kicker" data-auth-kicker>Sign in or create an account</span>
+            <h2 id="auth-title" data-auth-title>Welcome back.</h2>
+            <p data-auth-subtitle>Email and password, Google, or your organization&rsquo;s SSO.</p>
+          </div>
+
+          <div class="auth-tabs" role="tablist" aria-label="Sign-in method">
+            <button class="auth-tab is-active" id="tab-email" type="button" role="tab" aria-selected="true" aria-controls="panel-email" data-auth-tab="email">Email</button>
+            <button class="auth-tab" id="tab-sso" type="button" role="tab" aria-selected="false" aria-controls="panel-sso" tabindex="-1" data-auth-tab="sso">SSO</button>
+          </div>
+
+          <div class="auth-panel" id="panel-email" role="tabpanel" aria-labelledby="tab-email" data-auth-panel="email">
+            <form class="auth-form" data-auth-form novalidate>
+              <label class="auth-field" data-auth-name-field hidden>
+                <span>Name</span>
+                <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Your name">
+              </label>
+
+              <label class="auth-field">
+                <span>Email</span>
+                <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+              </label>
+
+              <label class="auth-field">
+                <span>Password</span>
+                <input type="password" name="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+              </label>
+
+              <div class="auth-row">
+                <button class="auth-text-button" type="button" data-auth-forgot>Forgot password?</button>
+              </div>
+
+              <div class="auth-turnstile" id="turnstile"></div>
+              <p class="auth-hint" data-auth-turnstile-hint>Complete the quick check to continue.</p>
+
+              <button class="btn btn-primary auth-submit" type="submit" data-auth-submit>
+                <span data-auth-submit-label>Sign in</span>
+              </button>
+
+              <button class="auth-switch" type="button" data-auth-mode>New here? Create an account</button>
+            </form>
+
+            <div class="auth-divider"><span>or</span></div>
+
+            <button class="btn btn-ghost auth-google" type="button" data-auth-google>
+              <svg class="auth-google-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9Z"/>
+                <path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/>
+                <path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1Z"/>
+                <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.5 1.8l3.4-3.4A11.5 11.5 0 0 0 12 0 12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/>
+              </svg>
+              Continue with Google
+            </button>
+          </div>
+
+          <div class="auth-panel" id="panel-sso" role="tabpanel" aria-labelledby="tab-sso" data-auth-panel="sso" hidden>
+            <p class="auth-panel-copy">Use your work email and your organization&rsquo;s sign-in. WorkOS handles SAML, OIDC, Google Workspace, Microsoft Entra, and Okta.</p>
+            <a class="btn btn-primary auth-sso" href="../api/auth/workos/start" data-auth-sso>
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              Continue with SSO
+            </a>
+            <p class="auth-hint">You&rsquo;ll be redirected to your organization&rsquo;s provider.</p>
+          </div>
+
+          <div class="auth-status" data-auth-status role="status" aria-live="polite"></div>
+
+          <p class="auth-legal">By continuing, you agree to the Nyllism terms. Your sign-in is handled by Firebase and WorkOS.</p>
+        </div>
+
+        <div class="auth-account" data-auth-account hidden>
+          <div class="auth-account-head">
+            <span class="auth-avatar" data-auth-avatar>N</span>
+            <div class="auth-account-copy">
+              <span class="auth-kicker">Signed in</span>
+              <h2 data-auth-name>Nyllism member</h2>
+              <p data-auth-email></p>
+            </div>
+          </div>
+
+          <div class="auth-account-meta">
+            <span class="auth-provider" data-auth-provider>Account</span>
+            <span class="auth-verified" data-auth-verified>Email verified</span>
+          </div>
+
+          <div class="auth-account-actions">
+            <a class="btn btn-primary" href="../play/">
+              Open the web app
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m0 0-6-6m6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn-ghost" type="button" data-auth-signout>Sign out</button>
+          </div>
+
+          <button class="auth-switch" type="button" data-auth-resend hidden>Resend verification email</button>
+          <p class="auth-status" data-auth-account-status role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="auth-footer">
+    <div class="container auth-footer-inner">
+      <p>&copy; 2026 Nyllism. All rights reserved.</p>
+      <p class="footer-created">Created by <b>Nyllo</b>.</p>
+      <div class="auth-footer-links">
+        <a href="../index.html">Back to the universe</a>
+        <a href="../play/">Web app</a>
+        <a href="https://discord.gg/H9eHmGhxRa" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../site-config.js"></script>
+  <script type="module" src="auth.js"></script>
+</body>
+</html>

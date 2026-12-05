@@ -9,4 +9,9 @@
 Thumbs.db
 .DS_Store
 
+# Server secrets (Firebase web config is public and lives in site-config.js)
+.env
+.env.*
+!.env.example
+
 .vercel

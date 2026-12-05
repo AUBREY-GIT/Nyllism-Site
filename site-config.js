@@ -24,6 +24,23 @@ window.NYLLISM_SITE = {
     linuxDeb: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
     chromeos: "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb"
   },
+  // Login (Firebase + Cloudflare Turnstile + WorkOS AuthKit).
+  // Firebase web config and the Turnstile site key are public identifiers.
+  // WorkOS client ID is also public; keep the client secret in Vercel env.
+  auth: {
+    firebase: {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    },
+    turnstileSiteKey: "",
+    workos: {
+      clientId: ""
+    }
+  },
   // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
   // paste each product's checkout URL here. Leave a value empty and its button
   // shows a friendly "coming online" notice instead of a dead link.

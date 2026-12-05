@@ -901,7 +901,9 @@
 
 .suite-features li:first-child,
 .suite-features li:nth-child(5),
-.suite-features li:nth-child(9) {
+.suite-features li:nth-child(9),
+.suite-features li:nth-child(13),
+.suite-features li:nth-child(17) {
   border-left: 0;
 }
 
