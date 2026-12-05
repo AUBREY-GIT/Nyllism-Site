@@ -13,7 +13,7 @@ renders), **Nyllism Draw** (Pro brushes, animation, and DrawReplay), and
 ```
 index.html          Nyllism hub (suite home, universal tiers) — links to the apps
 apps/index.html     Nyllism Editing — the photo and video app page
-home.css            Hub-specific styles (hero rail, suite cards, launcher, tiers)
+home.css            Hub-specific styles (hero rail, suite cards, themes, launcher, tiers)
 styles.css          Full design system and responsive layout
 site.js             Menu, tabs, FAQ, dialog, release status, scroll reveal, scroll spy
 site-config.js      Download URLs, release API, auth config, checkout links, Discord invite
@@ -322,6 +322,8 @@ copies; the checkout URLs in `site-config.js` are already shared.
 - The hub presents five studio cards — Editing, Music, 3D, Draw and Engine —
   alongside the rest of the ten-app suite in the feature grid. They can run
   inside the Nyllism launcher or as separate app windows.
+- The hub also includes the eleven-theme gallery and the photo-backdrop card
+  introduced in Nyllism 1.6.0.
 - The root page is the hub; the Editing page lives at `apps/`.
 - Tier frame allowances: Free 2,000 · Tier 1 10,000 · Tier 2 25,000 ·
   Tier 3 100,000 · Tier 4 1,000,000 · Tier 5 150,000,000.
