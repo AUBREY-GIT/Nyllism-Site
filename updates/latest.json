@@ -1,42 +1,42 @@
 {
-  "version": "1.3.6",
-  "publishedAt": "2026-12-04T05:17:59.113Z",
-  "notes": "Nyllism 1.3.6 â€” Nyllism Aim, a full 3D aim trainer.\n\n- New Nyllism Aim app shaped like a proper 3D aim trainer: a lobby with level, XP and playlists, a ready screen and countdown before each run, a full-screen range for play, and a graded results screen.\n- Reliable pointer-lock mouse capture for the range, with automatic relative-mouse fallback if a system blocks pointer lock.\n- Aiming no longer snaps: the view is kept when the countdown ends, mouse deltas are smoothed and clamped, and the first capture events are ignored.\n- Eight drills â€” Gridshot, Spidershot, Flick, Tracking, Target switch, Micro, Reflex and Strafe â€” each with its own personal best.\n- Five playlists chain drills into Valorant warm-up, CS2 prefire, Overwatch tracking, Precision lab and an all-round benchmark, with step-by-step progress.\n- Custom scenario builder: target count, size, lifetime, movement, spread and round length, then save your own drills.\n- Game profiles for Valorant, CS2, Overwatch 2, Apex Legends, Fortnite and Rainbow Six convert your real sensitivity and DPI into a shared cm/360.\n- Armoured training bots by default, plus glowing orbs, body-and-head dummies, or your own imported GLB, GLTF or OBJ character. Models are scaled to 1.8 m, stood on the floor, given head and body hitboxes, and remembered on the device.\n- Real aiming with pointer lock, WASD movement and adjustable FOV. Headshots score 150, body 100, plus speed bonus and streak multiplier, with damage numbers where the shot landed and hitmarkers.\n- Three arenas (Range, Neon, Warehouse), target size and colour, hit sounds and volume, and any sight from the Nyllism crosshair library.\n- Results with a grade, accuracy, reaction time, headshots, best streak, KPS and XP. Level, personal bests, recent runs and saved scenarios persist on the device.\n- Nyllism Crosshair library from 1.3.5: 48 ready-made crosshairs with categories, search and one-click add, plus a visual shape picker.\n- 128 whole interfaces from 1.3.5, with Show more and search so the panel stays clean; light interfaces now have correct light chrome.\n- Everything earlier remains: image/spin/rainbow/pulse crosshairs, drag-to-place, default-off overlay, the music FX rack and sequencer, and browser video editing.",
+  "version": "1.3.7",
+  "publishedAt": "2026-12-05T00:53:11.095Z",
+  "notes": "NYLLISM 1.3.7\n=============\n\nNyllism Audio — a Sonar-style mixer and microphone chain — plus 150 textured interfaces and a launcher you can arrange yourself.\n\n- New Nyllism Audio app: add, rename, recolour, duplicate, reorder and remove channels. Each one can be system audio, a microphone, a line input or the media player, with faders, pan, mute, ten-band EQ, compression and per-channel sends.\n- Live device detection lists every input and output, marks the system defaults, rescans on hot-plug and keeps stored device choices so they reconnect when plugged back in. Each mic or line channel has its own input device.\n- Two real buses: MAIN is what you hear, STREAM is the recorded mix. Each channel routes to either or both, so a stream mix can differ from your speakers.\n- Microphone chain: input picker, gain, noise gate, WebRTC noise suppression, ten-band EQ, compressor, output volume and a deliberate speaker-monitor switch. The mic goes to STREAM by default to avoid feedback.\n- Ten-band EQ per channel from 31 Hz to 16 kHz with a live curve, reset and Voice, FPS, Bass and Cinema presets.\n- Seven built-in profiles: Studio neutral, Competitive FPS, Immersive, Streaming, Podcast, Music and Late night. Adjust anything and save your own presets.\n- Windows system audio capture routes the loopback stream into the Game channel, with a source picker. Audio only; the video track is discarded.\n- Output device switching where the system supports it, input/output device pickers, test tones, live meters and a recorded WebM mix.\n- Per-app routing guidance: Windows exposes apps as one stream; use a virtual cable (VB-CABLE or VoiceMeeter) for true per-app devices, then select it here.\n- Everything from 1.3.6 remains: the 3D aim trainer with playlists, custom drills, bots and XP, the 48-crosshair library, the full interface library, the music FX rack and browser video editing.\n- Aim improvements from 1.3.6: pointer lock is fixed, the view no longer snaps on countdown, and there is a ready screen before each run.\n- Launcher cards can now be dragged into any order and the layout is remembered. Dragging a card no longer flashes the “drop photos or videos” import screen; that only appears for real files dragged in from the OS.\n- Surfaces are no longer recolours: 22 real textures — brick, cracks, stone, metal, spikes, hex armour, circuit traces, drafting grid, marble, wood, leather, concrete, frost, magma, dragon scales, terrazzo, linen, paper, scanlines, neon mesh, velvet and sand. Pick one in Settings → Appearance → Surface texture and set its strength, or let each of the 150 interfaces use its own.\n- New textured interface family: Brickwork, Cracked Stone, Quarry, Iron Plate, Spike Pit, Hex Forge, Circuitry, Blueprint Grid, Black Marble, Walnut, Worn Leather, Poured Concrete, Rime, Magma Forge, Dragon Scale, Terrazzo, Linen, Paper Grain, Neon Mesh, Crushed Velvet, Dune and Rivet Works.\n- First-visit app tours can be switched off in Settings → Workspace → Guidance → App tutorials. Replaying a tour from Help still works.\n\nTip: click Start audio once to unlock the audio engine, then play a test tone through the channel you are editing.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 320967749,
-    "sha256": "8e02063f848f4e215025b640d19d2ec61f3b7f0376ffbc9b33c11aa84a0b7e32"
+    "size": 321034273,
+    "sha256": "32719a6a505e7c1e9d4b5cb7fd749ded868cc82e8a4647d4fd0894080d0cd9a1"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 285669839,
-    "sha256": "63b06929e46710068d24de8eaffe5497f46164a49cbdc3f6586187d91f37e656"
+    "size": 285750818,
+    "sha256": "6334071b871672e33e4cbcbda86b45dce9aff7c7ba456b7de8a3287ecc275007"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 285663565,
-      "sha256": "16379350b41e7f42d5b97555811e84b3ada37e60e1f7c9c652f7db95e923b188"
+      "size": 285721473,
+      "sha256": "b4bd54786df557677178437ee8620303acdd1a448d16adcbcacb4ef26c724569"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 285676654,
-      "sha256": "79f91606a79366e3eb3890f818e1fddea522b89df6ac3e0072517ffb447d77b1"
+      "size": 285739021,
+      "sha256": "1283c894217cb1b02138cae5c3073e851158062d1e1b7acf05ff6375bbf9e1dd"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 285676702,
-      "sha256": "5f775f557f0408304cdb27e0a8f75a796b69e86ca0f0df944526cffd9e0a66ae"
+      "size": 285732342,
+      "sha256": "6fe5fba631977a921401b2feae9fc3dfc5f6c5296a5800911b9bc448d56db44b"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 285670193,
-      "sha256": "7fd582803d0cd5a909a607467cf386d6b2632150374dcc56aa1c398d6cad1563"
+      "size": 285735430,
+      "sha256": "7a622549e584b067f2b2be89af319dfa8c86d1065dcfb8b451d0e21e609a4d6f"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 285645728,
-      "sha256": "af41dc6f1929b9217cbd366778163e701596c81c9980a0727b813fae738588c2"
+      "size": 285732985,
+      "sha256": "4a833e08a705400b151a8f8dc550dc08079b02551cfa018aebd29de306949567"
     }
   },
   "mac": {
@@ -45,28 +45,12 @@
       "zip": null
     },
     "x64": {
-      "dmg": {
-        "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.dmg",
-        "size": 396542388,
-        "sha256": "71ef8ac34374579fa5346b6739b9ffdab48f5f6a7695700ad2951714f6091719"
-      },
-      "zip": {
-        "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer-x64.zip",
-        "size": 384828683,
-        "sha256": "28e170a7683c75f2eaf021ac3a9c0c1acf089f9b0d01fbcb3ebb458aeb97ccf0"
-      }
+      "dmg": null,
+      "zip": null
     }
   },
   "linux": {
-    "appimage": {
-      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.AppImage",
-      "size": 452192700,
-      "sha256": "6ccd4a0cc2cfec10ddc5d73b234fbc5f8dcbd285ef6cec52dba914179375ce37"
-    },
-    "deb": {
-      "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.deb",
-      "size": 486432396,
-      "sha256": "8c4c98815ce21f922bc12f13c1ff379829c9d9047d7f12500bdca88020630202"
-    }
+    "appimage": null,
+    "deb": null
   }
 }
