@@ -1,42 +1,42 @@
 {
-  "version": "1.5.0",
-  "publishedAt": "2026-12-05T11:59:41.499Z",
-  "notes": "NYLLISM 1.5.0\n=============\n\nSix full interface themes - a new GUI underneath, not a recolour pack.\n\n- The old 150-theme recolour library, 22 surface textures, custom palette and background-photo controls are gone. Appearance is now six complete interfaces.\n- Nyllism Studio: the signature dark studio, refined.\n- Atelier: an editorial print interface with warm paper, serif mastheads, numbered index rows and ink rules.\n- System 98: a desktop OS with a teal workspace, navy window chrome, menu tabs, desktop icons and beveled controls.\n- Terminal: a phosphor console with a prompt, command index, ASCII tables, monospace type and scanlines.\n- Brutalist: poster blocks with hard black rules, offset shadows and oversized typography.\n- Arcade: a neon cabinet HUD with pixel type, clipped corners, cartridges and scanlines.\n- Each theme changes the launcher, app top bars, navigation, panels, buttons, inputs, settings dialog and the Keys/Mouse studios - not just the colours.\n- Theme previews now show each interface's real layout, and switching applies instantly.\n- Workspace settings keep panel width and timeline height; reduce motion and guidance options are unchanged.\n- Everything from 1.4.1 remains: real key and mouse-button remapping, macros, game mode, scroll remapping, direct SteelSeries Apex lighting, Windows pointer-speed sensitivity, CAM, Audio, Aim, Draw, 3D, Music and the draggable launcher.\n\nTip: open Settings -> Appearance and pick a theme. Try Atelier, System 98, Terminal, Brutalist and Arcade to see how far the whole interface changes.",
+  "version": "1.6.0",
+  "publishedAt": "2026-12-05T12:55:36.189Z",
+  "notes": "NYLLISM 1.6.0\n=============\n\nFive more full interfaces and the photo backdrop is back.\n\n- New Blueprint theme: a drafting sheet with a cyan grid, technical annotations, title blocks and FIG labels.\n- New Aqua theme: a spatial desktop with floating glass windows, traffic lights, a rounded dock and soft shadows.\n- New Noir theme: cinema black and white, serif titles, letterboxed chrome and film grain.\n- New Riso theme: two-colour risograph with blue ink, orange overprint, halftone paper and offset shadows.\n- New Clay theme: soft tactile surfaces, rounded clay tiles, embossed controls and warm light.\n- Eleven full themes in total: Nyllism Studio, Atelier, System 98, Terminal, Brutalist, Arcade, Blueprint, Aqua, Noir, Riso and Clay.\n- The optional custom background is back. Choose a local photo, then tune photo opacity and blur. Panel transparency and glass blur let the photo through on themes with translucent surfaces.\n- The photo backdrop sits behind any theme and is stored locally. Use \"Use theme background\" to remove it.\n- The old 150 recolour library and 22 surface textures stay removed. Themes still change layout, type, chrome, navigation and controls.\n- Everything from 1.5.0 remains: real key and mouse-button remapping, macros, game mode, scroll remapping, direct SteelSeries Apex lighting, Windows pointer-speed sensitivity, CAM, Audio, Aim, Draw, 3D, Music and the draggable launcher.\n\nTip: open Settings -> Appearance to switch themes and add a photo backdrop. Blueprint, Aqua, Noir, Riso and Clay are in the same gallery below the original six.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 325165497,
-    "sha256": "8c1ba2cb4f1cd4f64f71331d52040e40fef02dfed6f5ee9356300deda2ebf21e"
+    "size": 325171862,
+    "sha256": "d4168493f1003ae265fafb98f64abbba9d98982977d2eea76ad38da3c361518b"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 289348518,
-    "sha256": "95921c46beb785ff201c34584f174430d72fc566e50b6df7e8390ffa7dff093a"
+    "size": 289358462,
+    "sha256": "045698d5171dd81eb80bc4d95f39558219234d3f2d161610d1d2d93fa988f39e"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 289347594,
-      "sha256": "02aa238f7760167db178f0bd47ab2d2b07db29ab0f4e864e7174e4f8c647fe3a"
+      "size": 289349204,
+      "sha256": "8556c92a70f3ed576751150b20ca9a2f9e3f23637abdb5afcb11e6f91da332fb"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 289342187,
-      "sha256": "e8bb4ae66f52be48911b94eb5fc178ef1e159d91d09bb1cd07a6446fd0894656"
+      "size": 289359922,
+      "sha256": "93b2ee46362c3c189b43492487228483389334c353f54b481aa40873973ec1df"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 289346712,
-      "sha256": "fb4ec7ce52be067c892aa998518cb9ca7edd9a00203e8ffc8890492f825759cb"
+      "size": 289342461,
+      "sha256": "2a5dea7b0421cc8ddb9a34bd203df8c629bb9d216620377c7ae4d03080aefb9f"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 289351996,
-      "sha256": "358bc95f8fbe50af6d8eeaec8f17e56602cf1996d46a184a2b26a468d089be23"
+      "size": 289361765,
+      "sha256": "a9b212722f027fc5b611904e0087ee75a369ef0e4ef9287b6d0ff50b606bb4ae"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 289342387,
-      "sha256": "f3358ca216ddc5d0d2ed98ff795ed87945411f72cc5062264e67c61e6d46fc41"
+      "size": 289347534,
+      "sha256": "ed94f0908dac66b3465706ff1add2cb848e590efe0ee110d3700271e991f772c"
     }
   },
   "mac": {
