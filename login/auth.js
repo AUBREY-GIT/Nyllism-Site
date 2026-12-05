@@ -1,4 +1,6 @@
+const ADMIN_EMAIL = "abc.the.1010@gmail.com";
 const config = (window.NYLLISM_SITE && window.NYLLISM_SITE.auth) || {};
+const statusEnabled = Boolean(config.statusEnabled);
 const firebaseConfig = config.firebase || {};
 const turnstileSiteKey = String(config.turnstileSiteKey || "").trim();
 const workosClientId = String(config.workos && config.workos.clientId ? config.workos.clientId : "").trim();
@@ -48,6 +50,12 @@ const accountEmail = $("[data-auth-email]");
 const accountAvatar = $("[data-auth-avatar]");
 const accountProvider = $("[data-auth-provider]");
 const accountVerified = $("[data-auth-verified]");
+const adminPanel = $("[data-admin-panel]");
+const adminStatusButtons = $$("[data-admin-status]");
+const adminMessage = $("[data-admin-message]");
+const adminSave = $("[data-admin-save]");
+const adminSaved = $("[data-admin-saved]");
+const adminSetup = $("[data-admin-setup]");
 
 const state = {
   mode: "signin",
@@ -61,7 +69,14 @@ const state = {
   currentAccount: null,
   authSdk: null,
   firebaseAuth: null,
-  postAuthNotice: null
+  firebaseApp: null,
+  postAuthNotice: null,
+  adminDb: null,
+  adminRef: null,
+  adminUnsubscribe: null,
+  adminFirestore: null,
+  adminStatus: "online",
+  adminInitialized: false
 };
 
 let turnstileLoader = null;
@@ -223,6 +238,7 @@ function showAccount(account) {
     setAccountStatus("", "");
   }
 
+  syncAdminPanel(account);
   updateControls();
 }
 
@@ -230,10 +246,167 @@ function showSignedOut() {
   state.currentAccount = null;
   if (signedOutPanel) signedOutPanel.hidden = false;
   if (accountPanel) accountPanel.hidden = true;
+  hideAdminPanel();
   setStatus("", "");
   setAccountStatus("", "");
   renderSetup();
   updateControls();
+}
+
+function setAdminSaved(message, isError) {
+  if (!adminSaved) return;
+  adminSaved.textContent = message || "";
+  adminSaved.classList.toggle("is-error", Boolean(isError));
+}
+
+function showAdminSetup(message) {
+  if (!adminSetup) return;
+  adminSetup.hidden = false;
+  adminSetup.textContent = message;
+}
+
+function clearAdminSetup() {
+  if (!adminSetup) return;
+  adminSetup.hidden = true;
+  adminSetup.textContent = "";
+}
+
+function setAdminUI(status, message) {
+  const safe = ["online", "updating", "offline", "problem"].includes(status) ? status : "online";
+  state.adminStatus = safe;
+
+  adminStatusButtons.forEach((button) => {
+    const active = button.getAttribute("data-admin-status") === safe;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+
+  if (adminMessage) adminMessage.value = message || "";
+  if (adminSave) adminSave.disabled = !state.firebaseUser || !state.firebaseUser.emailVerified;
+
+  if (state.firebaseUser && !state.firebaseUser.emailVerified) {
+    showAdminSetup("Verify your email before changing the status. Use the resend link in the account panel.");
+  } else {
+    clearAdminSetup();
+  }
+}
+
+async function initAdminPanel() {
+  if (!adminPanel || state.adminInitialized) return;
+  if (!statusEnabled) {
+    if (adminSave) adminSave.disabled = true;
+    showAdminSetup("Enable Firestore, publish the site/status rules, then set auth.statusEnabled to true in site-config.js.");
+    return;
+  }
+  if (!state.firebaseApp) {
+    showAdminSetup("Firebase is still loading. Refresh if this message stays.");
+    return;
+  }
+
+  state.adminInitialized = true;
+  try {
+    const firestore = state.adminFirestore || (await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js"));
+    state.adminFirestore = firestore;
+    state.adminDb = firestore.getFirestore(state.firebaseApp);
+    state.adminRef = firestore.doc(state.adminDb, "site", "status");
+
+    if (state.adminUnsubscribe) state.adminUnsubscribe();
+    state.adminUnsubscribe = firestore.onSnapshot(
+      state.adminRef,
+      (snapshot) => {
+        const data = snapshot.exists() ? snapshot.data() : null;
+        setAdminUI((data && data.state) || "online", (data && data.message) || "");
+      },
+      (error) => {
+        console.warn("[admin] Firestore read failed", error);
+        showAdminSetup("Firestore couldn't be read. Enable Firestore and publish the rules from the README.");
+      }
+    );
+  } catch (error) {
+    state.adminInitialized = false;
+    console.warn("[admin] Firestore failed to initialize", error);
+    showAdminSetup("Firestore couldn't load. Enable Firestore in Firebase and refresh.");
+  }
+}
+
+function hideAdminPanel() {
+  if (adminPanel) adminPanel.hidden = true;
+  if (state.adminUnsubscribe) {
+    state.adminUnsubscribe();
+    state.adminUnsubscribe = null;
+  }
+  state.adminInitialized = false;
+  state.adminRef = null;
+  setAdminSaved("", false);
+  clearAdminSetup();
+}
+
+function syncAdminPanel(account) {
+  const isAdmin =
+    account &&
+    account.kind === "firebase" &&
+    String(account.email || "").toLowerCase() === ADMIN_EMAIL;
+
+  if (!isAdmin) {
+    hideAdminPanel();
+    return;
+  }
+
+  if (adminPanel) adminPanel.hidden = false;
+  initAdminPanel();
+}
+
+async function handleAdminSave() {
+  if (!state.adminRef || !state.adminFirestore) {
+    showAdminSetup("Firestore isn't ready. Refresh and try again.");
+    return;
+  }
+  if (!state.firebaseUser || String(state.firebaseUser.email || "").toLowerCase() !== ADMIN_EMAIL) {
+    setAdminSaved("This account can't change the status.", true);
+    return;
+  }
+  if (!state.firebaseUser.emailVerified) {
+    setAdminSaved("Verify your email first.", true);
+    showAdminSetup("Verify your email before changing the status. Use the resend link in the account panel.");
+    return;
+  }
+
+  const nextState = state.adminStatus;
+  const message = String((adminMessage && adminMessage.value) || "").trim();
+  const original = adminSave ? adminSave.textContent : "";
+  if (adminSave) {
+    adminSave.disabled = true;
+    adminSave.textContent = "Saving…";
+  }
+  setAdminSaved("", false);
+
+  try {
+    await state.adminFirestore.setDoc(
+      state.adminRef,
+      {
+        state: nextState,
+        message,
+        updatedAt: state.adminFirestore.serverTimestamp(),
+        updatedBy: state.firebaseUser.email
+      },
+      { merge: true }
+    );
+    setAdminSaved("Saved. The live site updates on reload.", false);
+    clearAdminSetup();
+  } catch (error) {
+    console.warn("[admin] save failed", error);
+    const code = String((error && error.code) || "");
+    const messageText = code.includes("permission-denied")
+      ? "Firestore rules don't allow this account yet."
+      : "Couldn't save. Enable Firestore and publish the rules from the README.";
+    setAdminSaved(messageText, true);
+    showAdminSetup(messageText);
+  } finally {
+    if (adminSave) {
+      adminSave.disabled = !state.firebaseUser || !state.firebaseUser.emailVerified;
+      adminSave.textContent = original;
+    }
+  }
 }
 
 function renderAuth() {
@@ -417,6 +590,7 @@ async function loadFirebase() {
 
     const app = appModule.initializeApp(firebaseConfig);
     const auth = authModule.getAuth(app);
+    state.firebaseApp = app;
     state.authSdk = authModule;
     state.firebaseAuth = auth;
 
@@ -672,6 +846,17 @@ function wireEvents() {
   if (forgotButton) forgotButton.addEventListener("click", handleForgotPassword);
   if (signoutButton) signoutButton.addEventListener("click", handleSignOut);
   if (resendButton) resendButton.addEventListener("click", handleResend);
+
+  adminStatusButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setAdminUI(button.getAttribute("data-admin-status"), (adminMessage && adminMessage.value) || "");
+      setAdminSaved("", false);
+    });
+  });
+  if (adminSave) adminSave.addEventListener("click", handleAdminSave);
+  if (adminMessage) {
+    adminMessage.addEventListener("input", () => setAdminSaved("", false));
+  }
 
   if (ssoLink) {
     ssoLink.addEventListener("click", (event) => {

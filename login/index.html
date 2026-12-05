@@ -178,6 +178,44 @@
         </div>
       </section>
     </div>
+
+    <section class="admin-panel" data-admin-panel hidden aria-labelledby="admin-title">
+      <div class="container admin-panel-inner">
+        <div class="admin-head">
+          <span class="auth-kicker">Admin</span>
+          <h2 id="admin-title">Nyllism status</h2>
+          <p>Change the state shown across the hub and the app page.</p>
+        </div>
+
+        <div class="admin-status-grid" role="group" aria-label="Site status">
+          <button class="admin-status-option is-active" type="button" data-admin-status="online" aria-pressed="true">
+            <b>Online</b><span>Everything is running.</span>
+          </button>
+          <button class="admin-status-option" type="button" data-admin-status="updating" aria-pressed="false">
+            <b>Updating</b><span>A build or service is being updated.</span>
+          </button>
+          <button class="admin-status-option" type="button" data-admin-status="offline" aria-pressed="false">
+            <b>Offline</b><span>Nyllism is unavailable.</span>
+          </button>
+          <button class="admin-status-option" type="button" data-admin-status="problem" aria-pressed="false">
+            <b>There&rsquo;s a problem</b><span>Something needs attention.</span>
+          </button>
+        </div>
+
+        <label class="admin-message">
+          <span>Message <small>Optional &mdash; shown on the site when not online.</small></span>
+          <textarea data-admin-message maxlength="240" placeholder="e.g. The launcher update is rolling out now."></textarea>
+        </label>
+
+        <div class="admin-actions">
+          <button class="btn btn-primary" type="button" data-admin-save>Save status</button>
+          <span class="admin-saved" data-admin-saved role="status" aria-live="polite"></span>
+        </div>
+
+        <p class="admin-hint">Only <b>abc.the.1010@gmail.com</b> can change this. Firestore rules enforce the write.</p>
+        <p class="admin-setup" data-admin-setup hidden></p>
+      </div>
+    </section>
   </main>
 
   <footer class="auth-footer">

@@ -40,7 +40,10 @@ window.NYLLISM_SITE = {
     turnstileSiteKey: "0x4AAAAAAGhKpw5KWTYKCyRf",
     workos: {
       clientId: "client_01M93972CECAZB14XN90FZ9MDQ"
-    }
+    },
+    // Flip to true after creating Firestore and publishing the site/status
+    // security rules. Until then the public site keeps its normal release badge.
+    statusEnabled: false
   },
   // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
   // paste each product's checkout URL here. Leave a value empty and its button

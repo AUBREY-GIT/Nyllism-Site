@@ -134,6 +134,50 @@ The Vercel functions are plain Node handlers with no npm dependencies:
 - `GET /api/auth/session` returns the signed-in WorkOS session.
 - `POST /api/auth/logout` clears the session.
 
+### Admin site status (Firestore)
+
+The admin panel is only shown when the signed-in Firebase account is:
+
+```
+abc.the.1010@gmail.com
+```
+
+It can set the site state to **Online**, **Updating**, **Offline**, or **There's a
+problem**, with an optional message. The state is stored in Firestore at
+`site/status` and is read by the hub and app page on load.
+
+1. In Firebase, open **Firestore Database** and create a database in
+   **Production mode** (choose the region closest to you).
+2. Open the **Rules** tab and publish:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /site/status {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email == "abc.the.1010@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+  }
+}
+```
+
+3. In [`site-config.js`](site-config.js), set `auth.statusEnabled` to `true`.
+   This keeps the public site from requesting Firestore until the database and
+   rules are ready.
+4. Sign in at `/login/` as `abc.the.1010@gmail.com` using Google, or using
+   email/password after verifying the email.
+5. The **Nyllism status** panel appears below the account card.
+6. Pick a state, add a message if needed, and click **Save status**.
+7. Reload the hub or app page — the status badge and note update.
+
+If Firestore is not set up, `statusEnabled` stays `false`, the site keeps
+showing the normal release status (`Live`), and the admin panel reports the
+missing setup. The read is public so the status can be shown to everyone;
+writes are restricted by the rules above.
+
 ## Preview locally
 
 From this folder:

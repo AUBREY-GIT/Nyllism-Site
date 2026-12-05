@@ -610,6 +610,194 @@
   color: var(--text);
 }
 
+/* ---------- Admin status ---------- */
+.admin-panel {
+  margin-top: 58px;
+  padding-top: 38px;
+  border-top: 1px solid var(--line);
+}
+
+.admin-panel[hidden] {
+  display: none;
+}
+
+.admin-panel-inner {
+  padding: 30px 34px;
+  border: 1px solid rgba(169, 156, 255, 0.24);
+  border-radius: 20px;
+  background:
+    radial-gradient(600px 220px at 90% 0%, rgba(109, 108, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, rgba(23, 27, 42, 0.94), rgba(9, 11, 18, 0.98));
+  box-shadow: 0 36px 80px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.admin-head h2 {
+  margin-top: 8px;
+  font-size: clamp(25px, 2.5vw, 32px);
+  letter-spacing: -0.04em;
+}
+
+.admin-head p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.admin-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.admin-status-option {
+  padding: 12px 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font-family: var(--body);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.admin-status-option:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.admin-status-option b {
+  display: block;
+  color: var(--text-soft);
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.admin-status-option span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.admin-status-option.is-active {
+  border-color: rgba(169, 156, 255, 0.42);
+  background: rgba(109, 108, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.admin-status-option[data-admin-status="online"].is-active {
+  border-color: rgba(72, 214, 165, 0.42);
+  background: rgba(72, 214, 165, 0.09);
+}
+
+.admin-status-option[data-admin-status="updating"].is-active {
+  border-color: rgba(255, 184, 107, 0.42);
+  background: rgba(255, 184, 107, 0.09);
+}
+
+.admin-status-option[data-admin-status="offline"].is-active {
+  border-color: rgba(139, 136, 160, 0.5);
+  background: rgba(139, 136, 160, 0.1);
+}
+
+.admin-status-option[data-admin-status="problem"].is-active {
+  border-color: rgba(255, 107, 138, 0.42);
+  background: rgba(255, 107, 138, 0.09);
+}
+
+.admin-message {
+  display: grid;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.admin-message > span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.admin-message small {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.admin-message textarea {
+  width: 100%;
+  min-height: 74px;
+  padding: 11px 13px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 12.5px;
+  line-height: 1.55;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.admin-message textarea:focus {
+  outline: none;
+  border-color: rgba(169, 156, 255, 0.55);
+  box-shadow: 0 0 0 3px rgba(109, 108, 255, 0.12);
+}
+
+.admin-message textarea::placeholder {
+  color: #6f6d7e;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.admin-saved {
+  color: var(--auth-success);
+  font-size: 10.5px;
+}
+
+.admin-saved.is-error {
+  color: var(--auth-error);
+}
+
+.admin-hint {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.admin-hint b {
+  color: var(--lilac);
+  font-weight: 600;
+}
+
+.admin-setup {
+  margin-top: 10px;
+  color: var(--amber);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.admin-setup[hidden] {
+  display: none;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
   .auth-main {
@@ -674,6 +862,19 @@
     margin-left: 0;
     flex-wrap: wrap;
     gap: 12px;
+  }
+
+  .admin-panel {
+    margin-top: 40px;
+    padding-top: 30px;
+  }
+
+  .admin-panel-inner {
+    padding: 24px 22px;
+  }
+
+  .admin-status-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

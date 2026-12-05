@@ -70,13 +70,62 @@
       .catch(() => null);
   };
 
-  if (releaseApi) {
-    fetchPublishedRelease()
-      .then(applyRelease)
-      .catch(() => {
-        // Static status and version in the HTML remain as the fallback.
-      });
-  }
+  /* ---------- Admin site status ---------- */
+  const authFirebase = (config.auth && config.auth.firebase) || {};
+  const firebaseApiKey = String(authFirebase.apiKey || "").trim();
+  const firebaseProjectId = String(authFirebase.projectId || "").trim();
+  const statusEnabled = Boolean(config.auth && config.auth.statusEnabled);
+  const siteStatusUrl = statusEnabled && firebaseApiKey && firebaseProjectId
+    ? `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseProjectId)}/databases/(default)/documents/site/status?key=${encodeURIComponent(firebaseApiKey)}`
+    : "";
+  const siteStatusLabels = { online: "Online", updating: "Updating", offline: "Offline", problem: "Problem" };
+  const siteStatusMessages = {
+    updating: "Nyllism is updating. Some services may be briefly unavailable.",
+    offline: "Nyllism is offline right now. Check back soon.",
+    problem: "There's a problem. We're looking into it."
+  };
+  const siteStatusNote = $("[data-site-status-note]");
+
+  const applySiteStatus = (status) => {
+    if (!status || !siteStatusLabels[status.state]) return;
+    document.documentElement.dataset.siteState = status.state;
+
+    $$("[data-app-status]").forEach((node) => {
+      node.textContent = siteStatusLabels[status.state];
+      node.setAttribute("title", status.message || siteStatusMessages[status.state] || "");
+    });
+
+    if (siteStatusNote) {
+      const message = status.message || siteStatusMessages[status.state] || "";
+      siteStatusNote.textContent = message;
+      siteStatusNote.hidden = status.state === "online" || !message;
+    }
+  };
+
+  const fetchSiteStatus = () => {
+    if (!siteStatusUrl) return Promise.resolve(null);
+    return fetch(siteStatusUrl, { cache: "no-store" })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((payload) => {
+        const fields = payload && payload.fields;
+        const state = fields && fields.state && fields.state.stringValue;
+        const message = fields && fields.message && fields.message.stringValue;
+        if (!state || !siteStatusLabels[state]) return null;
+        return { state, message: message || "" };
+      })
+      .catch(() => null);
+  };
+
+  const releasePromise = releaseApi ? fetchPublishedRelease() : Promise.resolve(null);
+  releasePromise
+    .then((release) => {
+      applyRelease(release);
+      return fetchSiteStatus();
+    })
+    .then(applySiteStatus)
+    .catch(() => {
+      // Static status and version in the HTML remain as the fallback.
+    });
 
   /* ---------- Back to top ---------- */
   $$(".to-top").forEach((link) => {
