@@ -296,7 +296,9 @@ function setTab(tabName) {
 }
 
 function loadTurnstileScript() {
-  if (window.turnstile) return Promise.resolve(window.turnstile);
+  if (window.turnstile && typeof window.turnstile.render === "function") {
+    return Promise.resolve(window.turnstile);
+  }
   if (turnstileLoader) return turnstileLoader;
 
   turnstileLoader = new Promise((resolve, reject) => {
@@ -305,7 +307,7 @@ function loadTurnstileScript() {
     script.async = true;
     script.defer = true;
     script.onload = () => {
-      if (window.turnstile) resolve(window.turnstile);
+      if (window.turnstile && typeof window.turnstile.render === "function") resolve(window.turnstile);
       else reject(new Error("Turnstile did not load"));
     };
     script.onerror = () => reject(new Error("Turnstile did not load"));
@@ -376,7 +378,7 @@ async function loadTurnstile() {
 
   try {
     const turnstile = await loadTurnstileScript();
-    const container = document.getElementById("turnstile");
+    const container = document.getElementById("turnstile-widget");
     if (!container) return;
     state.turnstileWidget = turnstile.render(container, {
       sitekey: turnstileSiteKey,
