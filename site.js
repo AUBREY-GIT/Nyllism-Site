@@ -76,8 +76,9 @@
   const firebaseProjectId = String(authFirebase.projectId || "").trim();
   const statusEnabled = Boolean(config.auth && config.auth.statusEnabled);
   const siteStatusUrl = statusEnabled && firebaseApiKey && firebaseProjectId
-    ? `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseProjectId)}/databases/(default)/documents/site/status?key=${encodeURIComponent(firebaseApiKey)}`
+    ? `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseProjectId)}/databases/(default)/documents:batchGet?key=${encodeURIComponent(firebaseApiKey)}`
     : "";
+  const siteStatusDocument = `projects/${firebaseProjectId}/databases/(default)/documents/site/status`;
   const siteStatusLabels = { online: "Online", updating: "Updating", offline: "Offline", problem: "Problem" };
   const siteStatusMessages = {
     updating: "Nyllism is updating. Some services may be briefly unavailable.",
@@ -104,10 +105,16 @@
 
   const fetchSiteStatus = () => {
     if (!siteStatusUrl) return Promise.resolve(null);
-    return fetch(siteStatusUrl, { cache: "no-store" })
+    return fetch(siteStatusUrl, {
+      method: "POST",
+      cache: "no-store",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ documents: [siteStatusDocument] })
+    })
       .then((response) => (response.ok ? response.json() : null))
-      .then((payload) => {
-        const fields = payload && payload.fields;
+      .then((results) => {
+        const first = Array.isArray(results) ? results[0] : null;
+        const fields = first && first.found && first.found.fields;
         const state = fields && fields.state && fields.state.stringValue;
         const message = fields && fields.message && fields.message.stringValue;
         if (!state || !siteStatusLabels[state]) return null;

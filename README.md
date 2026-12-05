@@ -164,19 +164,17 @@ service cloud.firestore {
 }
 ```
 
-3. In [`site-config.js`](site-config.js), set `auth.statusEnabled` to `true`.
-   This keeps the public site from requesting Firestore until the database and
-   rules are ready.
+3. The repo sets `auth.statusEnabled` to `true`. Keep it true now that
+   Firestore is live; set it to false to pause the public status feed.
 4. Sign in at `/login/` as `abc.the.1010@gmail.com` using Google, or using
    email/password after verifying the email.
 5. The **Nyllism status** panel appears below the account card.
 6. Pick a state, add a message if needed, and click **Save status**.
 7. Reload the hub or app page — the status badge and note update.
 
-If Firestore is not set up, `statusEnabled` stays `false`, the site keeps
-showing the normal release status (`Live`), and the admin panel reports the
-missing setup. The read is public so the status can be shown to everyone;
-writes are restricted by the rules above.
+If the public feed is disabled or Firestore can't be read, the site keeps
+showing the normal release status (`Live`). The read is public so the status
+can be shown to everyone; writes are restricted by the rules above.
 
 ## Preview locally
 

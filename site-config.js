@@ -41,9 +41,9 @@ window.NYLLISM_SITE = {
     workos: {
       clientId: "client_01M93972CECAZB14XN90FZ9MDQ"
     },
-    // Flip to true after creating Firestore and publishing the site/status
-    // security rules. Until then the public site keeps its normal release badge.
-    statusEnabled: false
+    // Firestore-backed site status. Set to false to temporarily disable the
+    // public status feed while keeping the login/admin panel.
+    statusEnabled: true
   },
   // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
   // paste each product's checkout URL here. Leave a value empty and its button
