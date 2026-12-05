@@ -1,42 +1,42 @@
 {
-  "version": "1.3.7",
-  "publishedAt": "2026-12-05T00:53:11.095Z",
-  "notes": "NYLLISM 1.3.7\n=============\n\nNyllism Audio — a Sonar-style mixer and microphone chain — plus 150 textured interfaces and a launcher you can arrange yourself.\n\n- New Nyllism Audio app: add, rename, recolour, duplicate, reorder and remove channels. Each one can be system audio, a microphone, a line input or the media player, with faders, pan, mute, ten-band EQ, compression and per-channel sends.\n- Live device detection lists every input and output, marks the system defaults, rescans on hot-plug and keeps stored device choices so they reconnect when plugged back in. Each mic or line channel has its own input device.\n- Two real buses: MAIN is what you hear, STREAM is the recorded mix. Each channel routes to either or both, so a stream mix can differ from your speakers.\n- Microphone chain: input picker, gain, noise gate, WebRTC noise suppression, ten-band EQ, compressor, output volume and a deliberate speaker-monitor switch. The mic goes to STREAM by default to avoid feedback.\n- Ten-band EQ per channel from 31 Hz to 16 kHz with a live curve, reset and Voice, FPS, Bass and Cinema presets.\n- Seven built-in profiles: Studio neutral, Competitive FPS, Immersive, Streaming, Podcast, Music and Late night. Adjust anything and save your own presets.\n- Windows system audio capture routes the loopback stream into the Game channel, with a source picker. Audio only; the video track is discarded.\n- Output device switching where the system supports it, input/output device pickers, test tones, live meters and a recorded WebM mix.\n- Per-app routing guidance: Windows exposes apps as one stream; use a virtual cable (VB-CABLE or VoiceMeeter) for true per-app devices, then select it here.\n- Everything from 1.3.6 remains: the 3D aim trainer with playlists, custom drills, bots and XP, the 48-crosshair library, the full interface library, the music FX rack and browser video editing.\n- Aim improvements from 1.3.6: pointer lock is fixed, the view no longer snaps on countdown, and there is a ready screen before each run.\n- Launcher cards can now be dragged into any order and the layout is remembered. Dragging a card no longer flashes the “drop photos or videos” import screen; that only appears for real files dragged in from the OS.\n- Surfaces are no longer recolours: 22 real textures — brick, cracks, stone, metal, spikes, hex armour, circuit traces, drafting grid, marble, wood, leather, concrete, frost, magma, dragon scales, terrazzo, linen, paper, scanlines, neon mesh, velvet and sand. Pick one in Settings → Appearance → Surface texture and set its strength, or let each of the 150 interfaces use its own.\n- New textured interface family: Brickwork, Cracked Stone, Quarry, Iron Plate, Spike Pit, Hex Forge, Circuitry, Blueprint Grid, Black Marble, Walnut, Worn Leather, Poured Concrete, Rime, Magma Forge, Dragon Scale, Terrazzo, Linen, Paper Grain, Neon Mesh, Crushed Velvet, Dune and Rivet Works.\n- First-visit app tours can be switched off in Settings → Workspace → Guidance → App tutorials. Replaying a tour from Help still works.\n\nTip: click Start audio once to unlock the audio engine, then play a test tone through the channel you are editing.",
+  "version": "1.3.8",
+  "publishedAt": "2026-12-05T05:25:02.193Z",
+  "notes": "NYLLISM 1.3.8\n=============\n\nNyllism CAM — a clean system monitor, cooling, lighting and overlay control room.\n\n- New Nyllism CAM app: a live dashboard for processor, graphics, memory, storage, network, fans, temperatures and top processes, with real readings from the operating system.\n- Processor and graphics cards use large temperature gauges with load, clock, core, VRAM, fan and sensor-source detail. Missing sensors are clearly marked as estimated rather than shown as fake values.\n- Cooling: four channels (Pump, Fan 1–3), editable fan curves with draggable points, Silent / Balanced / Performance / Fixed presets, per-channel temperature source, fixed-speed mode and a calibrate action that records the RPM range.\n- Lighting: Kraken ring, HUE 2 strip, case fan and underglow channels with Fixed, Breathing, Pulse, Spectrum, Wave, Marquee, Cover, Tai Chi, Starfall and Off effects. Two colours, brightness, speed, direction and a live animated preview, plus apply-to-all.\n- Profiles: Default, Gaming, Streaming, Silent and Work presets, save the current setup as a custom profile, apply in one click, and auto-switch rules that match a running executable name.\n- Overlay: a separate always-on-top, click-through window with CPU, GPU, memory, fan, network and optional FPS modules, corner position, scale, opacity and per-module toggles. Toggle it anywhere with Ctrl+Shift+O.\n- Alerts for high CPU or GPU temperatures, guest mode that hides the machine name and process names, temperature unit, polling rate and startup-with-Windows.\n- Polished interface motion: page and card transitions, animated gauges, hover feedback, a live loading state and a one-click sensor refresh. Custom profiles now capture the exact fan curves and lighting channels, fan-curve points stay stable while dragging, and the overlay keeps its saved state when you reopen CAM.\n- NZXT USB controllers are detected and listed. Without a controller the cooling and lighting channels run as saved local profiles and a full live preview, so the whole control room is usable while building a configuration.\n- Everything from 1.3.7 remains: the dynamic Sonar-style audio mixer with live device detection, 150 textured interfaces, 22 real surface textures, draggable launcher layout and optional app tutorials.\n- New shortcut: Alt+0 opens Nyllism CAM from anywhere in the suite.\n\nTip: open CAM and leave the dashboard running while you tune a curve — fan estimates and sensor readings update every couple of seconds.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 321034273,
-    "sha256": "32719a6a505e7c1e9d4b5cb7fd749ded868cc82e8a4647d4fd0894080d0cd9a1"
+    "size": 321918980,
+    "sha256": "de29da5f6b6252240dd46a5cb4d28b8437fc823a5466db2153a702c830bfc347"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 285750818,
-    "sha256": "6334071b871672e33e4cbcbda86b45dce9aff7c7ba456b7de8a3287ecc275007"
+    "size": 286247168,
+    "sha256": "2e6cc3906e02c8baa70693c414cd36328e1090c0d9fedb4775ebef7d29b1ca38"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 285721473,
-      "sha256": "b4bd54786df557677178437ee8620303acdd1a448d16adcbcacb4ef26c724569"
+      "size": 286247791,
+      "sha256": "afb4ff2151f815ec73f4f59bd4d159adb47649e23f652c2b8df57396046fcd5e"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 285739021,
-      "sha256": "1283c894217cb1b02138cae5c3073e851158062d1e1b7acf05ff6375bbf9e1dd"
+      "size": 286247493,
+      "sha256": "2d8f0b0eca00e6b49a74e61146a87d1d98d8eefa97665bfcf9d1a3d4e85106a5"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 285732342,
-      "sha256": "6fe5fba631977a921401b2feae9fc3dfc5f6c5296a5800911b9bc448d56db44b"
+      "size": 286240626,
+      "sha256": "220875569df94ebc0f43a32fda3a244e69763f1a41cd1faac751e2f970cb14e1"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 285735430,
-      "sha256": "7a622549e584b067f2b2be89af319dfa8c86d1065dcfb8b451d0e21e609a4d6f"
+      "size": 286240379,
+      "sha256": "9268f200599f6c024e4568beb7484ab02c7732571da3be98b7ac6bef10a8b259"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 285732985,
-      "sha256": "4a833e08a705400b151a8f8dc550dc08079b02551cfa018aebd29de306949567"
+      "size": 286234317,
+      "sha256": "02cc37948c7d2a18e95f1018ba2e33029a62fa4b288f5d3a44ec752d9dfeeb80"
     }
   },
   "mac": {
