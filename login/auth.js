@@ -141,6 +141,8 @@ function renderSetup() {
 
   if (!emailReady && !workosClientId) {
     setStatus("Sign-in is coming online soon. Check back shortly.", "info");
+  } else if (!firebaseReady && workosClientId) {
+    setStatus("Email sign-in isn't configured yet. Use SSO to continue.", "info");
   }
 }
 
@@ -365,7 +367,9 @@ function resetTurnstile() {
 }
 
 async function loadTurnstile() {
-  if (!turnstileSiteKey) {
+  // Email/Google are the only flows that use Turnstile. Do not load the
+  // widget for a WorkOS-only setup.
+  if (!firebaseReady || !turnstileSiteKey) {
     updateControls();
     return;
   }

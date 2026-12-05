@@ -36,9 +36,9 @@ window.NYLLISM_SITE = {
       messagingSenderId: "",
       appId: ""
     },
-    turnstileSiteKey: "",
+    turnstileSiteKey: "0x4AAAAAAGhKpw5KWTYKCyRf",
     workos: {
-      clientId: ""
+      clientId: "client_01M93972CECAZB14XN90FZ9MDQ"
     }
   },
   // Lemon Squeezy checkout links. Create the products in Lemon Squeezy, then
