@@ -1,42 +1,42 @@
 {
-  "version": "1.4.1",
-  "publishedAt": "2026-12-05T10:03:37.034Z",
-  "notes": "NYLLISM 1.4.1\n=============\n\nA calmer, clearer Nyllism Keys and Nyllism Mouse.\n\n- New studio layout with larger, more readable type, more breathing room and fewer competing cards.\n- The keyboard preview is now a dark hardware stage with backlit keycaps and a smooth spectrum across the deck, instead of a bright grid of buttons.\n- Spectrum now flows continuously across the keyboard, and per-key paint reads as a real glowing keycap.\n- Mouse pages get a product-style mouse preview, a single sensitivity composition and a full-width button map.\n- Hardware output is a compact status strip: live lighting, send now, stop and the live-effect switch are one click away.\n- Per-key paint gains a keycap preview, and button mapping gains quick assignments for Disable, Ctrl, Space and Play / Pause.\n- The effect picker is a compact four-column grid, so brightness, speed and colours stay visible without scrolling as far.\n- Everything from 1.4.0 remains: real system-wide key and mouse-button remapping, macros, game mode, scroll remapping, direct SteelSeries Apex lighting and Windows pointer-speed sensitivity.\n\nTip: open Keys or Mouse and use the compact Lighting and Settings pages. The keyboard on screen is the live hardware preview.",
+  "version": "1.5.0",
+  "publishedAt": "2026-12-05T11:59:41.499Z",
+  "notes": "NYLLISM 1.5.0\n=============\n\nSix full interface themes - a new GUI underneath, not a recolour pack.\n\n- The old 150-theme recolour library, 22 surface textures, custom palette and background-photo controls are gone. Appearance is now six complete interfaces.\n- Nyllism Studio: the signature dark studio, refined.\n- Atelier: an editorial print interface with warm paper, serif mastheads, numbered index rows and ink rules.\n- System 98: a desktop OS with a teal workspace, navy window chrome, menu tabs, desktop icons and beveled controls.\n- Terminal: a phosphor console with a prompt, command index, ASCII tables, monospace type and scanlines.\n- Brutalist: poster blocks with hard black rules, offset shadows and oversized typography.\n- Arcade: a neon cabinet HUD with pixel type, clipped corners, cartridges and scanlines.\n- Each theme changes the launcher, app top bars, navigation, panels, buttons, inputs, settings dialog and the Keys/Mouse studios - not just the colours.\n- Theme previews now show each interface's real layout, and switching applies instantly.\n- Workspace settings keep panel width and timeline height; reduce motion and guidance options are unchanged.\n- Everything from 1.4.1 remains: real key and mouse-button remapping, macros, game mode, scroll remapping, direct SteelSeries Apex lighting, Windows pointer-speed sensitivity, CAM, Audio, Aim, Draw, 3D, Music and the draggable launcher.\n\nTip: open Settings -> Appearance and pick a theme. Try Atelier, System 98, Terminal, Brutalist and Arcade to see how far the whole interface changes.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 325407162,
-    "sha256": "e4c813a1a47e36e33fcae48bf1a5e8dc10567219b22b82d41152d4ff8cb662bf"
+    "size": 325165497,
+    "sha256": "8c1ba2cb4f1cd4f64f71331d52040e40fef02dfed6f5ee9356300deda2ebf21e"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 288419315,
-    "sha256": "7c8b929d0517fca4b8fff011a255ca79b791da00cba9897ebd8df54826ec54cf"
+    "size": 289348518,
+    "sha256": "95921c46beb785ff201c34584f174430d72fc566e50b6df7e8390ffa7dff093a"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 288410342,
-      "sha256": "4223cf7f6aaa11a2d77fadba247695537020a6e6eede645cd040df8273fad81b"
+      "size": 289347594,
+      "sha256": "02aa238f7760167db178f0bd47ab2d2b07db29ab0f4e864e7174e4f8c647fe3a"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 288434604,
-      "sha256": "8e10a2d6cf54076b175017268d67c5f8552fcb00d52c6addd46790343c596772"
+      "size": 289342187,
+      "sha256": "e8bb4ae66f52be48911b94eb5fc178ef1e159d91d09bb1cd07a6446fd0894656"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 288426360,
-      "sha256": "44baf0bef5d883ea1d03b91c957c4c94940aac46565b837592e8137ed958e028"
+      "size": 289346712,
+      "sha256": "fb4ec7ce52be067c892aa998518cb9ca7edd9a00203e8ffc8890492f825759cb"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 288419797,
-      "sha256": "1256b3d26d36cd6134a4e9d970ee054e55b9955137323f3f5973d71ef49c3144"
+      "size": 289351996,
+      "sha256": "358bc95f8fbe50af6d8eeaec8f17e56602cf1996d46a184a2b26a468d089be23"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 288421344,
-      "sha256": "8ac3face1243d2d092d4a960e5d35966a4e43154afb35678cbde9a1e60a3a537"
+      "size": 289342387,
+      "sha256": "f3358ca216ddc5d0d2ed98ff795ed87945411f72cc5062264e67c61e6d46fc41"
     }
   },
   "mac": {
