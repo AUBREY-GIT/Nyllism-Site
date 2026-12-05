@@ -1,42 +1,42 @@
 {
-  "version": "1.3.8",
-  "publishedAt": "2026-12-05T05:25:02.193Z",
-  "notes": "NYLLISM 1.3.8\n=============\n\nNyllism CAM — a clean system monitor, cooling, lighting and overlay control room.\n\n- New Nyllism CAM app: a live dashboard for processor, graphics, memory, storage, network, fans, temperatures and top processes, with real readings from the operating system.\n- Processor and graphics cards use large temperature gauges with load, clock, core, VRAM, fan and sensor-source detail. Missing sensors are clearly marked as estimated rather than shown as fake values.\n- Cooling: four channels (Pump, Fan 1–3), editable fan curves with draggable points, Silent / Balanced / Performance / Fixed presets, per-channel temperature source, fixed-speed mode and a calibrate action that records the RPM range.\n- Lighting: Kraken ring, HUE 2 strip, case fan and underglow channels with Fixed, Breathing, Pulse, Spectrum, Wave, Marquee, Cover, Tai Chi, Starfall and Off effects. Two colours, brightness, speed, direction and a live animated preview, plus apply-to-all.\n- Profiles: Default, Gaming, Streaming, Silent and Work presets, save the current setup as a custom profile, apply in one click, and auto-switch rules that match a running executable name.\n- Overlay: a separate always-on-top, click-through window with CPU, GPU, memory, fan, network and optional FPS modules, corner position, scale, opacity and per-module toggles. Toggle it anywhere with Ctrl+Shift+O.\n- Alerts for high CPU or GPU temperatures, guest mode that hides the machine name and process names, temperature unit, polling rate and startup-with-Windows.\n- Polished interface motion: page and card transitions, animated gauges, hover feedback, a live loading state and a one-click sensor refresh. Custom profiles now capture the exact fan curves and lighting channels, fan-curve points stay stable while dragging, and the overlay keeps its saved state when you reopen CAM.\n- NZXT USB controllers are detected and listed. Without a controller the cooling and lighting channels run as saved local profiles and a full live preview, so the whole control room is usable while building a configuration.\n- Everything from 1.3.7 remains: the dynamic Sonar-style audio mixer with live device detection, 150 textured interfaces, 22 real surface textures, draggable launcher layout and optional app tutorials.\n- New shortcut: Alt+0 opens Nyllism CAM from anywhere in the suite.\n\nTip: open CAM and leave the dashboard running while you tune a curve — fan estimates and sensor readings update every couple of seconds.",
+  "version": "1.3.9",
+  "publishedAt": "2026-12-05T06:53:45.944Z",
+  "notes": "NYLLISM 1.3.9\n=============\n\nUniversal peripherals — Nyllism Keys, Nyllism Mouse and cross-brand USB detection.\n\n- Nyllism CAM now detects and lists every USB peripheral, not one brand: keyboards, mice, headsets, controllers, hubs, storage and lighting controllers. Vendor names such as SteelSeries, Logitech, Razer, Corsair, HyperX, ASUS and MSI are read from the USB IDs.\n- New Nyllism Keys app: a universal keyboard studio with a full clickable layout, Static / Breathing / Spectrum / Wave / Reactive / Ripple / Off lighting, two colours, per-key paint, key remapping, media actions, app launch, disabled keys, game mode, macros and profiles.\n- New Nyllism Mouse app: a universal mouse studio with three editable DPI stages, active-stage switching, polling from 125 Hz to 8000 Hz, lift-off distance, debounce, pointer acceleration, button remapping and lighting.\n- Keymaps and button maps support remapping to another key, a macro, a media action, an app or disabled. Macros are built from keys and delays and assigned to any key or mouse button.\n- Profiles store the whole device setup and can auto-switch when a matching app starts.\n- Live animations across both studios: page and card transitions, animated keyboard effects, mouse glow and DPI ring, profile cards and controls.\n- The universal layouts work even when no matching keyboard or mouse is detected, so every control remains usable while building a configuration.\n- Hardware writes depend on each maker's own background service; Nyllism stores and previews the complete configuration locally.\n- Everything from 1.3.8 remains: the CAM dashboard, cooling curves, lighting, profiles and overlay, the dynamic audio mixer, 150 textured interfaces, 22 surface textures and draggable launcher layout.\n- New shortcuts: Alt+K opens Nyllism Keys, Alt+M opens Nyllism Mouse.\n\nTip: open Keys or Mouse and click any key or button on the preview to edit it. Use Rescan in Settings if a device was plugged in after launch.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 321918980,
-    "sha256": "de29da5f6b6252240dd46a5cb4d28b8437fc823a5466db2153a702c830bfc347"
+    "size": 323959068,
+    "sha256": "daed4b83b762f02de4b5cfe5f93473515b614440eb8482e563e44edc4b7120eb"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 286247168,
-    "sha256": "2e6cc3906e02c8baa70693c414cd36328e1090c0d9fedb4775ebef7d29b1ca38"
+    "size": 287264818,
+    "sha256": "6e4e7503fbd46b561eae8ae176f02a3f5edf6a641bfac118efbed07562f9460b"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 286247791,
-      "sha256": "afb4ff2151f815ec73f4f59bd4d159adb47649e23f652c2b8df57396046fcd5e"
+      "size": 287254083,
+      "sha256": "45c40902191d55eb58919930dd95dbf7b53fddccdfc5a95beecf916af5f5a9f1"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 286247493,
-      "sha256": "2d8f0b0eca00e6b49a74e61146a87d1d98d8eefa97665bfcf9d1a3d4e85106a5"
+      "size": 287282247,
+      "sha256": "2a129be0c9106c47ae09e6766feb1e90b65086943dea1fe354f01cca647b770e"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 286240626,
-      "sha256": "220875569df94ebc0f43a32fda3a244e69763f1a41cd1faac751e2f970cb14e1"
+      "size": 287268144,
+      "sha256": "5602bed0a833296b88f9f3b7a894bcbb568e898ab8e3f000eae9914d95fa04cb"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 286240379,
-      "sha256": "9268f200599f6c024e4568beb7484ab02c7732571da3be98b7ac6bef10a8b259"
+      "size": 287264542,
+      "sha256": "fec20de44c242f2a76aa3ce423a6e77b31b1a399a78df2c854f4f23df218b7ae"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 286234317,
-      "sha256": "02cc37948c7d2a18e95f1018ba2e33029a62fa4b288f5d3a44ec752d9dfeeb80"
+      "size": 287265544,
+      "sha256": "2f1460363fb8aab8a569b6498bd329a081bebc232bc0e84bc00add20793f9919"
     }
   },
   "mac": {
