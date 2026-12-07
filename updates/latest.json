@@ -1,47 +1,47 @@
 {
   "version": "1.4.3",
-  "publishedAt": "2026-12-07T01:49:48.631Z",
+  "publishedAt": "2026-12-07T02:32:26.831Z",
   "notes": "NYLLISM 1.4.3\r\n=============\r\n\r\nA stability and polish update across every Nyllism app. All eleven full\r\ninterfaces and the optional photo backdrop are included.\r\n\r\nInput and peripherals\r\n- Fixed Windows key and macro remapping: the injected input struct now matches\r\n  the 64-bit layout, and failed injections no longer swallow the original key.\r\n- Remapping and keyboard lighting now stay active on every screen instead of\r\n  only while the Keys or Mouse studio is open.\r\n- Windows pointer speed is restored when you quit or after an unclean exit.\r\n- Mouse buttons, default profiles and unsupported keys now validate cleanly;\r\n  Fn is reported as firmware-handled instead of silently failing.\r\n- Lighting sends report the real result and leave the deck dark on stop.\r\n\r\nCAM\r\n- Removed the fake fan \"calibration\" flow in favour of an honest profile range.\r\n- Removed the dead FPS overlay module and corrected the \"System control\" claim.\r\n- Faster sensor startup with deadlines so the dashboard cannot hang.\r\n\r\nAudio\r\n- Output-device choice is restored when the engine starts and missing devices\r\n  stay selected so they reconnect.\r\n- Microphone and system-capture permissions, rescan hints and monitor routing\r\n  now behave as labelled.\r\n\r\nCrosshair\r\n- The studio now follows the global toggle and profile-cycle hotkeys.\r\n- The overlay follows the real primary display.\r\n- Image outlines, profile deletion confirmation and display labels fixed.\r\n\r\nDraw, 3D and Game\r\n- Autosave failures are now visible with an export shortcut, instead of losing\r\n  work silently when browser storage is full.\r\n- A bad imported project can no longer blank the app; there is a recovery screen.\r\n- 3D scenes load with sanitised transforms, recover a collapsed starter orb and\r\n  frame the content instead of showing only the grid.\r\n- Locked 3D objects ignore the gizmo, and PNG/turntable/STL exports no longer\r\n  include editor light handles.\r\n- Game: bounce works, all-coins wins when there is no goal, the win overlay can\r\n  appear again after \"Play again\", and the editor no longer rebuilds every frame\r\n  while dragging.\r\n\r\nEditing and Music\r\n- Browser video export now renders transitions, and multi-file imports are\r\n  added in one batch with proper failure counts.\r\n- Transitions stay attached to the right clip after split, delete and remove.\r\n- Settings writes are debounced so dragging a background slider does not rewrite\r\n  the whole photo every frame.\r\n- Music imports report per-file results and autosave failure is surfaced.\r\n\r\nLauncher\r\n- Sidebar app icons now respect separate-app and web routing.\r\n- The Aim Trainer card opens the aim trainer that is already installed on this\r\n  PC. Nyllism re-brands it as **Nyllism Valorant Aim Trainer** (title bar,\r\n  wordmark and window titles) and adds a small Credits tab stating it was vibecoded with openVaim. The game files still live only in your own install.\r\n- The trainer's Discord support panel (\"Report an issue or share feedback\")\r\n  and the Nyllism Discord menu now both open https://discord.gg/nyllism.\r\n- New Nyllism Speed Test app: a live download/upload/ping/jitter gauge with\r\n  Cloudflare edge metadata and local result history.\r\n- Added a premium motion pass: soft spring entrances, cross-faded theme\r\n  changes, restrained hover states, themed scrollbars and reduced-motion support.\r\n- Themes now restyle every studio surface, not just colours: rails, panels,\r\n  cards, tabs, controls, headers and spacing follow each interface personality.\r\n- Nyllism Browser is now a real app in the launcher: open a tabbed, private\r\n  browser without leaving Nyllism, or install the full standalone browser with\r\n  ad blocking, workspaces, VPN controls and AI when separate apps are enabled.\r\n- Added a Ctrl+K command palette for opening every app, action and settings page.\r\n- The engine status becomes \"offline · retrying\" instead of waiting forever.\r\n- Toast contrast and corrupted punctuation strings fixed.\r\n- Studios are lazy-loaded and large libraries are split into cacheable chunks,\r\n  so the launcher and first app open faster.\r\n- Game drags reuse compiled scripts, and 3D gizmo drags stop re-syncing\r\n  unchanged materials and environment settings.",
   "installer": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Installer.exe",
-    "size": 326819835,
-    "sha256": "b4af1f81f0afd6b18429e91a2c8515e0e64c7e49cccf165da78b12e4ddacf04a"
+    "size": 326818171,
+    "sha256": "81b9e92982ab98de04dedad1aedd1766c479f0084d72eedb0d211f94f5d5a3a4"
   },
   "portable": {
     "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.exe",
-    "size": 290184315,
-    "sha256": "65e532cec8d0998deb8ea199856af3de9696ab43070fb6ec58f2d1494ed7039e"
+    "size": 290148043,
+    "sha256": "ad7f23d7c2c87797e80bdd70aa3c7a82e92548b204054b3ca33f97c76982ce15"
   },
   "apps": {
     "editing": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Editing.exe",
-      "size": 290161720,
-      "sha256": "a3b38b1acee3bb778ffe52cf976a76c0cf6ffff5cfba6aed5c781f7636b29fb7"
+      "size": 290165021,
+      "sha256": "95688616c49312bd9d4a5381457c4b968e63b4ce36c2e74448823ee358da2e97"
     },
     "music": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Music.exe",
-      "size": 290169435,
-      "sha256": "0ee6bb2ad503ac95de83dc13c61d970f9f8da9c23b3aa634b4bee6ba8e820e8c"
+      "size": 290164988,
+      "sha256": "cf938c8cedabf7c959a652bc1601a86f027efba2b70a6d345ed611d5b5fc1ec6"
     },
     "3d": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.3D.exe",
-      "size": 290166087,
-      "sha256": "5c64ba963e582606b9ab55ebf31be3e8333c85e0cfba1d5d2200d7902a9c9790"
+      "size": 290162367,
+      "sha256": "97f0c3ce82550b6451ab8a764f4c78f48af91478705dad433c5f5f7b50f65a4e"
     },
     "draw": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Draw.exe",
-      "size": 290150990,
-      "sha256": "dc91b8a6deb9ee592191bb9ff28a990531688e085810de523072c03565020c70"
+      "size": 290163927,
+      "sha256": "c8fe269bf707dfada1dfe53124ef45260211f855520c26f78e9ec31d24e57c3c"
     },
     "game": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Engine.exe",
-      "size": 290148494,
-      "sha256": "fc9a92d60cc94428c0fcd286b2bc28d5125da2be9acc89f7b8243f4a753b20f1"
+      "size": 290142472,
+      "sha256": "b978971559bb940d8b834212ad7d3ecd6fd4933dd5171231ac6626d0730fa244"
     },
     "browser": {
       "url": "https://github.com/AUBREY-GIT/nyllism-releases/releases/latest/download/Nyllism.Browser.exe",
-      "size": 80459813,
-      "sha256": "f4e421e600ffbdd70520e9c789584264d8bd0611ce2e89c2fe175418bcea9f95"
+      "size": 80459811,
+      "sha256": "54e4efddca10f328194a615f4a750fbb4a4f19194c2780b848d12d20726ec169"
     }
   },
   "mac": {
