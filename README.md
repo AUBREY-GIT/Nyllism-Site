@@ -361,9 +361,9 @@ copies; the checkout URLs in `site-config.js` are already shared.
 ## Design and content notes
 
 - **Nyllism** is the suite, universe, community, and creative identity.
-- The hub presents five studio cards — Editing, Music, 3D, Draw and Engine —
-  alongside the rest of the ten-app suite in the feature grid. They can run
-  inside the Nyllism launcher or as separate app windows.
+- The hub presents five studio stories — Editing, Music, 3D, Draw and Engine —
+  alongside the rest of the twelve-app suite in the contents index and feature
+  grid. They can run inside the Nyllism launcher or as separate app windows.
 - The hub also includes the eleven-theme gallery and the photo-backdrop card
   introduced in Nyllism 1.6.0.
 - The root page is the hub; the Editing page lives at `apps/`.
