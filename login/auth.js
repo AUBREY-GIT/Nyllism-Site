@@ -233,24 +233,20 @@ function showAccount(account) {
   }
 
   if (discordBox) {
-    if (account.kind !== "workos") {
-      discordBox.hidden = true;
-    } else {
-      discordBox.hidden = false;
-      const discord = account.discord || null;
-      const tier = String(account.tier || "free");
-      const connected = Boolean(discord && discord.id);
-      if (discordCopy) {
-        discordCopy.textContent = connected
-          ? `Connected as ${discord.name || discord.username || "Discord user"}`
-          : "Connect Discord to unlock Tier 1 free.";
-      }
-      if (discordConnect) discordConnect.hidden = connected;
-      if (discordDisconnect) discordDisconnect.hidden = !connected;
-      if (tierBadge) {
-        tierBadge.hidden = !connected;
-        tierBadge.textContent = tier === "tier1" ? "Tier 1 unlocked" : "Free tier";
-      }
+    discordBox.hidden = false;
+    const discord = account.discord || null;
+    const tier = String(account.tier || "free");
+    const connected = Boolean(discord && discord.id);
+    if (discordCopy) {
+      discordCopy.textContent = connected
+        ? `Connected as ${discord.name || discord.username || "Discord user"}`
+        : "Connect Discord to unlock Tier 1 free.";
+    }
+    if (discordConnect) discordConnect.hidden = connected;
+    if (discordDisconnect) discordDisconnect.hidden = !connected;
+    if (tierBadge) {
+      tierBadge.hidden = !connected;
+      tierBadge.textContent = tier === "tier1" ? "Tier 1 unlocked" : "Free tier";
     }
   }
 
@@ -437,6 +433,20 @@ async function handleAdminSave() {
 }
 
 function renderAuth() {
+  if (state.workosUser) {
+    showAccount({
+      kind: "workos",
+      name: state.workosUser.name || state.workosUser.email || "Nyllism member",
+      email: state.workosUser.email || "",
+      provider: state.workosUser.provider || "workos",
+      verified: true,
+      discord: state.workosUser.discord || null,
+      tier: state.workosUser.tier || "free",
+      tierName: state.workosUser.tierName || "Free"
+    });
+    return;
+  }
+
   if (state.firebaseUser) {
     showAccount({
       kind: "firebase",
@@ -444,20 +454,6 @@ function renderAuth() {
       email: state.firebaseUser.email || "",
       provider: (state.firebaseUser.providerData && state.firebaseUser.providerData[0] && state.firebaseUser.providerData[0].providerId) || "password",
       verified: state.firebaseUser.emailVerified
-    });
-    return;
-  }
-
-  if (state.workosUser) {
-    showAccount({
-      kind: "workos",
-      name: state.workosUser.name || state.workosUser.email || "Nyllism member",
-      email: state.workosUser.email || "",
-      provider: "workos",
-      verified: true,
-      discord: state.workosUser.discord || null,
-      tier: state.workosUser.tier || "free",
-      tierName: state.workosUser.tierName || "Free"
     });
     return;
   }
@@ -855,7 +851,7 @@ function handleQuery() {
     const copy = {
       connected: "Discord connected — Tier 1 unlocked.",
       disconnected: "Discord disconnected.",
-      not_configured: "Discord connect isn't configured yet.",
+      not_configured: "Discord connect isn't configured yet: add DISCORD_CLIENT_SECRET (and optionally DISCORD_BOT_TOKEN) in Vercel, then redeploy.",
       error: "Discord couldn't be connected. Try again."
     };
     const tone = discord === "connected" ? "success" : discord === "disconnected" ? "info" : "error";
