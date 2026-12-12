@@ -25,7 +25,10 @@ module.exports = async function handler(req, res) {
       email: session.email,
       name: session.name,
       provider: session.provider || "workos",
-      organizationId: session.org || ""
+      organizationId: session.org || "",
+      discord: session.discord || null,
+      tier: session.tier || "free",
+      tierName: session.tierName || "Free"
     }
   });
 };

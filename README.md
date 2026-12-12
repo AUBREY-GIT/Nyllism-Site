@@ -56,13 +56,15 @@ The `/login/` page supports:
 - **Cloudflare Turnstile** as the quick bot check before Firebase auth.
 - **WorkOS AuthKit** enterprise SSO, with a signed HttpOnly session cookie.
 
-The page is additive — it does not gate downloads, tiers, or the web app yet.
-If login is not configured, it falls back to a friendly “coming online soon”
-message. On localhost or `?setup=1`, it shows the exact missing keys.
+The page is additive — it does not gate downloads or the web app yet. If login
+is not configured, it falls back to a friendly “coming online soon” message. On
+localhost or `?setup=1`, it shows the exact missing keys.
 
-Current scope is **account sign-in only**. The WorkOS session is available at
-`/api/auth/session`, but Discord entitlements and the desktop/web apps are not
-wired to it yet.
+Signed-in WorkOS accounts can **Connect Discord** from the account card. The
+Discord link is stored in the signed session and unlocks **Tier 1** on the
+website. If `DISCORD_BOT_TOKEN`, `DISCORD_GUILD_ID` and `DISCORD_TIER1_ROLE_ID`
+are set, the callback also joins the member to the server and assigns the Tier 1
+role, so the desktop app's Discord role check sees the same tier.
 
 ### Public config
 
@@ -95,6 +97,12 @@ Add these in **Project → Settings → Environment Variables**:
 | `WORKOS_REDIRECT_URI` | Must exactly match the WorkOS redirect URI, e.g. `https://nyllism.vercel.app/api/auth/workos/callback` |
 | `AUTH_SESSION_SECRET` | 32+ random bytes used to sign the session cookie |
 | `SITE_URL` | Public origin used when `WORKOS_REDIRECT_URI` is omitted |
+| `DISCORD_CLIENT_ID` | Discord application client ID (same app as the desktop client) |
+| `DISCORD_CLIENT_SECRET` | Discord application client secret |
+| `DISCORD_REDIRECT_URI` | Must exactly match the Discord redirect, e.g. `https://nyllism.vercel.app/api/auth/discord/callback` |
+| `DISCORD_BOT_TOKEN` | Bot token used to join the server and assign the Tier 1 role |
+| `DISCORD_GUILD_ID` | Server the member joins |
+| `DISCORD_TIER1_ROLE_ID` | Tier 1 role the app also checks (`NYLLISM_TIER_ROLE_1`) |
 
 See [`.env.example`](.env.example) for the same list. Never commit `.env`.
 
@@ -109,7 +117,10 @@ See [`.env.example`](.env.example) for the same list. Never commit `.env`.
    then add the client ID to `site-config.js` and the client ID/secret to
    Vercel.
 4. Set `AUTH_SESSION_SECRET` to a long random value.
-5. Redeploy. Visit `/login/` and complete one sign-in per method.
+5. Create a Discord application (the same one the desktop app uses), add
+   `https://nyllism.vercel.app/api/auth/discord/callback` as a redirect, then set
+   the client ID/secret and the bot/guild/role values in Vercel.
+6. Redeploy. Visit `/login/` and complete one sign-in per method.
 
 ### Local testing
 
@@ -131,7 +142,10 @@ The Vercel functions are plain Node handlers with no npm dependencies:
 - `POST /api/auth/turnstile` verifies a Turnstile token.
 - `GET /api/auth/workos/start` starts AuthKit with a short-lived state cookie.
 - `GET /api/auth/workos/callback` exchanges the code and sets the session.
-- `GET /api/auth/session` returns the signed-in WorkOS session.
+- `GET /api/auth/session` returns the signed-in WorkOS session (with Discord + tier).
+- `GET /api/auth/discord/start` starts Discord OAuth for a signed-in account.
+- `GET /api/auth/discord/callback` links Discord, unlocks Tier 1, and assigns the role.
+- `POST /api/auth/discord/disconnect` removes the Discord link and tier.
 - `POST /api/auth/logout` clears the session.
 
 ### Admin site status (Firestore)

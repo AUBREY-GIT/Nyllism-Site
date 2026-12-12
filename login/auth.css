@@ -897,3 +897,41 @@
     animation: none;
   }
 }
+
+/* ---------- Discord connect ---------- */
+.auth-discord {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--lilac, #a08dff) 8%, transparent);
+}
+.auth-discord-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.auth-tier {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--auth-success, #7fe8cd);
+  color: #07130f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.auth-discord-copy {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.auth-discord-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.auth-discord-actions form { margin: 0; }

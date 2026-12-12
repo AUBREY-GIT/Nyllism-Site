@@ -173,6 +173,20 @@
             <button class="btn btn-ghost" type="button" data-auth-signout>Sign out</button>
           </div>
 
+          <div class="auth-discord" data-auth-discord>
+            <div class="auth-discord-head">
+              <span class="auth-kicker">Discord</span>
+              <span class="auth-tier" data-auth-tier hidden>Tier 1 unlocked</span>
+            </div>
+            <p class="auth-discord-copy" data-auth-discord-copy>Connect Discord to unlock Tier 1 free.</p>
+            <div class="auth-discord-actions">
+              <a class="btn btn-ghost" href="/api/auth/discord/start" data-auth-discord-connect>Connect Discord</a>
+              <form method="post" action="/api/auth/discord/disconnect" data-auth-discord-disconnect hidden>
+                <button class="auth-switch" type="submit">Disconnect Discord</button>
+              </form>
+            </div>
+          </div>
+
           <button class="auth-switch" type="button" data-auth-resend hidden>Resend verification email</button>
           <p class="auth-status" data-auth-account-status role="status" aria-live="polite"></p>
         </div>

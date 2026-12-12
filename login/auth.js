@@ -50,6 +50,11 @@ const accountEmail = $("[data-auth-email]");
 const accountAvatar = $("[data-auth-avatar]");
 const accountProvider = $("[data-auth-provider]");
 const accountVerified = $("[data-auth-verified]");
+const discordBox = $("[data-auth-discord]");
+const discordCopy = $("[data-auth-discord-copy]");
+const discordConnect = $("[data-auth-discord-connect]");
+const discordDisconnect = $("[data-auth-discord-disconnect]");
+const tierBadge = $("[data-auth-tier]");
 const adminPanel = $("[data-admin-panel]");
 const adminStatusButtons = $$("[data-admin-status]");
 const adminMessage = $("[data-admin-message]");
@@ -225,6 +230,28 @@ function showAccount(account) {
     const verified = isWorkOS || Boolean(account.verified);
     accountVerified.textContent = isWorkOS ? "SSO verified" : verified ? "Email verified" : "Email not verified";
     accountVerified.classList.toggle("is-warn", !verified);
+  }
+
+  if (discordBox) {
+    if (account.kind !== "workos") {
+      discordBox.hidden = true;
+    } else {
+      discordBox.hidden = false;
+      const discord = account.discord || null;
+      const tier = String(account.tier || "free");
+      const connected = Boolean(discord && discord.id);
+      if (discordCopy) {
+        discordCopy.textContent = connected
+          ? `Connected as ${discord.name || discord.username || "Discord user"}`
+          : "Connect Discord to unlock Tier 1 free.";
+      }
+      if (discordConnect) discordConnect.hidden = connected;
+      if (discordDisconnect) discordDisconnect.hidden = !connected;
+      if (tierBadge) {
+        tierBadge.hidden = !connected;
+        tierBadge.textContent = tier === "tier1" ? "Tier 1 unlocked" : "Free tier";
+      }
+    }
   }
 
   if (resendButton) {
@@ -427,7 +454,10 @@ function renderAuth() {
       name: state.workosUser.name || state.workosUser.email || "Nyllism member",
       email: state.workosUser.email || "",
       provider: "workos",
-      verified: true
+      verified: true,
+      discord: state.workosUser.discord || null,
+      tier: state.workosUser.tier || "free",
+      tierName: state.workosUser.tierName || "Free"
     });
     return;
   }
@@ -792,6 +822,7 @@ function cleanQuery() {
   next.delete("error");
   next.delete("signed_in");
   next.delete("setup");
+  next.delete("discord");
   const query = next.toString();
   window.history.replaceState(null, "", window.location.pathname + (query ? `?${query}` : ""));
 }
@@ -799,11 +830,13 @@ function cleanQuery() {
 function handleQuery() {
   const error = params.get("error");
   const signedIn = params.get("signed_in") === "1";
+  const discord = params.get("discord");
   const errorCopy = {
     workos: "WorkOS sign-in couldn't be completed. Try again or contact your administrator.",
     state: "The sign-in link expired. Please start again.",
     not_configured: "WorkOS SSO isn't configured yet.",
     method: "That sign-in method isn't available.",
+    signin: "Sign in first, then connect Discord.",
     turnstile: "The quick check couldn't be verified. Try again."
   };
 
@@ -818,7 +851,19 @@ function handleQuery() {
     else setStatus("Sign-in completed, but the session wasn't found. Try again.", "error");
   }
 
-  if (error || signedIn) cleanQuery();
+  if (discord) {
+    const copy = {
+      connected: "Discord connected — Tier 1 unlocked.",
+      disconnected: "Discord disconnected.",
+      not_configured: "Discord connect isn't configured yet.",
+      error: "Discord couldn't be connected. Try again."
+    };
+    const tone = discord === "connected" ? "success" : discord === "disconnected" ? "info" : "error";
+    if (state.currentAccount) setAccountStatus(copy[discord] || "", tone);
+    else setStatus(copy[discord] || "", tone);
+  }
+
+  if (error || signedIn || discord) cleanQuery();
 }
 
 function wireEvents() {
